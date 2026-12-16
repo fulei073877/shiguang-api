@@ -1,0 +1,174 @@
+// functions/api/wallpaper.js
+// 路由：/api/wallpaper          → 302 跳到一张随机壁纸
+//      /api/wallpaper?type=pc   → 同上，显式指定目录
+//      /api/wallpaper?format=json → {"code":200,"type":"pc","total":23,"url":"https://..."}
+// 配置来源：仓库里的 data/site.json → image 块（改配置不用动代码）
+
+// 兜底配置：读不到 site.json 时用这份，值与仓库里的 site.json 保持一致
+const DEFAULT_IMAGE = {
+  owner: 'fulei073877',
+  repo: 'shiguang-images-hosting',
+  branch: 'master',
+  rule: 'https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}',
+  fallbackRules: ['https://gcore.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}'],
+  dirs: { pc: 'PC壁纸' },
+  ttl: 600,
+}
+
+const MAX_SIZE = 20 * 1024 * 1024 // jsDelivr 单文件建议 20MB 以内
+const IMG_RE = /\.(jpe?g|png|webp|gif|avif)$/i
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET,HEAD,OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+}
+
+// 同一实例内缓存配置，避免每个请求都去读 site.json
+let cfgCache = null
+
+async function resolveImage(origin) {
+  if (cfgCache) return cfgCache
+  let img = DEFAULT_IMAGE
+  try {
+    const res = await fetch(new URL('/data/site.json', origin))
+    if (res.ok) {
+      const site = await res.json()
+      if (site && site.image) img = { ...DEFAULT_IMAGE, ...site.image }
+    }
+  } catch {}
+  if (!img.rule || !img.dirs) img = DEFAULT_IMAGE
+  cfgCache = img
+  return img
+}
+
+// 用图床同款模板拼直链：占位符逐个替换，路径逐段编码（整串 encodeURI 会把 / 也吃掉）
+function fill(rule, img, path) {
+  return rule
+    .split('{{owner}}').join(img.owner)
+    .split('{{repo}}').join(img.repo)
+    .split('{{branch}}').join(img.branch)
+    .split('{{path}}').join(path)
+}
+
+function encodePath(file) {
+  return file.split('/').map(encodeURIComponent).join('/')
+}
+
+// 选一条当前可用的规则，并顺手确认这张图真的能打开
+// 顺序：KV 上次命中的规则 → 主规则 → 备胎；第一张打不开就换一张再试
+async function resolveTarget(env, img, files) {
+  const kv = env && env.SG_KV
+  const rules = [img.rule, ...(img.fallbackRules || [])].filter(Boolean)
+  let preferred = img.rule
+  if (kv) preferred = (await kv.get('rule:active')) || img.rule
+  const order = [preferred, ...rules.filter((r) => r !== preferred)]
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const file = files[Math.floor(Math.random() * files.length)]
+    const path = encodePath(file)
+    for (const rule of order) {
+      const url = fill(rule, img, path)
+      try {
+        const res = await fetch(url, { method: 'HEAD' })
+        if (res.ok) {
+          if (kv && rule !== preferred) await kv.put('rule:active', rule, { expirationTtl: 600 })
+          return { file, url }
+        }
+      } catch {}
+    }
+  }
+
+  // 两次都没探通（可能是网络抖动）：仍返回拼好的直链，交给浏览器去试，比直接 404 好
+  const file = files[Math.floor(Math.random() * files.length)]
+  return { file, url: fill(img.rule, img, encodePath(file)) }
+}
+
+// 把 jsDelivr 文件树摊平，只留目标目录下的图片
+function collect(tree, dir) {
+  const out = []
+  const walk = (node, prefix) => {
+    for (const f of node.files || []) {
+      const p = prefix ? `${prefix}/${f.name}` : f.name
+      if (f.type === 'directory') walk(f, p)
+      else if (p.startsWith(dir + '/') && IMG_RE.test(f.name) && (f.size || 0) <= MAX_SIZE) out.push(p)
+    }
+  }
+  walk(tree, '')
+  return out
+}
+
+// 清单三级取数：KV 缓存 → jsDelivr 实时清单 → 构建期快照
+async function getFiles(env, img, dir, origin) {
+  const kv = env && env.SG_KV
+  const key = `list:${img.branch}:${dir}`
+  const now = Date.now()
+  const ttlMs = (img.ttl || 600) * 1000
+
+  if (kv) {
+    const hit = await kv.get(key, { type: 'json' })
+    if (hit && now - hit.t < ttlMs && hit.files && hit.files.length) return hit.files
+  }
+
+  let files = []
+  try {
+    const res = await fetch(
+      `https://data.jsdelivr.com/v1/packages/gh/${img.owner}/${img.repo}@${img.branch}`,
+      { headers: { Accept: 'application/json' } }
+    )
+    if (res.ok) files = collect(await res.json(), dir)
+  } catch {}
+
+  if (!files.length) {
+    try {
+      const snap = await fetch(`${origin}/manifest/${encodeURIComponent(dir)}.json`)
+      if (snap.ok) files = (await snap.json()).files || []
+    } catch {}
+  }
+
+  if (files.length && kv) {
+    await kv.put(key, JSON.stringify({ t: now, files }))
+  }
+  return files
+}
+
+export async function onRequest({ request, env }) {
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
+
+  const url = new URL(request.url)
+  const type = url.searchParams.get('type') || 'pc'
+  const img = await resolveImage(url.origin)
+  const dir = img.dirs[type]
+
+  // 目录没建就明确 404，不回退到 pc，免得调用方以为拿到了竖屏图
+  if (!dir) {
+    return new Response(JSON.stringify({ code: 404, msg: `unknown type: ${type}` }), {
+      status: 404,
+      headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+    })
+  }
+
+  const files = await getFiles(env, img, dir, url.origin)
+  if (!files.length) {
+    return new Response(JSON.stringify({ code: 404, msg: `empty: ${dir}` }), {
+      status: 404,
+      headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+    })
+  }
+
+  const { file, url: target } = await resolveTarget(env, img, files)
+
+  if (url.searchParams.get('format') === 'json') {
+    return new Response(
+      JSON.stringify({ code: 200, type, dir, total: files.length, file: file.split('/').pop(), url: target }),
+      {
+        headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+      }
+    )
+  }
+
+  // 302 必须 no-store：带缓存的话 CDN 会把某一张固定下来，"随机"就名存实亡
+  return new Response(null, {
+    status: 302,
+    headers: { ...CORS, Location: target, 'Cache-Control': 'no-store, max-age=0' },
+  })
+}
