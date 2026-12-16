@@ -1,0 +1,370 @@
+/* layout.css —— 页面骨架、栅格、响应式 */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  /* 兜底渐变：壁纸还没到、或半透明区域露出底色时也不会是一块死黑 */
+  background:
+    radial-gradient(1000px 700px at 14% -4%, rgba(108, 140, 255, 0.18), transparent 62%),
+    radial-gradient(900px 620px at 86% 4%, rgba(154, 108, 255, 0.15), transparent 64%),
+    var(--bg-base);
+  background-attachment: fixed;
+  color: var(--text-1);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* 背景壁纸：两个图层交叉淡入，图没到之前只显示兜底底色 + 光晕 */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.bg__layer {
+  position: absolute;
+  inset: -2px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 600ms ease-in-out;
+  /* 壁纸是"作品展示"，但要压住亮度，玻璃卡上的字才站得住 */
+  filter: brightness(0.72) saturate(1.02);
+}
+
+.bg__layer.is-on {
+  opacity: 1;
+}
+
+/* 压暗层：保证玻璃卡上的文字始终过 AA */
+.bg__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(900px 620px at 12% -8%, rgba(108, 140, 255, 0.28), transparent 62%),
+    radial-gradient(760px 520px at 88% 6%, rgba(154, 108, 255, 0.22), transparent 64%),
+    radial-gradient(1100px 680px at 50% 118%, rgba(9, 14, 28, 0.72), transparent 62%),
+    var(--bg-overlay);
+}
+
+/* 顶栏 */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 56px;
+  padding: 0 32px;
+  background: rgba(8, 12, 22, 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms ease-out, background 200ms ease-out;
+}
+
+.nav.is-scrolled {
+  border-bottom-color: var(--line);
+  background: rgba(8, 12, 22, 0.68);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-1);
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.brand__logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: contain;
+  transition: filter 200ms ease-out;
+}
+
+.brand:hover .brand__logo {
+  filter: brightness(1.04);
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav__links a {
+  color: var(--text-2);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 160ms ease-out;
+}
+
+.nav__links a:hover {
+  color: var(--text-1);
+}
+
+/* 内容区 */
+.wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 32px 108px; /* 底部留给固定页脚 */
+}
+
+/* Hero */
+.hero {
+  margin-bottom: 32px;
+}
+
+.hero__title {
+  margin: 0 0 10px;
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  background: linear-gradient(120deg, #ffffff 12%, #c9d4ff 58%, #b8a6ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__sub {
+  margin: 0 0 16px;
+  color: var(--text-2);
+  font-size: 15px;
+}
+
+.hero__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 3px rgba(69, 214, 160, 0.16);
+}
+
+.dot.is-err {
+  background: var(--err);
+  box-shadow: 0 0 0 3px rgba(242, 101, 122, 0.16);
+}
+
+/* 三栏栅格 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  /* 三张卡四个边对齐，内容少的靠底部注解收口，不再一高一低 */
+  align-items: stretch;
+}
+
+/* 目录页：单列长条，不搞侧边栏 */
+.list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* 目录页：卡片更实一点，长列表配杂乱壁纸也不会看串行 */
+.list .card {
+  background: rgba(10, 14, 24, 0.7);
+}
+
+/* 页脚 */
+/* 页脚：固定在视口最底，滚动时始终可见（博客 / 图床入口常驻） */
+.foot {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  width: 100%;
+  margin: 0;
+  padding: 12px max(24px, calc((100vw - 1120px) / 2 + 32px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  background: rgba(9, 13, 22, 0.84);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+/* 版权与说明上下两行 */
+.foot__left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.foot__links {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.foot__links a {
+  color: var(--text-2);
+  text-decoration: none;
+}
+
+.foot__links a:hover {
+  color: var(--text-1);
+}
+
+/* 断点：900 以下两列，影视线路独占一行；900 以上始终三块并列 */
+@media (max-width: 899px) {
+  .wrap,
+  .foot {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid > .card:last-child {
+    grid-column: span 2;
+  }
+}
+
+/* 手机：单列，安全边距 16 */
+@media (max-width: 640px) {
+  .nav {
+    padding: 0 16px;
+    height: 52px;
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .brand__logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
+  .nav__links {
+    gap: 14px;
+  }
+
+  .nav__links a {
+    font-size: 12px;
+  }
+
+  .wrap {
+    padding: 28px 16px 104px;
+  }
+
+  .hero__title {
+    font-size: 27px;
+  }
+
+  .hero__sub {
+    font-size: 14px;
+  }
+
+  /* 手机：三块仍然横向并列，做成左右滑动的卡片带 */
+  .grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 16px;
+    padding: 0 16px 6px;
+    margin: 0 -16px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .grid > .card {
+    scroll-snap-align: center;
+  }
+
+  .grid > .card:last-child {
+    grid-column: auto;
+  }
+
+  /* 手机：两行排布，版权与入口同行，说明独占第二行，避免底栏过高挡住内容 */
+  .foot {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2px 12px;
+    padding: 9px 16px calc(9px + env(safe-area-inset-bottom, 0px));
+    background: rgba(9, 13, 22, 0.93);
+  }
+
+  .foot__left {
+    display: contents;
+  }
+
+  .foot__left > span:first-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .foot__left > span:last-child {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .foot__links {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+}
+
+/* 无动画偏好：关掉位移与淡入 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
