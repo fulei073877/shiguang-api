@@ -1,0 +1,15 @@
+{
+  "name": "shiguang-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "拾光接口 · 个人 API 分发站（PC 壁纸 / 一言 / TVBox），部署于 EdgeOne Makers",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs && node scripts/preview-server.mjs",
+    "selftest": "node build.mjs && node scripts/selftest.mjs",
+    "tvbox": "node scripts/tvbox-source.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
