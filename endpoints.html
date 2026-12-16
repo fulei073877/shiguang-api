@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>全部接口 · 拾光接口</title>
+  <meta name="description" content="拾光接口的全部接口目录，左侧分类、右侧列表，支持搜索与一键复制。">
+  <meta name="theme-color" content="#0b0f1a">
+  <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg">
+  <link rel="apple-touch-icon" href="/logo/logo.svg">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/endpoints.css">
+</head>
+<body data-page="endpoints">
+  <div class="bg" aria-hidden="true">
+    <div class="bg__layer" id="bgLayer"></div>
+    <div class="bg__overlay"></div>
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="/">
+      <img class="brand__logo" src="/logo/logo.svg" alt="拾光接口" width="40" height="40">
+      <span id="brandName">拾光接口</span>
+    </a>
+
+    <!-- 搜索只在这一页出现，放在顶栏中间 -->
+    <div class="nav__search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>
+      </svg>
+      <input id="search" type="search" placeholder="搜索接口名称或路径" autocomplete="off" spellcheck="false">
+    </div>
+
+    <nav class="nav__links">
+      <a href="/">返回首页</a>
+      <a href="https://blog.073877.xyz" target="_blank" rel="noopener">博客</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="api-shell">
+      <!-- 左：分类 -->
+      <aside class="api-side" id="apiSide" aria-label="接口分类">
+        <div class="skeleton skeleton--line" style="margin:8px 6px"></div>
+        <div class="skeleton skeleton--line" style="margin:8px 6px"></div>
+        <div class="skeleton skeleton--line" style="margin:8px 6px"></div>
+      </aside>
+
+      <!-- 右：列表 -->
+      <section class="api-main">
+        <header class="api-main__head">
+          <div>
+            <h1 class="api-main__title">接口列表</h1>
+            <p class="api-main__desc">自己常用的接口，点一行即复制完整链接</p>
+          </div>
+          <button class="grad-btn" id="copyAll" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="11" height="11" rx="2.5"/>
+              <path d="M15 6.5A2.5 2.5 0 0 0 12.5 4H6.5A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15"/>
+            </svg>
+            复制全部
+          </button>
+        </header>
+
+        <div class="api-list" id="apiList" aria-live="polite">
+          <div class="skeleton skeleton--line" style="margin-bottom:10px"></div>
+          <div class="skeleton skeleton--line" style="margin-bottom:10px"></div>
+          <div class="skeleton skeleton--line"></div>
+        </div>
+
+        <footer class="api-foot" id="apiFoot"></footer>
+      </section>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__left">
+      <span id="copyright">© 2026 拾光接口</span>
+      <span style="color:var(--text-3)" id="footerNote">旧路径 /api/pc_wallpaper、/api/yan 仍然可用</span>
+    </div>
+    <div class="foot__links" id="footerLinks"></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/app.js" defer></script>
+</body>
+</html>

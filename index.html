@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>拾光接口</title>
+  <meta name="description" content="拾光接口 · 常用接口，收成一页：PC 随机壁纸、一言文案、TVBox 影视线路。">
+  <meta name="theme-color" content="#0b0f1a">
+  <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg">
+  <link rel="apple-touch-icon" href="/logo/logo.svg">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="拾光接口">
+  <meta property="og:description" content="常用接口，收成一页">
+  <meta property="og:image" content="/api/wallpaper?type=pc">
+</head>
+<body>
+  <!-- 背景：壁纸加载完成后淡入，之前只显示底色与光晕 -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__layer" id="bgLayer"></div>
+    <div class="bg__overlay"></div>
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="/">
+      <img class="brand__logo" src="/logo/logo.svg" alt="拾光接口" width="40" height="40">
+      <span id="brandName">拾光接口</span>
+    </a>
+    <nav class="nav__links">
+      <a href="/endpoints.html">全部接口</a>
+      <a href="https://blog.073877.xyz" target="_blank" rel="noopener">博客</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1 class="hero__title" id="heroTitle">常用接口，收成一页</h1>
+      <p class="hero__sub" id="heroSub">PC 壁纸、一言、TVBox 线路，点一行即复制完整链接。</p>
+      <p class="hero__status">
+        <span class="dot" id="statusDot"></span>
+        <span id="runTime">本站已稳定运行</span>
+      </p>
+    </section>
+
+    <div class="banner" id="banner">配置没读出来，当前显示的是内置默认接口</div>
+
+    <!-- 骨架先占位，结构与真实卡片一致，避免加载时跳动 -->
+    <div class="grid" id="grid">
+      <section class="card" aria-hidden="true">
+        <div class="card__head">
+          <div class="skeleton" style="width:42px;height:42px;border-radius:12px"></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+            <div class="skeleton skeleton--title"></div>
+            <div class="skeleton skeleton--short"></div>
+          </div>
+        </div>
+        <div class="skeleton skeleton--thumb"></div>
+        <div class="skeleton skeleton--line"></div>
+        <div class="skeleton skeleton--short"></div>
+      </section>
+      <section class="card" aria-hidden="true">
+        <div class="card__head">
+          <div class="skeleton" style="width:42px;height:42px;border-radius:12px"></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+            <div class="skeleton skeleton--title"></div>
+            <div class="skeleton skeleton--short"></div>
+          </div>
+        </div>
+        <div class="skeleton" style="width:100%;height:74px;border-radius:14px"></div>
+        <div class="skeleton skeleton--line"></div>
+        <div class="skeleton skeleton--short"></div>
+      </section>
+      <section class="card" aria-hidden="true">
+        <div class="card__head">
+          <div class="skeleton" style="width:42px;height:42px;border-radius:12px"></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+            <div class="skeleton skeleton--title"></div>
+            <div class="skeleton skeleton--short"></div>
+          </div>
+        </div>
+        <div class="skeleton skeleton--line"></div>
+        <div class="skeleton skeleton--line"></div>
+        <div class="skeleton skeleton--short"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__left">
+      <span id="copyright">© 2026 拾光接口</span>
+      <span style="color:var(--text-3)" id="footerNote">接口免费开放，请勿高频刷取。</span>
+    </div>
+    <div class="foot__links" id="footerLinks"></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/app.js" defer></script>
+</body>
+</html>
