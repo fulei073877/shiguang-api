@@ -2,8 +2,7 @@
 // 用法：由 build.mjs 在构建时调用；也可单独 node scripts/tvbox-source.mjs 看结果
 //
 // 思路：拉一份公开维护的配置，只留 drpy 类线路（api 指向 drpy2.min.js、ext 指向一份 js 脚本），
-//      这类线路自己解析、不需要 spider jar，也就不受「jar 下不下来」影响；
-//      再把 ./lib/...、./js/... 这类相对路径换成 jsDelivr 绝对地址，客户端拿来就能取到脚本。
+//      这类线路自己解析、不需要 spider jar，也就不受「jar 下不下来」影响。
 
 import fs from 'node:fs/promises'
 import path from 'node:path'
@@ -19,6 +18,19 @@ const BLACKLIST = new Set([
 
 const abs = (p) => (typeof p === 'string' && p.startsWith('./') ? GAO_BASE + p.slice(2) : p)
 
+// 线路脚本要不要走自己的域名代理。
+// jsDelivr 在国内 4G 上拉 66KB 的 drpy2.min.js 经常超时，客户端表现就是
+// 「列表能出、点进站点一直转圈」。走自己的域名（functions/api/tvbox-js.js 代理 + 边缘缓存）
+// 能明显改善；想改回直连 jsDelivr，把 USE_PROXY 设成 false 即可。
+const PUBLIC_BASE = 'https://api.073877.xyz'
+const USE_PROXY = true
+
+const jsUrl = (relPath) =>
+  USE_PROXY ? `${PUBLIC_BASE}/api/tvbox-js?p=${encodeURIComponent(relPath)}` : GAO_BASE + relPath
+
+// 源里的 api/ext 都是 './lib/xxx'、'./js/xxx' 这种相对路径
+const scriptUrl = (p) => (typeof p === 'string' && p.startsWith('./') ? jsUrl(p.slice(2)) : p)
+
 export async function buildTvboxConfig({ timeout = 20000 } = {}) {
   const ctl = AbortSignal.timeout ? AbortSignal.timeout(timeout) : undefined
   const res = await fetch(SRC, { signal: ctl })
@@ -31,8 +43,8 @@ export async function buildTvboxConfig({ timeout = 20000 } = {}) {
     .filter((s) => !BLACKLIST.has(s.ext.slice(4)))
     .map((s) => {
       const out = { ...s }
-      out.api = abs(s.api)
-      out.ext = abs(s.ext)
+      out.api = scriptUrl(s.api)
+      out.ext = scriptUrl(s.ext)
       if (out.jar) out.jar = abs(out.jar)
       return out
     })
@@ -61,7 +73,7 @@ export async function buildTvboxConfig({ timeout = 20000 } = {}) {
 
   return {
     _comment:
-      '拾光接口内置的 TVBox 配置：drpy 线路，脚本走 jsDelivr，不需要 spider jar。构建时自动生成，源地址见 scripts/tvbox-source.mjs',
+      '拾光接口内置的 TVBox 配置：drpy 线路，脚本走自己的域名代理，不需要 spider jar。构建时自动生成，源地址见 scripts/tvbox-source.mjs',
     spider: '',
     // 源里的背景图挂在别人的 workers 域名上，国内常打不开，留空用客户端默认
     wallpaper: '',
