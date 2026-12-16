@@ -9,13 +9,16 @@ const DEFAULT_IMAGE = {
   owner: 'fulei073877',
   repo: 'shiguang-images-hosting',
   branch: 'master',
-  rule: 'https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}',
-  fallbackRules: ['https://gcore.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}'],
+  rule: 'https://cdn.073877.xyz/{{owner}}/{{repo}}/{{branch}}/{{path}}',
+  fallbackRules: [
+    'https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}',
+    'https://gcore.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}',
+  ],
   dirs: { pc: 'PC壁纸' },
   ttl: 600,
 }
 
-const MAX_SIZE = 20 * 1024 * 1024 // jsDelivr 单文件建议 20MB 以内
+const MAX_SIZE = 20 * 1024 * 1024 // 单张图建议 20MB 以内
 const IMG_RE = /\.(jpe?g|png|webp|gif|avif)$/i
 const CORS = {
   'Access-Control-Allow-Origin': '*',
