@@ -1,0 +1,37 @@
+/* tokens.css —— 设计变量，改配色只改这里 */
+:root {
+  /* 底色与层次 */
+  --bg-base: #0b0f1a;
+  --bg-overlay: rgba(6, 10, 20, 0.55);
+  --card-bg: rgba(11, 16, 29, 0.58);
+  --card-bg-hover: rgba(17, 24, 42, 0.7);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --line: rgba(255, 255, 255, 0.08);
+
+  /* 品牌色：与 Logo 渐变同源 */
+  --brand: #6c8cff;
+  --brand-2: #9a6cff;
+  --brand-grad: linear-gradient(135deg, #6c8cff, #9a6cff);
+
+  /* 文字三级 */
+  --text-1: #f2f5ff;
+  --text-2: #b7c0d8;
+  --text-3: #7b86a3;
+
+  /* 状态 */
+  --ok: #45d6a0;
+  --warn: #f5b544;
+  --err: #f2657a;
+
+  /* 圆角 / 阴影 / 模糊 */
+  --r-card: 20px;
+  --r-btn: 10px;
+  --r-pill: 999px;
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.28);
+  --shadow-card-hover: 0 14px 40px rgba(0, 0, 0, 0.38);
+  --blur: 18px;
+
+  /* 字体 */
+  --font-sans: "PingFang SC", "HarmonyOS Sans", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+}

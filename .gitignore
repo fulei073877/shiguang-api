@@ -1,0 +1,8 @@
+# 构建产物与依赖，不进仓库
+dist/
+node_modules/
+
+# 系统杂项
+.DS_Store
+Thumbs.db
+*.log
