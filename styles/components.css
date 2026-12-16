@@ -1,0 +1,580 @@
+/* components.css —— 卡片、接口行、徽标、Toast、骨架 */
+
+/* ---------- 卡片 ---------- */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-card);
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  box-shadow: var(--shadow-card);
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out, background 200ms ease-out;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+  background: var(--card-bg-hover);
+}
+
+.card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.card__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(108, 140, 255, 0.22), rgba(154, 108, 255, 0.18));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cfd9ff;
+}
+
+.card__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.card__titlewrap {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 标题与「N 个接口」同一行，描述独占下一行，避免窄卡里描述被挤断 */
+.card__titlerow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card__title {
+  margin: 0 0 2px;
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.card__desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.card__count {
+  flex: none;
+  font-size: 11px;
+  color: var(--text-3);
+  padding: 3px 8px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  white-space: nowrap;
+}
+
+/* ---------- 图片预览 ---------- */
+.preview {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.preview__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.9 / 1;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 260ms ease-out;
+}
+
+.preview__img.is-on {
+  opacity: 1;
+}
+
+/* 图挂了或还没到时显示的占位 */
+.preview__ph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.22);
+}
+
+.preview__ph svg {
+  width: 26px;
+  height: 26px;
+}
+
+.preview__btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--r-pill);
+  background: rgba(10, 14, 24, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #e6ecff;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 160ms ease-out, border-color 160ms ease-out;
+}
+
+.preview__btn:hover {
+  background: rgba(20, 26, 42, 0.8);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- 一言引文 ---------- */
+.quote {
+  position: relative;
+  padding: 14px 16px 14px 20px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: background 160ms ease-out;
+}
+
+.quote:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.quote::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--brand-grad);
+}
+
+.quote__text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-1);
+}
+
+.quote__from {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--text-3);
+  text-align: right;
+}
+
+.quote__hint {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  font-size: 11px;
+  color: var(--text-3);
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+
+.quote:hover .quote__hint {
+  opacity: 1;
+}
+
+/* ---------- 接口行 ---------- */
+.ep-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  position: relative;
+}
+
+/* 条目多时：限高 + 底部渐隐，绝不出现内部滚动条 */
+.ep-list.is-clamped {
+  max-height: 300px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 88%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(180deg, #000 88%, rgba(0, 0, 0, 0) 100%);
+}
+
+.ep {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 160ms ease-out, border-color 160ms ease-out;
+}
+
+.ep:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.ep:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.ep__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: rgba(108, 140, 255, 0.14);
+  color: #b9c7ff;
+}
+
+.ep__icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ep__main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.ep__namerow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ep__name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ep__path {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pill {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(108, 140, 255, 0.16);
+  border: 1px solid rgba(108, 140, 255, 0.2);
+  color: #c3cfff;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2px;
+}
+
+/* 复制图标：视觉提示，整行才是热区 */
+.ep__copy {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-2);
+  transition: background 160ms ease-out, color 160ms ease-out;
+}
+
+.ep:hover .ep__copy {
+  background: var(--brand-grad);
+  color: #fff;
+}
+
+.ep__copy svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ep.is-done .ep__copy {
+  background: rgba(69, 214, 160, 0.18);
+  color: var(--ok);
+}
+
+/* 卡片底部注解：给内容少的组一个落点，同时把卡片撑到同一高度 */
+.card__tip {
+  margin-top: auto;
+  padding: 12px 14px;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.card__tip strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+/* 查看更多 */
+.more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 2px;
+  padding: 8px 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 160ms ease-out, border-color 160ms ease-out;
+}
+
+.more:hover {
+  color: var(--text-1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 12px);
+  max-width: min(92vw, 560px);
+  padding: 10px 18px;
+  border-radius: var(--r-pill);
+  background: rgba(12, 16, 28, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-1);
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease-out, transform 120ms ease-out;
+  z-index: 40;
+}
+
+.toast.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- 骨架 / 空态 ---------- */
+.skeleton {
+  height: 13px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  animation: breathe 1.2s ease-in-out infinite;
+}
+
+.skeleton--title {
+  width: 42%;
+  height: 18px;
+}
+
+.skeleton--line {
+  width: 100%;
+}
+
+.skeleton--short {
+  width: 64%;
+}
+
+.skeleton--thumb {
+  width: 100%;
+  aspect-ratio: 1.9 / 1;
+  border-radius: 14px;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 26px 12px;
+  color: var(--text-3);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.empty a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+/* 顶部提示条：配置加载失败时出现 */
+.banner {
+  display: none;
+  margin-bottom: 16px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: rgba(245, 181, 68, 0.12);
+  border: 1px solid rgba(245, 181, 68, 0.28);
+  color: var(--warn);
+  font-size: 12px;
+}
+
+.banner.is-on {
+  display: block;
+}
+
+/* 深链定位时的高亮 */
+.is-flash {
+  animation: flash 1.5s ease-out;
+}
+
+@keyframes flash {
+  0%,
+  30% {
+    box-shadow: 0 0 0 2px rgba(108, 140, 255, 0.75), var(--shadow-card);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(108, 140, 255, 0), var(--shadow-card);
+  }
+}
+
+/* ---------- 目录页工具条 ---------- */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.search {
+  flex: 1;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: rgba(10, 14, 24, 0.55);
+  color: var(--text-1);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.search::placeholder {
+  color: var(--text-3);
+}
+
+.search:focus {
+  border-color: rgba(108, 140, 255, 0.6);
+  box-shadow: 0 0 0 3px rgba(108, 140, 255, 0.14);
+}
+
+.ghost-btn {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: rgba(10, 14, 24, 0.55);
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 160ms ease-out, background 160ms ease-out;
+}
+
+.ghost-btn:hover {
+  color: var(--text-1);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 18px;
+    gap: 14px;
+  }
+
+  /* 手机上复制热区尽量做大 */
+  .ep {
+    padding: 11px 8px;
+  }
+
+  .ep__copy {
+    width: 38px;
+    height: 38px;
+  }
+
+  .quote__text {
+    font-size: 15px;
+  }
+}
+
+
+/* 平板窄屏仍要三块并列：卡片内收一点、类型徽章让位给完整名称 */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .card {
+    gap: 12px;
+    padding: 18px 16px;
+  }
+
+  .card__title {
+    font-size: 16px;
+  }
+
+  .ep__namerow .pill {
+    display: none;
+  }
+
+  .ep {
+    padding: 9px 10px;
+  }
+}
