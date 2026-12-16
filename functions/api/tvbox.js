@@ -47,6 +47,12 @@ export async function onRequest({ request }) {
   }
 
   return new Response(JSON.stringify(body), {
-    headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+    headers: {
+      ...CORS,
+      'Content-Type': 'application/json; charset=utf-8',
+      // 配置是固定数据，让边缘缓存 5 分钟：客户端拿到的首字节从 2s 级降到几十毫秒，
+      // 改完配置最多等 5 分钟生效（也可在 URL 后加 ?v=xxx 强制刷新）
+      'Cache-Control': 'public, max-age=300, s-maxage=600',
+    },
   })
 }

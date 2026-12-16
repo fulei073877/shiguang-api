@@ -39,6 +39,26 @@ export async function buildTvboxConfig({ timeout = 20000 } = {}) {
 
   if (!sites.length) throw new Error('源配置里没有可用的 drpy 线路')
 
+  // key 必须全局唯一。TVBox / OK影视 的列表用 key 当 Compose 的 item key，
+  // 源配置里出现同名站点（如「看了么」有两条）时，客户端会直接崩或整份配置读不出来。
+  // 这里对重复的 key 加 #2 后缀，重复的 name 加空格数字，保证客户端能正常渲染。
+  const keyCount = new Map()
+  const nameCount = new Map()
+  for (const s of sites) {
+    const kc = keyCount.get(s.key) || 0
+    keyCount.set(s.key, kc + 1)
+    if (kc > 0) s.key = `${s.key}#${kc + 1}`
+
+    const nc = nameCount.get(s.name) || 0
+    nameCount.set(s.name, nc + 1)
+    if (nc > 0) s.name = `${s.name} ${nc + 1}`
+  }
+
+  // 源里的解析项有几个是占位符（url: "Demo"），留着点开只会报错，剔掉
+  const parses = (src.parses || []).filter(
+    (p) => p && typeof p.url === 'string' && p.url.trim() && p.url.trim() !== 'Demo',
+  )
+
   return {
     _comment:
       '拾光接口内置的 TVBox 配置：drpy 线路，脚本走 jsDelivr，不需要 spider jar。构建时自动生成，源地址见 scripts/tvbox-source.mjs',
@@ -47,7 +67,7 @@ export async function buildTvboxConfig({ timeout = 20000 } = {}) {
     wallpaper: '',
     sites,
     lives: (src.lives || []).map((l) => ({ ...l, url: abs(l.url), api: abs(l.api) })),
-    parses: src.parses || [],
+    parses,
     flags: src.flags || [],
     rules: src.rules || [],
     ads: src.ads || [],
@@ -59,5 +79,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const cfg = await buildTvboxConfig()
   const out = path.resolve(import.meta.dirname, '../data/tvbox.json')
   await fs.writeFile(out, JSON.stringify(cfg, null, 2))
-  console.log(`线路 ${cfg.sites.length} 条 · 直播 ${cfg.lives.length} 条 · 解析 ${cfg.parses.length} 个 → ${out}`)
+  console.log(`线路 ${cfg.sites.length} 条 · 直播 ${cfg.lives.length} 条 · 解析 ${cfg.parses.length} 条 → ${out}`)
 }
