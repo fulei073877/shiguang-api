@@ -1,0 +1,137 @@
+{
+  "name": "拾光接口",
+  "slogan": "常用接口，收成一页",
+  "hero": {
+    "title": "常用接口，收成一页",
+    "desc": "PC 壁纸、一言、TVBox 线路，点一行即复制完整链接。"
+  },
+  "since": "2026-05-25T00:00:00+08:00",
+  "theme": "dark",
+  "background": {
+    "endpoint": "/api/wallpaper?type=pc",
+    "overlay": 0.55
+  },
+  "image": {
+    "provider": "picx-rule",
+    "owner": "fulei073877",
+    "repo": "shiguang-images-hosting",
+    "branch": "master",
+    "rule": "https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}",
+    "fallbackRules": [
+      "https://gcore.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}"
+    ],
+    "dirs": {
+      "pc": "PC壁纸"
+    },
+    "ttl": 600
+  },
+  "groups": [
+    {
+      "id": "image",
+      "icon": "image",
+      "title": "图片壁纸",
+      "desc": "PC 随机壁纸，直出或 JSON",
+      "preview": "/api/wallpaper?type=pc",
+      "items": [
+        {
+          "id": "wallpaper",
+          "name": "随机壁纸",
+          "path": "/api/wallpaper",
+          "badge": "302",
+          "pinned": true
+        },
+        {
+          "id": "wallpaper-pc",
+          "name": "随机壁纸 · PC",
+          "path": "/api/wallpaper?type=pc",
+          "badge": "302",
+          "pinned": true
+        },
+        {
+          "id": "wallpaper-json",
+          "name": "壁纸 JSON",
+          "path": "/api/wallpaper?format=json",
+          "badge": "JSON",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "quote",
+      "icon": "quote",
+      "title": "一言文案",
+      "desc": "一句话、一段句子，随机取用",
+      "widget": "quote",
+      "items": [
+        {
+          "id": "quote-text",
+          "name": "随机一言",
+          "path": "/api/quote",
+          "badge": "TXT",
+          "pinned": true
+        },
+        {
+          "id": "quote-author",
+          "name": "一言 · 带出处",
+          "path": "/api/quote?withAuthor=1",
+          "badge": "TXT",
+          "pinned": true
+        },
+        {
+          "id": "quote-json",
+          "name": "一言 JSON",
+          "path": "/api/quote?format=json",
+          "badge": "JSON",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "tvbox",
+      "icon": "play",
+      "title": "影视线路",
+      "desc": "内置 221 条线路，粘上就能用",
+      "items": [
+        {
+          "id": "tvbox-config",
+          "name": "TVBox 配置",
+          "path": "/api/tvbox",
+          "badge": "JSON",
+          "pinned": true
+        },
+        {
+          "id": "tvbox-list",
+          "name": "线路列表",
+          "path": "/api/tvbox?format=list",
+          "badge": "JSON",
+          "pinned": true
+        },
+        {
+          "id": "tvbox-repo",
+          "name": "备用多仓地址",
+          "path": "/api/tvbox?mode=repo",
+          "badge": "JSON",
+          "pinned": true
+        }
+      ],
+      "tip": {
+        "label": "怎么用",
+        "text": "TVBox / 影视仓 的「设置 → 配置地址」里粘贴第一个地址，保存即拉到 221 条线路（脚本走 jsDelivr，不用下 jar）；某条失效就换一条，或改用备用多仓。"
+      }
+    }
+  ],
+  "footer": {
+    "copyright": "© 2026 拾光接口",
+    "links": [
+      {
+        "text": "博客",
+        "url": "https://blog.073877.xyz"
+      },
+      {
+        "text": "图床",
+        "url": "https://img.073877.xyz"
+      }
+    ],
+    "note": "接口免费开放，请勿高频刷取。"
+  }
+}
