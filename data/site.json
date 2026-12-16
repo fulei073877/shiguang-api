@@ -16,8 +16,9 @@
     "owner": "fulei073877",
     "repo": "shiguang-images-hosting",
     "branch": "master",
-    "rule": "https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}",
+    "rule": "https://cdn.073877.xyz/{{owner}}/{{repo}}/{{branch}}/{{path}}",
     "fallbackRules": [
+      "https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}",
       "https://gcore.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}"
     ],
     "dirs": {
@@ -116,7 +117,7 @@
       ],
       "tip": {
         "label": "怎么用",
-        "text": "TVBox / 影视仓 的「设置 → 配置地址」里粘贴第一个地址，保存即拉到 221 条线路（脚本走 jsDelivr，不用下 jar）；某条失效就换一条，或改用备用多仓。"
+        "text": "TVBox / 影视仓 的「设置 → 配置地址」里粘贴第一个地址，保存即拉到 221 条线路（脚本走本站代理，不用下 jar）；某条失效就换一条，或改用备用多仓。"
       }
     }
   ],
