@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>源站状态 · 拾光接口</title>
+  <meta name="description" content="MoonTV 影视采集源的实时可用状态：哪些站在线、哪些超时，一眼看清。">
+  <meta name="theme-color" content="#0b0f1a">
+  <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg">
+  <link rel="apple-touch-icon" href="/logo/logo.svg">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <style>
+    .st { display: block; padding: 34px 34px 12px; }
+
+    .st__head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 18px; margin-bottom: 20px; }
+    .st__titles { flex: 1 1 260px; min-width: 0; }
+    .st h1 { font-size: 25px; margin: 0 0 6px; letter-spacing: .01em; }
+    .st__sub { color: var(--text-2); font-size: 13.5px; margin: 0; line-height: 1.7; }
+
+    .st__score { display: flex; align-items: baseline; gap: 6px; color: var(--text-1); }
+    .st__score b { font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .st__score i { font-style: normal; font-size: 15px; color: var(--text-3); }
+
+    .st__bar { display: flex; gap: 2px; height: 6px; border-radius: 99px; overflow: hidden; background: rgba(255,255,255,.07); margin: 0 0 6px; }
+    .st__bar span { display: block; height: 100%; transition: width .5s ease; }
+    .st__bar span.on { background: var(--ok); }
+    .st__bar span.off { background: var(--err); opacity: .65; }
+    .st__meta { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--text-3); font-size: 12.5px; }
+
+    .st__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 20px 0 14px; }
+    .seg { display: inline-flex; background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 3px; }
+    .seg button {
+      appearance: none; border: 0; background: none; color: var(--text-2); font: inherit; font-size: 13px;
+      padding: 6px 14px; border-radius: var(--r-pill); cursor: pointer; transition: .18s; white-space: nowrap;
+    }
+    .seg button:hover { color: var(--text-1); }
+    .seg button[aria-pressed="true"] { background: var(--brand-grad); color: #fff; font-weight: 600; }
+    .seg button .n { opacity: .7; font-variant-numeric: tabular-nums; margin-left: 4px; font-size: 12px; }
+
+    .ghost {
+      appearance: none; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--text-1);
+      font: inherit; font-size: 13px; padding: 7px 15px; border-radius: var(--r-btn); cursor: pointer; transition: .18s;
+    }
+    .ghost:hover { background: rgba(255,255,255,.09); border-color: var(--card-border); }
+    .ghost:disabled { opacity: .55; cursor: default; }
+    .ghost svg { width: 14px; height: 14px; vertical-align: -2px; margin-right: 5px; }
+    .spinning svg { animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .st__list { list-style: none; margin: 0; padding: 0; }
+    .st__row {
+      display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid transparent; transition: .16s; cursor: pointer;
+    }
+    .st__row + .st__row { border-top-color: rgba(255,255,255,.045); border-top-left-radius: 0; border-top-right-radius: 0; }
+    .st__row:hover { background: rgba(255,255,255,.045); border-color: var(--line); border-radius: 10px; }
+    .st__row.is-off { opacity: .72; }
+    .st__row.is-off:hover { opacity: 1; }
+
+    .dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--text-3); }
+    .dot.ok { background: var(--ok); box-shadow: 0 0 0 3px rgba(52,211,153,.14); }
+    .dot.bad { background: var(--err); box-shadow: 0 0 0 3px rgba(248,113,113,.13); }
+    .dot.slow { background: var(--warn); box-shadow: 0 0 0 3px rgba(251,191,36,.14); }
+
+    .st__name { flex: 0 1 168px; min-width: 0; color: var(--text-1); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .st__host { flex: 1 1 180px; min-width: 0; color: var(--text-3); font-size: 12.5px; font-family: var(--font-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .st__cnt { flex: 0 0 auto; color: var(--text-2); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .st__st { flex: 0 0 92px; text-align: right; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .st__st.ok { color: var(--ok); }
+    .st__st.bad { color: var(--err); }
+    .st__st.slow { color: var(--warn); }
+    .st__copy { flex: 0 0 auto; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px; color: var(--text-3); background: rgba(255,255,255,.05); border: 0; cursor: pointer; }
+    .st__copy:hover { color: var(--text-1); background: rgba(255,255,255,.11); }
+    .st__copy svg { width: 13px; height: 13px; }
+
+    .st__empty, .st__err { padding: 40px 8px; text-align: center; color: var(--text-3); font-size: 13.5px; line-height: 1.8; }
+    .st__err { color: var(--err); }
+
+    .st__note { margin: 20px 0 24px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--text-3); font-size: 12.5px; line-height: 1.9; }
+    .st__note code { font-family: var(--font-mono); font-size: 12px; color: var(--text-2); background: rgba(255,255,255,.06); padding: 2px 6px; border-radius: 5px; }
+
+    @media (max-width: 700px) {
+      .st { padding: 24px 18px 10px; }
+      .st h1 { font-size: 21px; }
+      .st__score b { font-size: 28px; }
+      .st__row { flex-wrap: wrap; gap: 2px 8px; padding: 10px 6px; }
+      .st__name { flex: 1 1 auto; font-size: 13.5px; }
+      .st__cnt { flex: 0 0 auto; order: 2; font-size: 11.5px; opacity: .8; }
+      .st__st { flex: 0 0 auto; order: 2; }
+      .st__copy { order: 2; width: 24px; height: 24px; }
+      .st__host { flex: 1 1 100%; order: 3; min-width: 0; font-size: 11.5px; padding-left: 16px; line-height: 1.5; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg__layer" id="bgLayer"></div>
+    <div class="bg__overlay"></div>
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="/">
+      <img class="brand__logo" src="/logo/logo.svg" alt="拾光接口" width="40" height="40">
+      <span>拾光接口</span>
+    </a>
+    <nav class="nav__links">
+      <a href="/">首页</a>
+      <a href="/endpoints.html">全部接口</a>
+      <a href="/about.html">关于</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="card st">
+      <div class="st__head">
+        <div class="st__titles">
+          <h1>源站状态</h1>
+          <p class="st__sub">MoonTV 影视采集源逐个检测的结果。点任意一行复制该源地址，判断「搜不到片」是站挂了还是网络问题。</p>
+        </div>
+        <div class="st__score"><b id="alive">—</b><i>/ <span id="total">—</span> 可用</i></div>
+      </div>
+
+      <div class="st__bar" id="bar"><span class="on" style="width:0"></span><span class="off" style="width:100%"></span></div>
+      <div class="st__meta">
+        <span id="checkedAt">正在读取…</span>
+        <span id="srcTag"></span>
+      </div>
+
+      <div class="st__tools">
+        <div class="seg" role="group" aria-label="筛选">
+          <button data-filter="all" aria-pressed="true">全部 <span class="n" id="nAll">0</span></button>
+          <button data-filter="ok" aria-pressed="false">在线 <span class="n" id="nOk">0</span></button>
+          <button data-filter="bad" aria-pressed="false">异常 <span class="n" id="nBad">0</span></button>
+        </div>
+        <button class="ghost" id="refresh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>重新检测
+        </button>
+        <button class="ghost" id="copyJson">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>复制 JSON
+        </button>
+      </div>
+
+      <ul class="st__list" id="list"></ul>
+      <div class="st__empty" id="empty" hidden>没有符合条件的源。</div>
+      <div class="st__err" id="err" hidden></div>
+
+      <p class="st__note">
+        状态来自构建期与运行时的探活快照，<strong>不代表站点永远可用</strong>：这些源大多按 IP 限制，机房访问会被拒，而你家宽带可能正常。
+        「异常」只说明这一次没取到片单。<br>
+        JSON 原始数据：<code>/api/moontv?all=1</code>　强制重新检测：<code>/api/moontv?all=1&amp;fresh=1</code>
+      </p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__left">
+      <span>© 2026 拾光接口</span>
+      <span style="color:var(--text-3)">接口免费开放，请勿高频刷取。</span>
+    </div>
+    <div class="foot__links">
+      <a href="/">首页</a>
+      <a href="/endpoints.html">全部接口</a>
+    </div>
+  </footer>
+
+  <script>
+    const $ = (s) => document.querySelector(s)
+    const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>'
+    const ICON_DONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+
+    let data = null
+    let filter = 'all'
+
+    // 状态值可能是 ok / timeout / empty / http-403 / 具体异常名，统一翻成人话
+    const STATUS_TEXT = (s) => {
+      if (!s) return ['bad', '无响应']
+      if (s === 'ok') return ['ok', '正常']
+      if (s === 'timeout') return ['slow', '超时']
+      if (s === 'empty') return ['slow', '无片单']
+      if (/^http-(\d+)$/.test(s)) return ['bad', 'HTTP ' + s.slice(5)]
+      if (s === 'error') return ['bad', '连接失败']
+      return ['bad', /^[A-Za-z]*Error$/.test(s) ? '解析失败' : '检测失败']
+    }
+
+    const hostOf = (u) => { try { return new URL(u).host } catch { return u } }
+    const stripEmoji = (n) => n.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim() || n
+
+    function render() {
+      if (!data) return
+      const sites = data.sites || []
+      const okN = sites.filter((s) => s.ok).length
+      const badN = sites.length - okN
+
+      $('#alive').textContent = okN
+      $('#total').textContent = sites.length
+      $('#nAll').textContent = sites.length
+      $('#nOk').textContent = okN
+      $('#nBad').textContent = badN
+
+      const pct = sites.length ? (okN / sites.length) * 100 : 0
+      const bar = $('#bar')
+      bar.children[0].style.width = pct + '%'
+      bar.children[1].style.width = (100 - pct) + '%'
+
+      if (data.checked_at) {
+        const d = new Date(data.checked_at)
+        const diff = Math.round((Date.now() - d.getTime()) / 60000)
+        const ago = diff < 1 ? '刚刚' : diff < 60 ? diff + ' 分钟前' : Math.round(diff / 60) + ' 小时前'
+        $('#checkedAt').textContent = '检测于 ' + d.toLocaleString('zh-CN', { hour12: false }) + '（' + ago + '）'
+      } else {
+        $('#checkedAt').textContent = '检测时间未知'
+      }
+      $('#srcTag').textContent = data.from_snapshot ? '来自构建期快照' : '本次实时检测'
+
+      const shown = sites.filter((s) => filter === 'all' || (filter === 'ok' ? s.ok : !s.ok))
+      const list = $('#list')
+      list.innerHTML = ''
+      $('#empty').hidden = shown.length > 0
+
+      for (const s of shown) {
+        const [cls, txt] = STATUS_TEXT(s.status)
+        const li = document.createElement('li')
+        li.className = 'st__row' + (s.ok ? '' : ' is-off')
+        li.title = (s.ok ? '在线' : '异常：' + (s.status || '无响应')) + ' · 点击复制 ' + s.api
+        li.innerHTML =
+          '<span class="dot ' + (s.ok ? 'ok' : cls) + '"></span>' +
+          '<span class="st__name">' + esc(stripEmoji(s.name)) + '</span>' +
+          '<span class="st__host">' + esc(hostOf(s.api)) + '</span>' +
+          '<span class="st__cnt">' + (s.count ? s.count + ' 部' : '—') + '</span>' +
+          '<span class="st__st ' + cls + '">' + esc(txt) + '</span>' +
+          '<button class="st__copy" aria-label="复制地址">' + ICON_COPY + '</button>'
+
+        const btn = li.querySelector('.st__copy')
+        const doCopy = (e) => {
+          e.stopPropagation()
+          copy(s.api, btn)
+        }
+        btn.addEventListener('click', doCopy)
+        li.addEventListener('click', doCopy)
+        list.appendChild(li)
+      }
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+    }
+
+    async function copy(text, btn) {
+      try {
+        await navigator.clipboard.writeText(text)
+      } catch {
+        const ta = document.createElement('textarea')
+        ta.value = text
+        document.body.appendChild(ta)
+        ta.select()
+        document.execCommand('copy')
+        ta.remove()
+      }
+      if (btn) {
+        const old = btn.innerHTML
+        btn.innerHTML = ICON_DONE
+        btn.style.color = 'var(--ok)'
+        setTimeout(() => { btn.innerHTML = old; btn.style.color = '' }, 1200)
+      }
+    }
+
+    async function load(fresh) {
+      $('#err').hidden = true
+      const $btn = $('#refresh')
+      $btn.disabled = true
+      $btn.classList.add('spinning')
+      try {
+        const r = await fetch('/api/moontv?all=1' + (fresh ? '&fresh=1' : ''), { cache: 'no-store' })
+        if (!r.ok) throw new Error('HTTP ' + r.status)
+        data = await r.json()
+        render()
+      } catch (e) {
+        $('#err').textContent = '读取失败：' + e.message + '。稍后再试，或直接访问 /api/moontv?all=1'
+        $('#err').hidden = false
+      } finally {
+        $btn.disabled = false
+        $btn.classList.remove('spinning')
+      }
+    }
+
+    document.querySelectorAll('.seg button').forEach((b) => {
+      b.addEventListener('click', () => {
+        filter = b.dataset.filter
+        document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+        render()
+      })
+    })
+
+    $('#refresh').addEventListener('click', () => load(true))
+    $('#copyJson').addEventListener('click', (e) => copy(location.origin + '/api/moontv?all=1', e.currentTarget))
+
+    load(false)
+  </script>
+</body>
+</html>
