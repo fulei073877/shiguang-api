@@ -162,14 +162,14 @@
           "name": "线路列表",
           "path": "/api/tvbox?format=list",
           "badge": "JSON",
-          "pinned": true
+          "pinned": false
         },
         {
           "id": "tvbox-repo",
           "name": "备用多仓地址",
           "path": "/api/tvbox?mode=repo",
           "badge": "JSON",
-          "pinned": true
+          "pinned": false
         },
         {
           "id": "moontv-config",
@@ -183,12 +183,12 @@
           "name": "源站探活",
           "path": "/api/moontv?all=1",
           "badge": "JSON",
-          "pinned": false
+          "pinned": true
         }
       ],
       "tip": {
         "label": "怎么用",
-        "text": "TVBox / 影视仓：设置 → 配置地址，粘贴第一个地址，保存即拉到 221 条线路（脚本走本站代理，不用下 jar）。MoonTV / MooTV：把「MoonTV 配置」这条地址直接填进它的配置地址栏，只会下发当前能连通的采集站，挂掉的自动跳过；想自己看哪些源在飘，开「源站探活」。"
+        "text": "TVBox / 影视仓：设置 → 配置地址，粘贴第一条。MoonTV / MooTV：进 /admin → 配置文件，填「MoonTV 配置」的地址拉取，只下发当前能连通的源。"
       }
     }
   ],
