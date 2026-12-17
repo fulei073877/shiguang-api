@@ -42,8 +42,13 @@ const server = http.createServer(async (req, res) => {
   if (modPath) {
     try {
       const mod = await import(new URL(modPath, import.meta.url).href)
+      // 把浏览器的 UA 透给函数，本地才能验证"按设备自动适配壁纸"这类逻辑
+      const fwd = {}
+      for (const k of ['user-agent', 'referer', 'accept-language']) {
+        if (req.headers[k]) fwd[k] = req.headers[k]
+      }
       const response = await mod.onRequest({
-        request: new Request(`http://localhost:${PORT}${req.url}`, { method: req.method }),
+        request: new Request(`http://localhost:${PORT}${req.url}`, { method: req.method, headers: fwd }),
         env: {},
       })
       const headers = {}

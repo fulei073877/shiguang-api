@@ -91,10 +91,12 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 
 | 路径 | 返回 |
 | --- | --- |
-| `/api/wallpaper` | 302 到一张随机 PC 壁纸（默认 `type=pc`） |
-| `/api/wallpaper?type=pc` | 同上，显式指定 `PC/` 目录 |
-| `/api/wallpaper?type=phone` | 302 到一张随机手机壁纸（`phone/`） |
-| `/api/wallpaper?format=json` | `{"code":200,"type":"pc","dir":"PC","total":23,"url":"…"}` |
+| `/api/wallpaper` | 302 到一张随机壁纸，**按 UA 自动选**：手机/平板→`phone/`，电脑→`PC/` |
+| `/api/wallpaper?type=auto` | 同上，显式写自动 |
+| `/api/wallpaper?type=pc` | 只从 `PC/` 抽（横屏） |
+| `/api/wallpaper?type=phone` | 只从 `phone/` 抽（竖屏） |
+| `/api/wallpaper?type=all` | 所有已配置目录混在一起抽 |
+| `/api/wallpaper?format=json` | `{"code":200,"type":"pc","dir":"PC","device":"desktop","total":23,"url":"…"}` |
 | `/api/quote` | 纯文本一句 |
 | `/api/quote?withAuthor=1` | `句子 —— 作者《出处》` |
 | `/api/quote?format=json` | `{"code":200,"data":"…","from":"…"}` |

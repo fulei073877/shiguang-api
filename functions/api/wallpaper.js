@@ -1,8 +1,10 @@
 // functions/api/wallpaper.js
-// 路由：/api/wallpaper            → 302 跳到一张随机壁纸（默认 pc）
-//      /api/wallpaper?type=pc     → 同上，显式指定 PC 目录
-//      /api/wallpaper?type=phone  → 同上，手机壁纸
-//      /api/wallpaper?format=json → {"code":200,"type":"pc","total":23,"url":"https://..."}
+// 路由：/api/wallpaper              → 302 跳到一张随机壁纸，按访问设备自动选尺寸（手机→phone，电脑→PC）
+//      /api/wallpaper?type=auto     → 同上，显式写 auto 也是自动
+//      /api/wallpaper?type=pc       → 只从 PC 目录抽（横屏）
+//      /api/wallpaper?type=phone    → 只从 phone 目录抽（竖屏）
+//      /api/wallpaper?type=all      → 所有已配置目录混在一起抽
+//      /api/wallpaper?format=json   → {"code":200,"type":"pc","dir":"PC","device":"desktop","total":23,"url":"https://..."}
 // 配置来源：仓库里的 data/site.json → image 块（改配置不用动代码）
 
 // 兜底配置：读不到 site.json 时用这份，值与仓库里的 site.json 保持一致
@@ -26,6 +28,9 @@ const CORS = {
   'Access-Control-Allow-Methods': 'GET,HEAD,OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type',
 }
+
+// 手机 / 平板 / 微信内置浏览器都归到「手机」，其余按电脑处理
+const MOBILE_UA = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS|Windows Phone|MicroMessenger/i
 
 // 同一实例内缓存配置，避免每个请求都去读 site.json
 let cfgCache = null
@@ -135,44 +140,68 @@ async function getFiles(env, img, dir, origin) {
   return files
 }
 
+function json(body, status = 200, extra = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      ...CORS,
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      Vary: 'User-Agent',
+      ...extra,
+    },
+  })
+}
+
 export async function onRequest({ request, env }) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
 
   const url = new URL(request.url)
-  const type = url.searchParams.get('type') || 'pc'
+  const asked = (url.searchParams.get('type') || 'auto').trim().toLowerCase()
   const img = await resolveImage(url.origin)
-  const dir = img.dirs[type]
 
-  // 目录没建就明确 404，不回退到 pc，免得调用方以为拿到了竖屏图
-  if (!dir) {
-    return new Response(JSON.stringify({ code: 404, msg: `unknown type: ${type}` }), {
-      status: 404,
-      headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
-    })
+  // 先算设备：手机/平板 → phone，其余 → pc
+  const mobile = MOBILE_UA.test(request.headers.get('user-agent') || '')
+  const device = mobile ? 'mobile' : 'desktop'
+
+  // 自动适配时按设备落在 pc / phone 上；显式指定的类型照办
+  const type = asked === 'auto' ? (mobile ? 'phone' : 'pc') : asked
+
+  let dir = 'all'
+  let files = []
+
+  if (type === 'all') {
+    // 所有已配置目录合并成一个池子；目录清单来自 site.json → image.dirs
+    const seen = new Set()
+    for (const one of Object.values(img.dirs)) {
+      const list = await getFiles(env, img, one, url.origin)
+      for (const f of list) {
+        if (!seen.has(f)) {
+          seen.add(f)
+          files.push(f)
+        }
+      }
+    }
+  } else {
+    dir = img.dirs[type]
+    // 目录没配就明确 404，不回退到别的类型，免得调用方以为拿到了对应尺寸的图
+    if (!dir) return json({ code: 404, msg: `unknown type: ${type}` }, 404)
+    files = await getFiles(env, img, dir, url.origin)
   }
 
-  const files = await getFiles(env, img, dir, url.origin)
-  if (!files.length) {
-    return new Response(JSON.stringify({ code: 404, msg: `empty: ${dir}` }), {
-      status: 404,
-      headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
-    })
-  }
+  if (!files.length) return json({ code: 404, msg: `empty: ${dir}` }, 404)
 
   const { file, url: target } = await resolveTarget(env, img, files)
 
   if (url.searchParams.get('format') === 'json') {
-    return new Response(
-      JSON.stringify({ code: 200, type, dir, total: files.length, file: file.split('/').pop(), url: target }),
-      {
-        headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
-      }
-    )
+    const body = { code: 200, type, dir, device, total: files.length, file: file.split('/').pop(), url: target }
+    return json(body)
   }
 
   // 302 必须 no-store：带缓存的话 CDN 会把某一张固定下来，"随机"就名存实亡
+  // Vary: User-Agent 让「按设备自动适配」的缓存按设备分开
   return new Response(null, {
     status: 302,
-    headers: { ...CORS, Location: target, 'Cache-Control': 'no-store, max-age=0' },
+    headers: { ...CORS, Location: target, 'Cache-Control': 'no-store, max-age=0', Vary: 'User-Agent' },
   })
 }

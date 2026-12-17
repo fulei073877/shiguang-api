@@ -8,7 +8,7 @@
   "since": "2026-05-25T00:00:00+08:00",
   "theme": "dark",
   "background": {
-    "endpoint": "/api/wallpaper?type=pc",
+    "endpoint": "/api/wallpaper",
     "overlay": 0.55
   },
   "image": {
@@ -32,12 +32,12 @@
       "id": "image",
       "icon": "image",
       "title": "图片壁纸",
-      "desc": "PC / 手机随机壁纸，直出或 JSON",
-      "preview": "/api/wallpaper?type=pc",
+      "desc": "按设备自动给 PC / 手机壁纸，也能混抽全部目录",
+      "preview": "/api/wallpaper",
       "items": [
         {
           "id": "wallpaper",
-          "name": "随机壁纸",
+          "name": "随机壁纸 · 自动适配",
           "path": "/api/wallpaper",
           "badge": "302",
           "pinned": true
@@ -53,6 +53,13 @@
           "id": "wallpaper-phone",
           "name": "随机壁纸 · 手机",
           "path": "/api/wallpaper?type=phone",
+          "badge": "302",
+          "pinned": true
+        },
+        {
+          "id": "wallpaper-all",
+          "name": "随机壁纸 · 全部混抽",
+          "path": "/api/wallpaper?type=all",
           "badge": "302",
           "pinned": true
         },
