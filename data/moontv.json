@@ -1,0 +1,20 @@
+{
+  "_comment": "MoonTV / MooTV 用的采集站清单（苹果 CMS V10 接口）。接口 /api/moontv 会实时探活，只输出当前能用的站点。",
+  "cache_time": 3600,
+  "sites": [
+    { "key": "zuid", "name": "最大资源", "api": "https://api.zuidapi.com/api.php/provide/vod" },
+    { "key": "wujin", "name": "无尽资源", "api": "https://api.wujinapi.me/api.php/provide/vod" },
+    { "key": "lzi", "name": "量子资源", "api": "https://cj.lziapi.com/api.php/provide/vod" },
+    { "key": "ffzy", "name": "非凡资源", "api": "http://cj.ffzyapi.com/api.php/provide/vod" },
+    { "key": "mozhua", "name": "魔爪资源", "api": "https://mozhuazy.com/api.php/provide/vod" },
+    { "key": "jszy", "name": "极速资源", "api": "https://jszyapi.com/api.php/provide/vod" },
+    { "key": "bfzy", "name": "暴风资源", "api": "https://bfzyapi.com/api.php/provide/vod" },
+    { "key": "sony", "name": "索尼资源", "api": "https://suoniapi.com/api.php/provide/vod" },
+    { "key": "leshi", "name": "乐视资源", "api": "https://leshiapi.com/api.php/provide/vod" },
+    { "key": "haiwaikan", "name": "海外看", "api": "https://haiwaikan.com/api.php/provide/vod" },
+    { "key": "dyttzy", "name": "电影天堂", "api": "http://caiji.dyttzyapi.com/api.php/provide/vod" },
+    { "key": "heimuer", "name": "黑木耳", "api": "https://json.heimuer.xyz/api.php/provide/vod" },
+    { "key": "ruyi", "name": "如意资源", "api": "https://cj.rycjapi.com/api.php/provide/vod" },
+    { "key": "kuaifan", "name": "快帆资源", "api": "https://api.kuaifan.tv/api.php/provide/vod" }
+  ]
+}
