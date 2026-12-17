@@ -6,7 +6,7 @@ const $ = (sel, root = document) => root.querySelector(sel)
 /* ---------- 兜底配置：site.json 读不到时页面也完整可用 ---------- */
 const DEFAULT_SITE = {
   name: '拾光接口',
-  slogan: '常用接口，收成一页',
+  slogan: '一站式API接口平台',
   since: '2026-05-25T00:00:00+08:00',
   background: { endpoint: '/api/wallpaper?type=pc' },
   groups: [
