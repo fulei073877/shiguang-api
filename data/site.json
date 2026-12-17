@@ -148,7 +148,7 @@
       "id": "tvbox",
       "icon": "play",
       "title": "影视线路",
-      "desc": "TVBox 221 条线路 + MoonTV 实时可用源",
+      "desc": "TVBox 221 条线路 + MoonTV 订阅（Base58）",
       "items": [
         {
           "id": "tvbox-config",
@@ -158,30 +158,23 @@
           "pinned": true
         },
         {
-          "id": "tvbox-list",
-          "name": "线路列表",
-          "path": "/api/tvbox?format=list",
-          "badge": "JSON",
-          "pinned": false
-        },
-        {
-          "id": "moontv-config",
-          "name": "MoonTV 配置",
-          "path": "/moontv.json",
-          "badge": "JSON",
+          "id": "moontv-sub",
+          "name": "MoonTV 订阅",
+          "path": "/moontv.txt",
+          "badge": "TXT",
           "pinned": true
         },
         {
-          "id": "moontv-check",
-          "name": "源站探活",
-          "path": "/api/moontv?all=1",
+          "id": "moontv-config",
+          "name": "MoonTV 配置 JSON",
+          "path": "/moontv.json",
           "badge": "JSON",
           "pinned": true
         }
       ],
       "tip": {
         "label": "怎么用",
-        "text": "TVBox / 影视仓：设置 → 配置地址，粘贴第一条。MoonTV / MooTV：进 /admin → 配置文件，填「MoonTV 配置」的地址拉取，那是构建时筛好的静态配置，秒回、不会超时。"
+        "text": "TVBox / 影视仓：设置 → 配置地址，粘贴第一条。MoonTV / LunaTV v2：管理员设置 → 配置文件 → 配置订阅，填第二条（Base58 编码，专给订阅用）；要走离线配置或挂载文件就用第三条。想看每个源站活没活，访问 /api/moontv?all=1。"
       }
     }
   ],
