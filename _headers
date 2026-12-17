@@ -1,0 +1,18 @@
+# 拾光接口 · 边缘缓存与安全头
+# 静态页可缓存 2 分钟，减少每次访问都回源校验
+/*
+  Cache-Control: public, max-age=120
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# 接口必须实时：随机壁纸/一言每次都要新结果，禁止 CDN 与浏览器缓存
+/api/*
+  Cache-Control: no-store, max-age=0
+
+# 数据文件短缓存
+/data/*
+  Cache-Control: public, max-age=60
+
+# 图片清单快照
+/manifest/*
+  Cache-Control: public, max-age=300
