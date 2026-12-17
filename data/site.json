@@ -167,7 +167,7 @@
         {
           "id": "moontv-config",
           "name": "MoonTV 配置",
-          "path": "/api/moontv",
+          "path": "/moontv.json",
           "badge": "JSON",
           "pinned": true
         },
@@ -181,7 +181,7 @@
       ],
       "tip": {
         "label": "怎么用",
-        "text": "TVBox / 影视仓：设置 → 配置地址，粘贴第一条。MoonTV / MooTV：进 /admin → 配置文件，填「MoonTV 配置」的地址拉取，只下发当前能连通的源。"
+        "text": "TVBox / 影视仓：设置 → 配置地址，粘贴第一条。MoonTV / MooTV：进 /admin → 配置文件，填「MoonTV 配置」的地址拉取，那是构建时筛好的静态配置，秒回、不会超时。"
       }
     }
   ],
