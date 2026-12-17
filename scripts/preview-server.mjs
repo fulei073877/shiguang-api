@@ -1,0 +1,100 @@
+// scripts/preview-server.mjs —— 本地预览：静态资源 + 真的跑一遍边缘函数
+// 用法：node build.mjs && node scripts/preview-server.mjs  然后打开 http://localhost:8080
+// 只用来看效果和调样式，不参与线上构建
+
+import http from 'node:http'
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const HERE = path.dirname(fileURLToPath(import.meta.url))
+const DIST = path.join(HERE, '..', 'dist')
+const PORT = Number(process.env.PORT || 8080)
+
+// 与 functions/api 下的文件名一一对应
+const routes = {
+  '/api/wallpaper': '../functions/api/wallpaper.js',
+  '/api/quote': '../functions/api/quote.js',
+  '/api/tvbox': '../functions/api/tvbox.js',
+  '/api/tvbox-js': '../functions/api/tvbox-js.js',
+  '/api/pc_wallpaper': '../functions/api/pc_wallpaper.js',
+  '/api/pc_wallpaper/json': '../functions/api/pc_wallpaper/json.js',
+  '/api/phone_wallpaper': '../functions/api/phone_wallpaper.js',
+  '/api/local_img': '../functions/api/local_img.js',
+  '/api/yan': '../functions/api/yan.js',
+  '/api/yan/json': '../functions/api/yan/json.js',
+}
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.txt': 'text/plain; charset=utf-8',
+}
+
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, `http://localhost:${PORT}`)
+  const pathname = decodeURIComponent(url.pathname)
+
+  // 1. 接口：走真实函数
+  const modPath = routes[pathname]
+  if (modPath) {
+    try {
+      const mod = await import(new URL(modPath, import.meta.url).href)
+      const response = await mod.onRequest({
+        request: new Request(`http://localhost:${PORT}${req.url}`, { method: req.method }),
+        env: {},
+      })
+      const headers = {}
+      response.headers.forEach((v, k) => (headers[k] = v))
+
+      // 本地预览专用：把壁纸的 302 代取成图片字节，避免预览时依赖外网跳转
+      // 线上是真 302，不经过这一步
+      if (response.status === 302 && pathname === '/api/wallpaper') {
+        const loc = response.headers.get('Location')
+        try {
+          const img = await fetch(loc)
+          if (img.ok) {
+            res.writeHead(200, {
+              'Content-Type': img.headers.get('Content-Type') || 'image/jpeg',
+              'Cache-Control': 'no-store',
+            })
+            res.end(Buffer.from(await img.arrayBuffer()))
+            return
+          }
+        } catch {}
+      }
+
+      res.writeHead(response.status, headers)
+      const body = response.body ? Buffer.from(await response.arrayBuffer()) : null
+      res.end(body)
+    } catch (e) {
+      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' })
+      res.end('函数执行出错：' + e.message)
+    }
+    return
+  }
+
+  // 2. 静态资源
+  let file = path.join(DIST, pathname)
+  if (pathname === '/' || pathname.endsWith('/')) file = path.join(DIST, 'index.html')
+
+  try {
+    const buf = await readFile(file)
+    res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' })
+    res.end(buf)
+  } catch {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' })
+    res.end('not found')
+  }
+})
+
+server.listen(PORT, () => {
+  console.log(`本地预览：http://localhost:${PORT}`)
+  console.log('改完 data/*.json 直接刷新即可；改了 functions 下的代码需要重启')
+})
