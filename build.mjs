@@ -14,6 +14,24 @@ const CACHE_DIR = path.join(ROOT, 'manifest-cache')
 const IMG_RE = /\.(jpe?g|png|webp|gif|avif)$/i
 const MAX_SIZE = 20 * 1024 * 1024
 
+// MoonTV / LunaTV v2 的「配置订阅」要的是 Base58 编码后的 JSON 文本，
+// 字母表是比特币那套（去掉了 0 O I l），解码后就是标准 config.json
+const B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz'
+function base58Encode(bytes) {
+  let n = 0n
+  for (const b of bytes) n = n * 256n + BigInt(b)
+  let out = ''
+  while (n > 0n) {
+    out = B58[Number(n % 58n)] + out
+    n /= 58n
+  }
+  for (const b of bytes) {
+    if (b !== 0) break
+    out = '1' + out
+  }
+  return out || '1'
+}
+
 const site = JSON.parse(await readFile(path.join(DATA_DIR, 'site.json'), 'utf8'))
 const img = site.image || {}
 const dirs = img.dirs || {}
@@ -191,15 +209,19 @@ try {
   const status = await probeMoontv()
   await writeFile(path.join(OUT, 'data', 'moontv-status.json'), JSON.stringify(status))
 
-  // 顺便生成「成品配置」：筛选后的标准 MoonTV config，纯静态文件，
-  // 客户端可以直接填 /moontv.json，不经过边缘函数，最快也最稳
+  // 顺便生成「成品配置」：筛选后的标准 MoonTV config，纯静态文件
   const alive = status.sites.filter((s) => s.ok)
   const useList = alive.length >= 2 ? alive : status.sites
   const apiSite = {}
   for (const s of useList) apiSite[s.key] = { api: s.api, name: s.name }
   const finalCfg = { cache_time: 7200, api_site: apiSite }
-  await writeFile(path.join(OUT, 'moontv.json'), JSON.stringify(finalCfg, null, 2))
+  const body = JSON.stringify(finalCfg, null, 2)
+  await writeFile(path.join(OUT, 'moontv.json'), body)
   await writeFile(path.join(OUT, 'data', 'moontv-config.json'), JSON.stringify(finalCfg))
+  // 订阅地址：MoonTV / LunaTV v2 的「配置订阅」只认 Base58 编码后的 JSON 文本
+  const b58 = base58Encode(Buffer.from(JSON.stringify(finalCfg), 'utf8'))
+  await writeFile(path.join(OUT, 'moontv.txt'), b58)
+  console.log(`   Base58 订阅已生成：${b58.length} 字符`)
   console.log(`✅ MoonTV 探活快照：${status.alive}/${status.total} 可用，静态配置下发 ${useList.length} 个源`)
 } catch (e) {
   console.warn('⚠️ MoonTV 探活失败，接口回退到运行时实时探活：', e.message)
