@@ -51,6 +51,7 @@ const ICONS = {
   copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 6.5A2.5 2.5 0 0 0 12.5 4H6.5A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>',
   link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12.5a3.5 3.5 0 0 1 0-5l2-2a3.5 3.5 0 0 1 5 5l-1 1"/><path d="M15 11.5a3.5 3.5 0 0 1 0 5l-2 2a3.5 3.5 0 0 1-5-5l1-1"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M13 6.5 18.5 12 13 17.5"/></svg>',
 }
 
 const COPY_ICON = ICONS.copy
@@ -325,6 +326,17 @@ function buildCard(group, opts = {}) {
     }
     card.appendChild(tip)
   }
+
+  // 卡底右下角：钉到全部接口页的对应分类（#group-xxx 会被目录页接住并选中）
+  const foot = document.createElement('div')
+  foot.className = 'card__foot'
+  // 单文件预览没有 /endpoints.html，走它自己的 hash 路由
+  const allHref = window.__PREVIEW_ROUTE__
+    ? `#/all/${esc(group.id)}`
+    : `/endpoints.html#group-${esc(group.id)}`
+  foot.innerHTML = `<a class="card__all" href="${allHref}" aria-label="去全部接口页的「${esc(group.title)}」">全部接口${ICONS.arrow}</a>`
+  card.appendChild(foot)
+
   return card
 }
 
@@ -494,7 +506,6 @@ function renderEndpoints(groups) {
   const list = $('#apiList')
   const foot = $('#apiFoot')
   const input = $('#search')
-  const copyAllBtn = $('#copyAll')
   if (!side || !list) return
 
   const rows = groups.flatMap((g) => (g.items || []).map((it) => ({ item: it, group: g })))
@@ -552,15 +563,6 @@ function renderEndpoints(groups) {
         e.preventDefault()
         input.focus()
       }
-    })
-  }
-
-  if (copyAllBtn) {
-    copyAllBtn.addEventListener('click', async () => {
-      const links = shownRows().map((r) => toUrl(r.item))
-      if (!links.length) return
-      const ok = await copyText(links.join('\n'))
-      toast(ok ? `已复制 ${links.length} 条链接` : '复制失败，请手动选择')
     })
   }
 

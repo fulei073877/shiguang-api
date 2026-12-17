@@ -82,7 +82,11 @@ const server = http.createServer(async (req, res) => {
 
   try {
     const buf = await readFile(file)
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' })
+    // 本地预览不缓存，改完刷新就能看到，免得浏览器拿着旧 js
+    res.writeHead(200, {
+      'Content-Type': MIME[path.extname(file)] || 'application/octet-stream',
+      'Cache-Control': 'no-store, must-revalidate',
+    })
     res.end(buf)
   } catch {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' })

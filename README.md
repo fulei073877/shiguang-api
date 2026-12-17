@@ -20,7 +20,7 @@
 │   ├── tvbox.js       # /api/tvbox（配置 / ?format=list / ?mode=repo）
 │   └── joke.js 等      # /api/joke、/api/humor、/api/tvbox-js（旧路径别名已全部删除）
 ├── index.html         # 首页：三栏玻璃卡
-├── endpoints.html     # 全部接口：左分类 + 右列表（搜索 + 复制全部）
+├── endpoints.html     # 全部接口：左分类 + 右列表（搜索 + 分类筛选）
 ├── styles/            # tokens · layout · components · endpoints
 ├── js/app.js          # 渲染、复制、Toast、渐隐展开
 ├── logo/              # 拾光 logo 与 favicon（内联 SVG，2.6KB，改配色只动 rect 的 gradient）

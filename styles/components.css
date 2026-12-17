@@ -351,6 +351,45 @@
   letter-spacing: 0.4px;
 }
 
+/* 卡片右下角：去全部接口页的对应分类 */
+.card__foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: 2px;
+}
+
+.card__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: var(--text-3);
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 160ms ease-out, background 160ms ease-out;
+}
+
+.card__all svg {
+  width: 13px;
+  height: 13px;
+  transition: transform 160ms ease-out;
+}
+
+.card__all:hover {
+  color: var(--text-1);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.card__all:hover svg {
+  transform: translateX(2px);
+}
+
+.card__tip + .card__foot {
+  margin-top: 0;
+}
+
 /* 查看更多 */
 .more {
   display: inline-flex;

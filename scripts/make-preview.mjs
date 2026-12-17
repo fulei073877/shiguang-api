@@ -65,6 +65,7 @@ body = body
 // ---- mock：把函数接口换成本地数据，静态托管也能看到真实观感 ----
 const mock = `
 window.__API_BASE__ = 'https://api.073877.xyz'
+window.__PREVIEW_ROUTE__ = true
 const PREVIEW_SITE = ${JSON.stringify(site)}
 const PREVIEW_QUOTES = ${JSON.stringify(quotes)}
 const __realFetch = window.fetch ? window.fetch.bind(window) : null
@@ -82,8 +83,9 @@ window.fetch = function (input, init) {
 
 // ---- 首页 / 全部接口 两个视图切换 ----
 const router = `
-const previewRoute = () => {
-  const isAll = location.hash.replace(/^#\\/?/, '') === 'all'
+const previewRoute = async () => {
+  const parts = location.hash.replace(/^#\\/?/, '').split('/')
+  const isAll = parts[0] === 'all'
   document.body.dataset.page = isAll ? 'endpoints' : 'home'
   const home = document.getElementById('mainHome')
   const api = document.getElementById('mainApi')
@@ -95,7 +97,12 @@ const previewRoute = () => {
     link.href = isAll ? '#/' : '#/all'
   }
   if (isAll) window.scrollTo(0, 0)
-  boot()
+  await boot()
+  // #/all/<分类>：boot 渲染完直接点开左侧对应分类
+  const wantGroup = isAll ? parts[1] : ''
+  if (!wantGroup) return
+  const groupBtn = document.querySelector('.side__item[data-group="' + wantGroup + '"]')
+  if (groupBtn) groupBtn.click()
 }
 window.addEventListener('hashchange', previewRoute)
 if (location.hash) previewRoute()
