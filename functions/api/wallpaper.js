@@ -3,7 +3,7 @@
 //      /api/wallpaper?type=auto     → 同上，显式写 auto 也是自动
 //      /api/wallpaper?type=pc       → 只从 PC 目录抽（横屏）
 //      /api/wallpaper?type=phone    → 只从 phone 目录抽（竖屏）
-//      /api/wallpaper?format=json   → {"code":200,"type":"pc","dir":"PC","device":"desktop","total":23,"url":"https://..."}
+//      /api/wallpaper?format=json   → {"code":200,"type":"pc","dir":"PC","device":"desktop","total":286,"url":"https://..."}
 // 配置来源：仓库里的 data/site.json → image 块（改配置不用动代码）
 
 // 兜底配置：读不到 site.json 时用这份，值与仓库里的 site.json 保持一致
@@ -105,36 +105,83 @@ function collect(tree, dir) {
   return out
 }
 
-// 清单三级取数：KV 缓存 → jsDelivr 实时清单 → 构建期快照
+// 清单取数优先级：内存/KV 缓存 → GitHub 原生文件树 → 构建期快照 → jsDelivr 文件树
+// 为什么不以 jsDelivr 为主：它对部分仓库的元数据会长期停留在旧快照（目录改名后就不认了），
+// 结果就是「目录里有几百张图，接口只认得几十张」。
+const memCache = new Map()
+
+// GitHub 自己的 git/trees：目录改名、增删文件都能立刻反映
+async function listFromGithub(img, dir) {
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${img.owner}/${img.repo}/git/trees/${img.branch}?recursive=1`,
+      { headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'shiguang-api' } }
+    )
+    if (!res.ok) return []
+    const data = await res.json()
+    return (data.tree || [])
+      .filter(
+        (n) =>
+          n.type === 'blob' &&
+          n.path.startsWith(dir + '/') &&
+          IMG_RE.test(n.path) &&
+          (n.size || 0) <= MAX_SIZE
+      )
+      .map((n) => n.path)
+  } catch {
+    return []
+  }
+}
+
+async function listFromJsdelivr(img, dir) {
+  try {
+    const res = await fetch(
+      `https://data.jsdelivr.com/v1/packages/gh/${img.owner}/${img.repo}@${img.branch}`,
+      { headers: { Accept: 'application/json' } }
+    )
+    if (!res.ok) return []
+    return collect(await res.json(), dir)
+  } catch {
+    return []
+  }
+}
+
+async function listFromSnapshot(origin, dir) {
+  try {
+    const snap = await fetch(`${origin}/manifest/${encodeURIComponent(dir)}.json`)
+    if (!snap.ok) return []
+    return (await snap.json()).files || []
+  } catch {
+    return []
+  }
+}
+
 async function getFiles(env, img, dir, origin) {
   const kv = env && env.SG_KV
   const key = `list:${img.branch}:${dir}`
   const now = Date.now()
   const ttlMs = (img.ttl || 600) * 1000
 
+  const mem = memCache.get(key)
+  if (mem && now - mem.t < ttlMs && mem.files && mem.files.length) return mem.files
+
   if (kv) {
     const hit = await kv.get(key, { type: 'json' })
-    if (hit && now - hit.t < ttlMs && hit.files && hit.files.length) return hit.files
+    if (hit && now - hit.t < ttlMs && hit.files && hit.files.length) {
+      memCache.set(key, hit)
+      return hit.files
+    }
   }
 
-  let files = []
-  try {
-    const res = await fetch(
-      `https://data.jsdelivr.com/v1/packages/gh/${img.owner}/${img.repo}@${img.branch}`,
-      { headers: { Accept: 'application/json' } }
-    )
-    if (res.ok) files = collect(await res.json(), dir)
-  } catch {}
+  let files = await listFromGithub(img, dir)
+  // GitHub 匿名接口是 60 次/小时/IP，云函数共享出口经常打满，退回同源构建快照更可靠
+  if (!files.length) files = await listFromSnapshot(origin, dir)
+  if (!files.length) files = await listFromJsdelivr(img, dir)
 
-  if (!files.length) {
-    try {
-      const snap = await fetch(`${origin}/manifest/${encodeURIComponent(dir)}.json`)
-      if (snap.ok) files = (await snap.json()).files || []
-    } catch {}
-  }
-
-  if (files.length && kv) {
-    await kv.put(key, JSON.stringify({ t: now, files }))
+  if (files.length) {
+    const entry = { t: now, files }
+    memCache.set(key, entry)
+    if (kv) await kv.put(key, JSON.stringify(entry))
   }
   return files
 }
