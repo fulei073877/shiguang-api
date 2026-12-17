@@ -30,18 +30,23 @@ async function loadConfig(origin) {
 }
 
 // 探活一个采集站：能返回 {code:1, list:[...]} 才算活着
+// 注意：边缘函数运行时不一定支持 AbortSignal.timeout，这里用 Promise.race 兜底超时
+function withTimeout(promise, ms) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms)),
+  ])
+}
+
 async function probeOne(site) {
   try {
-    const res = await fetch(`${site.api}?ac=list`, {
-      headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(PROBE_TIMEOUT),
-    })
+    const res = await withTimeout(fetch(`${site.api}?ac=list`, { headers: { Accept: 'application/json' } }), PROBE_TIMEOUT)
     if (!res.ok) return { ...site, ok: false, status: res.status }
-    const data = await res.json().catch(() => null)
+    const data = await withTimeout(res.json(), PROBE_TIMEOUT).catch(() => null)
     const list = (data && (data.list || data.data)) || []
     return { ...site, ok: !!(data && (data.code === 1 || data.code === '1') && list.length), count: list.length }
   } catch (e) {
-    return { ...site, ok: false, status: e.name }
+    return { ...site, ok: false, status: e.name || 'error' }
   }
 }
 
