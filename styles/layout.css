@@ -218,9 +218,9 @@ body {
   justify-content: space-between;
   gap: 16px;
   border-top: 1px solid var(--line);
-  background: rgba(9, 13, 22, 0.84);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  background: rgba(8, 12, 22, 0.42); /* 与顶部导航一致：半透明 + 磨砂 */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--text-3);
   font-size: 12px;
 }
@@ -334,7 +334,6 @@ body {
     align-items: center;
     gap: 2px 12px;
     padding: 9px 16px calc(9px + env(safe-area-inset-bottom, 0px));
-    background: rgba(9, 13, 22, 0.93);
   }
 
   .foot__left {
