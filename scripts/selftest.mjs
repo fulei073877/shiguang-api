@@ -88,7 +88,8 @@ const UA_MOBILE =
   const res = await call(wallpaper, '/api/wallpaper?format=json', { 'user-agent': UA_DESKTOP })
   const body = await res.json()
   assert.equal(body.code, 200)
-  assert.equal(body.total, 23, '应从构建快照读到 23 张')
+  // 不再写死张数：只要明显低于真实规模就说明清单退化（曾因 jsDelivr 旧快照只剩 23 张）
+  assert.ok(body.total > 100, `PC 清单数量异常：${body.total} 张`)
   assert.equal(body.type, 'pc')
   assert.equal(body.device, 'desktop')
   console.log('✅ 壁纸 JSON total =', body.total, '｜ type =', body.type, '｜ device =', body.device)
@@ -104,6 +105,7 @@ const UA_MOBILE =
 
   const json = await (await call(wallpaper, '/api/wallpaper?type=phone&format=json')).json()
   assert.equal(json.code, 200)
+  assert.ok(json.total > 20, `手机清单数量异常：${json.total} 张`)
   console.log('✅ 手机壁纸 JSON total =', json.total, '｜ dir =', json.dir)
 }
 
