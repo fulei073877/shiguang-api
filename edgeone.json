@@ -2,5 +2,51 @@
   "installCommand": "npm install --no-audit --no-fund",
   "buildCommand": "node build.mjs",
   "outputDirectory": "dist",
-  "nodeVersion": "22.11.0"
+  "nodeVersion": "22.11.0",
+  "caches": [
+    { "source": "/", "cacheTtl": 300 },
+    { "source": "/index.html", "cacheTtl": 300 },
+    { "source": "/endpoints.html", "cacheTtl": 300 },
+    { "source": "/about.html", "cacheTtl": 600 },
+    { "source": "/manifest/*", "cacheTtl": 300 },
+    { "source": "/data/*", "cacheTtl": 60 },
+    { "source": "/api/*", "cacheTtl": 0 }
+  ],
+  "headers": [
+    {
+      "source": "/*",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
+    },
+    {
+      "source": "/index.html",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
+    },
+    {
+      "source": "/endpoints.html",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
+    },
+    {
+      "source": "/about.html",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=600" }]
+    },
+    {
+      "source": "/data/*",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=60" }]
+    },
+    {
+      "source": "/manifest/*",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
+    },
+    {
+      "source": "/api/*",
+      "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }]
+    }
+  ]
 }
