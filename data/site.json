@@ -174,7 +174,40 @@
       ],
       "tip": {
         "label": "怎么用",
-        "text": "TVBox / 影视仓：设置 → 配置地址，粘贴第一条。MoonTV / LunaTV v2：管理员设置 → 配置文件 → 配置订阅，填第二条（Base58 编码，专给订阅用）；要走离线配置或挂载文件就用第三条。想看每个源站活没活，访问 /api/moontv?all=1。"
+        "text": "TVBox / 影视仓：设置 → 配置地址，粘贴第一条。MoonTV / LunaTV v2：管理员设置 → 配置文件 → 配置订阅，填第二条（Base58，专给订阅用）；离线配置或挂载文件用第三条。"
+      }
+    },
+    {
+      "id": "tvbox-tools",
+      "icon": "play",
+      "title": "线路工具",
+      "desc": "线路清单、备用多仓、MoonTV 源站实时状态",
+      "items": [
+        {
+          "id": "tvbox-list",
+          "name": "线路列表",
+          "path": "/api/tvbox?format=list",
+          "badge": "JSON",
+          "pinned": true
+        },
+        {
+          "id": "tvbox-repo",
+          "name": "备用多仓地址",
+          "path": "/api/tvbox?mode=repo",
+          "badge": "JSON",
+          "pinned": true
+        },
+        {
+          "id": "moontv-check",
+          "name": "源站探活",
+          "path": "/api/moontv?all=1",
+          "badge": "JSON",
+          "pinned": true
+        }
+      ],
+      "tip": {
+        "label": "什么时候用",
+        "text": "线路列表看全部 221 条的名字和类型；某条 TVBox 线路失效就换备用多仓；MoonTV 里搜不到片时看源站探活，判断是那个站挂了还是你网络的问题。"
       }
     }
   ],
