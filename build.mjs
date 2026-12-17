@@ -184,6 +184,17 @@ try {
   console.warn('⚠️ TVBox 配置拉取失败，使用仓库内 fallback：', e.message)
 }
 
+// MoonTV 配置：构建时把采集站探活结果写成静态快照，
+// /api/moontv 直接读这份，秒回，避免客户端拉取时超时报「拉取错误」
+try {
+  const { probeMoontv } = await import('./scripts/moontv-probe.mjs')
+  const status = await probeMoontv()
+  await writeFile(path.join(OUT, 'data', 'moontv-status.json'), JSON.stringify(status))
+  console.log(`✅ MoonTV 探活快照：${status.alive}/${status.total} 可用`)
+} catch (e) {
+  console.warn('⚠️ MoonTV 探活失败，接口回退到运行时实时探活：', e.message)
+}
+
 for (const f of await readdir(ROOT)) {
   if (f.endsWith('.html') || f === 'robots.txt' || f === '_headers') {
     await cp(path.join(ROOT, f), path.join(OUT, f))
