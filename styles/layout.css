@@ -212,7 +212,7 @@ body {
   z-index: 40;
   width: 100%;
   margin: 0;
-  padding: 12px max(24px, calc((100vw - 1120px) / 2 + 32px));
+  padding: 12px 32px; /* 与顶部导航同一套边距：版权贴左端、入口贴右端 */
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -249,8 +249,7 @@ body {
 
 /* 断点：900 以下两列，影视线路独占一行；900 以上始终三块并列 */
 @media (max-width: 899px) {
-  .wrap,
-  .foot {
+  .wrap {
     padding-left: 24px;
     padding-right: 24px;
   }
