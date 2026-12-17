@@ -4,6 +4,7 @@
 //      /api/wallpaper?type=pc       → 只从 PC 目录抽（横屏）
 //      /api/wallpaper?type=phone    → 只从 phone 目录抽（竖屏）
 //      /api/wallpaper?format=json   → {"code":200,"type":"pc","dir":"PC","device":"desktop","total":286,"url":"https://..."}
+//      /api/wallpaper?refresh=1     → 跳过 10 分钟清单缓存立刻回源（图床刚传完图、想马上看到时用）
 // 配置来源：仓库里的 data/site.json → image 块（改配置不用动代码）
 
 // 兜底配置：读不到 site.json 时用这份，值与仓库里的 site.json 保持一致
@@ -178,20 +179,30 @@ async function listFromSnapshot(origin, dir) {
   }
 }
 
-async function getFiles(env, img, dir, origin) {
+async function getFiles(env, img, dir, origin, force = false) {
   const kv = env && env.SG_KV
   const key = `list:${img.branch}:${dir}`
   const now = Date.now()
   const ttlMs = (img.ttl || 600) * 1000
 
-  const mem = memCache.get(key)
-  if (mem && now - mem.t < ttlMs && mem.files && mem.files.length) return mem.files
+  if (force) {
+    // ?refresh=1：图床刚加了图、想立刻看到时用，跳过内存与 KV 缓存直接回源
+    memCache.delete(key)
+    if (kv) {
+      try {
+        await kv.delete(key)
+      } catch {}
+    }
+  } else {
+    const mem = memCache.get(key)
+    if (mem && now - mem.t < ttlMs && mem.files && mem.files.length) return mem.files
 
-  if (kv) {
-    const hit = await kv.get(key, { type: 'json' })
-    if (hit && now - hit.t < ttlMs && hit.files && hit.files.length) {
-      memCache.set(key, hit)
-      return hit.files
+    if (kv) {
+      const hit = await kv.get(key, { type: 'json' })
+      if (hit && now - hit.t < ttlMs && hit.files && hit.files.length) {
+        memCache.set(key, hit)
+        return hit.files
+      }
     }
   }
 
@@ -240,7 +251,7 @@ export async function onRequest({ request, env }) {
   // 目录没配就明确 404，不回退到别的类型，免得调用方以为拿到了对应尺寸的图
   if (!dir) return json({ code: 404, msg: `unknown type: ${type}` }, 404)
 
-  const files = await getFiles(env, img, dir, url.origin)
+  const files = await getFiles(env, img, dir, url.origin, url.searchParams.get('refresh') === '1')
 
   if (!files.length) return json({ code: 404, msg: `empty: ${dir}` }, 404)
 
