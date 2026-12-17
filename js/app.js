@@ -274,10 +274,11 @@ function buildCard(group, opts = {}) {
     return card
   }
 
-  // 每次打开只摆 3 条，随机的；要看全的走右下角「全部接口」
+  // 一组不超过 6 条就全摆出来，免得随机漏掉常用接口；再多才随机挑 6 条，全量走右下角「全部接口」
+  const shownItems = items.length <= 6 ? items : pickRandom(items, 6)
   const list = document.createElement('ul')
   list.className = 'ep-list'
-  pickRandom(items, 3).forEach((it) => {
+  shownItems.forEach((it) => {
     const li = document.createElement('li')
     li.appendChild(buildRow(it, group))
     list.appendChild(li)
