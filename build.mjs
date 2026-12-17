@@ -216,7 +216,6 @@ try {
   const { probeMoontv } = await import('./scripts/moontv-probe.mjs')
   const status = await probeMoontv()
   await writeFile(path.join(OUT, 'data', 'moontv-status.json'), JSON.stringify(status))
-  await writeFile(path.join(DATA_DIR, 'moontv-status.json'), JSON.stringify(status))
 
   // 顺便生成「成品配置」：筛选后的标准 MoonTV config，纯静态文件，
   // 客户端可以直接填 /moontv.json，不经过边缘函数，最快也最稳
@@ -245,7 +244,7 @@ try {
   const finalCfg = { cache_time: 7200, api_site: apiSite }
   const body = JSON.stringify(finalCfg, null, 2)
   await writeFile(path.join(OUT, 'moontv.json'), body)
-  await writeFile(path.join(DATA_DIR, 'moontv-config.json'), JSON.stringify(finalCfg))
+  await writeFile(path.join(OUT, 'data', 'moontv-config.json'), JSON.stringify(finalCfg))
   // 订阅地址：MoonTV / LunaTV v2 的「配置订阅」只认 Base58 编码后的 JSON 文本
   const b58 = base58Encode(Buffer.from(JSON.stringify(finalCfg), 'utf8'))
   await writeFile(path.join(OUT, 'moontv.txt'), b58)
