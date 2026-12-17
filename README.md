@@ -95,7 +95,6 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 | `/api/wallpaper?type=auto` | 同上，显式写自动 |
 | `/api/wallpaper?type=pc` | 只从 `PC/` 抽（横屏） |
 | `/api/wallpaper?type=phone` | 只从 `phone/` 抽（竖屏） |
-| `/api/wallpaper?type=all` | 所有已配置目录混在一起抽 |
 | `/api/wallpaper?format=json` | `{"code":200,"type":"pc","dir":"PC","device":"desktop","total":23,"url":"…"}` |
 | `/api/quote` | 纯文本一句 |
 | `/api/quote?withAuthor=1` | `句子 —— 作者《出处》` |

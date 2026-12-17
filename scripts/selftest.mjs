@@ -107,21 +107,6 @@ const UA_MOBILE =
   console.log('✅ 手机壁纸 JSON total =', json.total, '｜ dir =', json.dir)
 }
 
-// 3.5 全部混抽：total 应为所有目录之和（23 + 91 = 114）
-{
-  const json = await (await call(wallpaper, '/api/wallpaper?type=all&format=json')).json()
-  assert.equal(json.code, 200)
-  assert.equal(json.type, 'all')
-  assert.equal(json.total, 114, '混抽应合并所有目录，实际：' + json.total)
-  console.log('✅ 全部混抽 total =', json.total, '｜ dir =', json.dir)
-
-  const res = await call(wallpaper, '/api/wallpaper?type=all&n=' + Date.now())
-  assert.equal(res.status, 302)
-  const loc = res.headers.get('Location')
-  assert.ok(/\/(PC|phone)\//i.test(loc), '混抽目标应来自某个已配置目录：' + loc)
-  console.log('✅ 混抽 302 →', decodeURIComponent(loc).slice(0, 92) + '…')
-}
-
 // 3.6 没配过的 type 仍要明确 404
 {
   const res = await call(wallpaper, '/api/wallpaper?type=tablet&format=json')

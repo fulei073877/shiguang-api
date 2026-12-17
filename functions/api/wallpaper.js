@@ -3,7 +3,6 @@
 //      /api/wallpaper?type=auto     → 同上，显式写 auto 也是自动
 //      /api/wallpaper?type=pc       → 只从 PC 目录抽（横屏）
 //      /api/wallpaper?type=phone    → 只从 phone 目录抽（竖屏）
-//      /api/wallpaper?type=all      → 所有已配置目录混在一起抽
 //      /api/wallpaper?format=json   → {"code":200,"type":"pc","dir":"PC","device":"desktop","total":23,"url":"https://..."}
 // 配置来源：仓库里的 data/site.json → image 块（改配置不用动代码）
 
@@ -166,28 +165,12 @@ export async function onRequest({ request, env }) {
 
   // 自动适配时按设备落在 pc / phone 上；显式指定的类型照办
   const type = asked === 'auto' ? (mobile ? 'phone' : 'pc') : asked
+  const dir = img.dirs[type]
 
-  let dir = 'all'
-  let files = []
+  // 目录没配就明确 404，不回退到别的类型，免得调用方以为拿到了对应尺寸的图
+  if (!dir) return json({ code: 404, msg: `unknown type: ${type}` }, 404)
 
-  if (type === 'all') {
-    // 所有已配置目录合并成一个池子；目录清单来自 site.json → image.dirs
-    const seen = new Set()
-    for (const one of Object.values(img.dirs)) {
-      const list = await getFiles(env, img, one, url.origin)
-      for (const f of list) {
-        if (!seen.has(f)) {
-          seen.add(f)
-          files.push(f)
-        }
-      }
-    }
-  } else {
-    dir = img.dirs[type]
-    // 目录没配就明确 404，不回退到别的类型，免得调用方以为拿到了对应尺寸的图
-    if (!dir) return json({ code: 404, msg: `unknown type: ${type}` }, 404)
-    files = await getFiles(env, img, dir, url.origin)
-  }
+  const files = await getFiles(env, img, dir, url.origin)
 
   if (!files.length) return json({ code: 404, msg: `empty: ${dir}` }, 404)
 

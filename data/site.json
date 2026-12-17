@@ -32,7 +32,7 @@
       "id": "image",
       "icon": "image",
       "title": "图片壁纸",
-      "desc": "按设备自动给 PC / 手机壁纸，也能混抽全部目录",
+      "desc": "按设备自动给 PC / 手机壁纸，直出或 JSON",
       "preview": "/api/wallpaper",
       "items": [
         {
@@ -53,13 +53,6 @@
           "id": "wallpaper-phone",
           "name": "随机壁纸 · 手机",
           "path": "/api/wallpaper?type=phone",
-          "badge": "302",
-          "pinned": true
-        },
-        {
-          "id": "wallpaper-all",
-          "name": "随机壁纸 · 全部混抽",
-          "path": "/api/wallpaper?type=all",
           "badge": "302",
           "pinned": true
         },
