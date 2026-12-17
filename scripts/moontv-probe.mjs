@@ -26,6 +26,46 @@ async function probeOne(site, timeout) {
   }
 }
 
+// 手工源（data/moontv.json）+ 构建时自动抓来的源（data/moontv-auto.json）合并去重。
+// 自动那份由 scripts/fetch-seeds.mjs 生成，抓不到就是空数组，不影响构建。
+function apiKey(api) {
+  try {
+    const u = new URL(api)
+    return u.host.replace(/^www\./, '').toLowerCase() + u.pathname.replace(/\/+$/, '').toLowerCase()
+  } catch {
+    return api
+  }
+}
+
+async function loadSites() {
+  const manual = JSON.parse(await readFile(path.join(ROOT, 'data', 'moontv.json'), 'utf8')).sites || []
+  let auto = []
+  try {
+    const raw = JSON.parse(await readFile(path.join(ROOT, 'data', 'moontv-auto.json'), 'utf8'))
+    auto = raw.sites || []
+  } catch {
+    console.warn('   （没有 moontv-auto.json，只用手工源）')
+  }
+
+  const usedKeys = new Set()
+  const seenApi = new Set()
+  const out = []
+  for (const s of [...manual, ...auto]) {
+    if (!s || !s.api) continue
+    const k = apiKey(s.api)
+    if (seenApi.has(k)) continue
+    seenApi.add(k)
+    let key = String(s.key || '').toLowerCase().replace(/[^a-z0-9]/g, '') || 'src'
+    let n = 2
+    const base = key
+    while (usedKeys.has(key)) key = base + n++
+    usedKeys.add(key)
+    out.push({ key, name: s.name || key, api: s.api })
+  }
+  console.log(`   源池合并：手工 ${manual.length} + 自动 ${auto.length} → ${out.length}`)
+  return out
+}
+
 async function runPool(items, worker, concurrency = 6) {
   const out = new Array(items.length)
   let i = 0
@@ -40,9 +80,8 @@ async function runPool(items, worker, concurrency = 6) {
   return out
 }
 
-export async function probeMoontv({ timeout = 6000, concurrency = 6 } = {}) {
-  const cfg = JSON.parse(await readFile(path.join(ROOT, 'data', 'moontv.json'), 'utf8'))
-  const sites = cfg.sites || []
+export async function probeMoontv({ timeout = 5000, concurrency = 12 } = {}) {
+  const sites = await loadSites()
   const checked = await runPool(sites, (s) => probeOne(s, timeout), concurrency)
   const alive = checked.filter((s) => s.ok).length
   console.log(`   MoonTV 源探活：${alive}/${sites.length} 可用`)
