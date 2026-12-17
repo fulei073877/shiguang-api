@@ -18,7 +18,7 @@
 │   ├── wallpaper.js   # /api/wallpaper（302 随机图 / ?format=json）
 │   ├── quote.js       # /api/quote（纯文本 / ?withAuthor=1 / ?format=json）
 │   ├── tvbox.js       # /api/tvbox（配置 / ?format=list / ?mode=repo）
-│   └── …              # pc_wallpaper、phone_wallpaper、local_img、yan 等旧路径别名
+│   └── joke.js 等      # /api/joke、/api/humor、/api/tvbox-js（旧路径别名已全部删除）
 ├── index.html         # 首页：三栏玻璃卡
 ├── endpoints.html     # 全部接口：左分类 + 右列表（搜索 + 复制全部）
 ├── styles/            # tokens · layout · components · endpoints
@@ -97,11 +97,17 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 | `/api/quote` | 纯文本一句 |
 | `/api/quote?withAuthor=1` | `句子 —— 作者《出处》` |
 | `/api/quote?format=json` | `{"code":200,"data":"…","from":"…"}` |
+| `/api/joke` | 纯文本一句（2005 条文学摘录） |
+| `/api/joke?withFrom=1` | `句子 —— 出处` |
+| `/api/joke?format=json` | `{"code":200,"data":"…","from":"…","total":2005}` |
+| `/api/humor` | 纯文本一句（93 条段子） |
+| `/api/humor?withFrom=1` | `段子 —— 出处` |
+| `/api/humor?format=json` | `{"code":200,"data":"…","from":"…","total":93}` |
 | `/api/tvbox` | TVBox 配置 JSON（内置 221 条 drpy 线路） |
 | `/api/tvbox?format=list` | 线路数组 `[{name, api, type}]` |
 | `/api/tvbox?mode=repo` | 备用多仓地址 `{"urls":[…]}` |
 
-旧路径仍然可用（302 到新路径）：`/api/pc_wallpaper`、`/api/pc_wallpaper/json`、`/api/phone_wallpaper`、`/api/local_img`、`/api/yan`、`/api/yan/json`。
+旧路径别名已全部删除，现在只保留上表这些新路径；访问已下线的旧地址会直接 404。
 
 所有接口都带 `Access-Control-Allow-Origin: *`，可以直接前端 fetch；随机接口是 `no-store`，不会被 CDN 定死成一张。
 

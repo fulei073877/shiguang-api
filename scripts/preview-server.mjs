@@ -19,12 +19,6 @@ const routes = {
   '/api/humor': '../functions/api/humor.js',
   '/api/tvbox': '../functions/api/tvbox.js',
   '/api/tvbox-js': '../functions/api/tvbox-js.js',
-  '/api/pc_wallpaper': '../functions/api/pc_wallpaper.js',
-  '/api/pc_wallpaper/json': '../functions/api/pc_wallpaper/json.js',
-  '/api/phone_wallpaper': '../functions/api/phone_wallpaper.js',
-  '/api/local_img': '../functions/api/local_img.js',
-  '/api/yan': '../functions/api/yan.js',
-  '/api/yan/json': '../functions/api/yan/json.js',
 }
 
 const MIME = {

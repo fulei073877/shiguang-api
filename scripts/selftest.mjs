@@ -51,8 +51,6 @@ globalThis.fetch = async (input, init = {}) => {
 const { onRequest: wallpaper } = await import('../functions/api/wallpaper.js')
 const { onRequest: quote } = await import('../functions/api/quote.js')
 const { onRequest: tvbox } = await import('../functions/api/tvbox.js')
-const { onRequest: pcWallpaper } = await import('../functions/api/pc_wallpaper.js')
-const { onRequest: yan } = await import('../functions/api/yan.js')
 const { onRequest: joke } = await import('../functions/api/joke.js')
 const { onRequest: humor } = await import('../functions/api/humor.js')
 
@@ -149,15 +147,4 @@ const call = (fn, p) => fn({ request: new Request(ORIGIN + p), env: {} })
   console.log('✅ TVBox：sites =', cfg.sites.length, '条')
 }
 
-// 6. 旧路径别名
-{
-  const a = await call(pcWallpaper, '/api/pc_wallpaper?format=json')
-  assert.equal(a.status, 302)
-  assert.equal(a.headers.get('Location'), '/api/wallpaper?format=json&type=pc')
-
-  const b = await call(yan, '/api/yan?format=json')
-  assert.equal(b.headers.get('Location'), '/api/quote?format=json')
-  console.log('✅ 旧路径别名正常：', a.headers.get('Location'), '｜', b.headers.get('Location'))
-}
-
-console.log('\n全部通过：接口逻辑、中文路径编码、快照兜底、旧路径兼容都符合预期。')
+console.log('\n全部通过：接口逻辑、中文路径编码、快照兜底都符合预期。')
