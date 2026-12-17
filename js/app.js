@@ -151,24 +151,17 @@ function displayPath(item) {
   return (location.host || '') + raw
 }
 
-/* ---------- 条目变多：限量 + 渐隐 + 行内展开 ---------- */
-function planItems(items) {
-  const n = items.length
-  if (n <= 4) return { head: items, rest: [], mode: 'all', limit: 4 }
-
-  const pinned = items.filter((i) => i.pinned)
-  const prefer = pinned.length ? pinned : items
-  const limit = n <= 8 ? 4 : 3
-  const head = prefer.slice(0, limit)
-  const ids = new Set(head.map((i) => i.id))
-  for (const it of items) {
-    if (head.length >= limit) break
-    if (!ids.has(it.id)) {
-      head.push(it)
-      ids.add(it.id)
-    }
+/* ---------- 每次打开随机挑几条：组内不重复，不够 n 条就全上 ---------- */
+function pickRandom(items, n) {
+  if (items.length <= n) return items.slice(0, n)
+  const pool = items.slice()
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    const tmp = pool[i]
+    pool[i] = pool[j]
+    pool[j] = tmp
   }
-  return { head, rest: items.filter((i) => !ids.has(i.id)), mode: n > 20 ? 'jump' : 'expand', limit }
+  return pool.slice(0, n)
 }
 
 /* ---------- 图片预览 ---------- */
@@ -261,61 +254,7 @@ function buildCard(group, opts = {}) {
   if (group.preview && !opts.compact) card.appendChild(buildPreview(group.preview))
   // 文字组：引文块
   if (group.widget === 'quote' && !opts.compact) card.appendChild(buildQuoteBox(group))
-
-  if (!items.length) {
-    const empty = document.createElement('div')
-    empty.className = 'empty'
-    empty.innerHTML = `这组接口还在路上<br><a href="/data/site.json">去 site.json 补一条</a>`
-    card.appendChild(empty)
-    return card
-  }
-
-  const list = document.createElement('ul')
-  list.className = 'ep-list'
-  const moreWrap = document.createElement('div')
-  const plan = planItems(items)
-  let expanded = false
-
-  const paintList = () => {
-    const shown = opts.all || expanded ? items : plan.head
-    list.innerHTML = ''
-    shown.forEach((it) => {
-      const li = document.createElement('li')
-      li.appendChild(buildRow(it, group))
-      list.appendChild(li)
-    })
-    list.classList.toggle('is-clamped', !opts.all && !expanded && plan.rest.length > 0)
-
-    moreWrap.innerHTML = ''
-    if (opts.all || !plan.rest.length) return
-
-    // 超过 20 条：首页不再承担浏览职责，直接去目录页
-    if (plan.mode === 'jump') {
-      const a = document.createElement('a')
-      a.className = 'more'
-      a.href = `/endpoints.html#group-${esc(group.id)}`
-      a.textContent = `查看全部 ${items.length} 条 →`
-      moreWrap.appendChild(a)
-      return
-    }
-
-    const btn = document.createElement('button')
-    btn.type = 'button'
-    btn.className = 'more'
-    btn.textContent = expanded ? '收起' : `还有 ${plan.rest.length} 条，查看全部`
-    btn.addEventListener('click', () => {
-      expanded = !expanded
-      paintList()
-    })
-    moreWrap.appendChild(btn)
-  }
-
-  paintList()
-  card.appendChild(list)
-  // 没有折叠条目时不塞空节点，免得 flex gap 多出一段空白
-  if (!opts.all && plan.rest.length) card.appendChild(moreWrap)
-
-  // 内容少的组用一个底部注解收口，三张卡上下边就齐了
+  // 注解块（影视线路的「怎么用」）也放这一层，三张卡的上半截才对得齐
   if (group.tip && !opts.compact) {
     const tip = document.createElement('div')
     tip.className = 'card__tip'
@@ -326,6 +265,24 @@ function buildCard(group, opts = {}) {
     }
     card.appendChild(tip)
   }
+
+  if (!items.length) {
+    const empty = document.createElement('div')
+    empty.className = 'empty'
+    empty.innerHTML = `这组接口还在路上<br><a href="/data/site.json">去 site.json 补一条</a>`
+    card.appendChild(empty)
+    return card
+  }
+
+  // 每次打开只摆 3 条，随机的；要看全的走右下角「全部接口」
+  const list = document.createElement('ul')
+  list.className = 'ep-list'
+  pickRandom(items, 3).forEach((it) => {
+    const li = document.createElement('li')
+    li.appendChild(buildRow(it, group))
+    list.appendChild(li)
+  })
+  card.appendChild(list)
 
   // 卡底右下角：钉到全部接口页的对应分类（#group-xxx 会被目录页接住并选中）
   const foot = document.createElement('div')

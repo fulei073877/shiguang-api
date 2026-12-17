@@ -332,7 +332,6 @@
 
 /* 卡片底部注解：给内容少的组一个落点，同时把卡片撑到同一高度 */
 .card__tip {
-  margin-top: auto;
   padding: 12px 14px;
   border: 1px dashed rgba(255, 255, 255, 0.14);
   border-radius: 12px;
@@ -384,33 +383,6 @@
 
 .card__all:hover svg {
   transform: translateX(2px);
-}
-
-.card__tip + .card__foot {
-  margin-top: 0;
-}
-
-/* 查看更多 */
-.more {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 2px;
-  padding: 8px 12px;
-  border: 1px dashed rgba(255, 255, 255, 0.16);
-  border-radius: 10px;
-  background: transparent;
-  color: var(--text-2);
-  font-family: inherit;
-  font-size: 12px;
-  cursor: pointer;
-  transition: color 160ms ease-out, border-color 160ms ease-out;
-}
-
-.more:hover {
-  color: var(--text-1);
-  border-color: rgba(255, 255, 255, 0.3);
 }
 
 /* ---------- Toast ---------- */
