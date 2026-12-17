@@ -2,17 +2,15 @@
 // 给 MoonTV / LunaTV / MooTV 这类自部署影视聚合用的采集站配置，
 // 格式就是它的 config.json：{ "cache_time": 7200, "api_site": { key: { api, name } } }
 //
-// 站点清单在 data/moontv.json（苹果 CMS V10 的 vod 接口）。
-// 可用性判断走 data/moontv-status.json —— 构建时探活生成的静态快照，
-// 读取几乎零延迟；快照缺失时直接全量下发，绝不让客户端等到超时。
-// 这样 MoonTV 那边「拉取配置」不会因为等太久而报拉取错误。
+// 三档速度：
+//  1) 默认：直接读构建时生成的成品 data/moontv-config.json，一次内部请求就返回（最快）
+//  2) 可选：?all=1 看全部 38 个候选的探活结果；?fresh=1 强制实时探活
+//  3) 纯静态：客户端也可以直接填 /moontv.json，不经过边缘函数
 //
-// 参数：
-//   /api/moontv            → 只输出当前能用的站点（走静态快照，秒回）
-//   /api/moontv?all=1      → 全部候选 + 每站状态（会实时探活）
-//   /api/moontv?fresh=1    → 忽略快照，立刻实时探活一次
+// 站点清单在 data/moontv.json（苹果 CMS V10 的 vod 接口）。
 
 const CONFIG_URL = '/data/moontv.json'
+const CONFIG_FINAL = '/data/moontv-config.json'
 const STATUS_URL = '/data/moontv-status.json'
 const PROBE_TIMEOUT = 2200
 const PROBE_TTL = 10 * 60 * 1000
@@ -105,6 +103,20 @@ export async function onRequest({ request }) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
 
   const url = new URL(request.url)
+
+  // 最快路径：构建时已经生成好成品配置，直接原样返回（一次内部请求，CDN 命中）
+  // 只有带参数时才走后面的精细逻辑
+  if (!url.search) {
+    try {
+      const finalCfg = await withTimeout(loadJson(url.origin, CONFIG_FINAL), 1200)
+      if (finalCfg && finalCfg.api_site && Object.keys(finalCfg.api_site).length) {
+        return json(finalCfg)
+      }
+    } catch (e) {
+      /* 落到下面的通用逻辑 */
+    }
+  }
+
   const cfg = await loadConfig(url.origin).catch(() => null)
   const sites = (cfg && cfg.sites) || []
 
@@ -117,8 +129,7 @@ export async function onRequest({ request }) {
     if (fresh || url.searchParams.get('all') === '1') {
       checked = await probeAll(sites, fresh)
     } else {
-      // 没有构建期快照（构建时探活失败）也不能让拉取卡住：
-      // 先把候选全量下发，标成 unverified，客户端自己挑，别让用户等 3 秒再报错
+      // 没有构建期快照也不能让拉取卡住：全量下发，客户端自己挑
       checked = sites.map((s) => ({ ...s, ok: true, count: 0, status: 'unverified' }))
     }
   }

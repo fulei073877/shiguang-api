@@ -8,6 +8,7 @@
     { "source": "/index.html", "cacheTtl": 300 },
     { "source": "/endpoints.html", "cacheTtl": 300 },
     { "source": "/about.html", "cacheTtl": 600 },
+    { "source": "/moontv.json", "cacheTtl": 300 },
     { "source": "/manifest/*", "cacheTtl": 300 },
     { "source": "/data/*", "cacheTtl": 60 },
     { "source": "/api/*", "cacheTtl": 0 }
@@ -35,6 +36,10 @@
     {
       "source": "/about.html",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=600" }]
+    },
+    {
+      "source": "/moontv.json",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
     },
     {
       "source": "/data/*",
