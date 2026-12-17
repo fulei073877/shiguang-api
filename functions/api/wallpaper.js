@@ -3,7 +3,7 @@
 //      /api/wallpaper?type=auto     → 同上，显式写 auto 也是自动
 //      /api/wallpaper?type=pc       → 只从 PC 目录抽（横屏）
 //      /api/wallpaper?type=phone    → 只从 phone 目录抽（竖屏）
-//      /api/wallpaper?format=json   → {"code":200,"type":"pc","dir":"PC","device":"desktop","total":286,"url":"https://..."}
+//      /api/wallpaper?format=json   → {code:200, type:pc, dir:PC, device:desktop, total:286, url:https://..., thumb:https://...}
 //      /api/wallpaper?refresh=1     → 跳过 10 分钟清单缓存立刻回源（图床刚传完图、想马上看到时用）
 // 配置来源：仓库里的 data/site.json → image 块（改配置不用动代码）
 
@@ -220,6 +220,18 @@ async function getFiles(env, img, dir, origin, force = false) {
   return files
 }
 
+// 图床原图的 GitHub 原始地址：缩放代理只认 github 域名，.xyz 域名会被它拦掉
+function rawUrl(img, file) {
+  return `https://raw.githubusercontent.com/${img.owner}/${img.repo}/${img.branch}/${encodePath(file)}`
+}
+
+// 本站页面里的预览图走图片代理：1200 宽 webp，体积约为原图的 1/4，首屏快 3~4 倍。
+// default 参数兜底：代理出错时直接 302 回原图，不会白屏。
+function previewUrl(img, file, fallback) {
+  const src = encodeURIComponent(rawUrl(img, file).replace('https://', ''))
+  return `https://wsrv.nl/?url=${src}&w=1200&output=webp&q=80&default=${encodeURIComponent(fallback)}`
+}
+
 function json(body, status = 200, extra = {}) {
   return new Response(JSON.stringify(body), {
     status,
@@ -233,9 +245,9 @@ function json(body, status = 200, extra = {}) {
   })
 }
 
-// ---------- 简易 IP 限流 ----------
-// 单实例内存计数：挡得住单点脚本刷取，多实例之间不共享，只作第一道闸。
-// 平台层的限速规则（EdgeOne 的 WAF 速率限制）开了之后，这层就是兜底。
+// ---------- IP 限流 ----------
+// 边缘函数是多实例执行的，纯内存计数只对「打在同一实例」的请求有效（实测分散到多节点就挡不住）。
+// 所以：绑了 KV 就按分钟窗口在 KV 里计数，跨实例生效；没绑就退回内存计数，聊胜于无。
 const RATE = { windowMs: 60000, max: 120 }
 const hits = new Map()
 
@@ -261,11 +273,28 @@ function clientIp(request) {
   return fwd.split(',')[0].trim()
 }
 
+// 有 KV：按 IP + 分钟窗口计数，所有实例读到同一份数；没 KV：走内存
+async function overLimit(env, ip) {
+  if (!ip) return false
+  const kv = env && env.SG_KV
+  if (!kv) return limited(ip)
+  try {
+    const key = `rl:${ip}:${Math.floor(Date.now() / RATE.windowMs)}`
+    const n = Number((await kv.get(key)) || 0)
+    if (n >= RATE.max) return true
+    await kv.put(key, String(n + 1), { expirationTtl: 120 })
+    return false
+  } catch {
+    // KV 抖动不能把正常请求打死，退回内存计数
+    return limited(ip)
+  }
+}
+
 export async function onRequest({ request, env }) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
 
   // 每人每分钟 120 次足够任何正常用法，超了直接 429，别把上游额度刷光
-  if (limited(clientIp(request))) {
+  if (await overLimit(env, clientIp(request))) {
     return json({ code: 429, msg: 'too many requests, slow down' }, 429, { 'Retry-After': '60' })
   }
 
@@ -291,14 +320,33 @@ export async function onRequest({ request, env }) {
   const { file, url: target } = await resolveTarget(env, img, files)
 
   if (url.searchParams.get('format') === 'json') {
-    const body = { code: 200, type, dir, device, total: files.length, file: file.split('/').pop(), url: target }
+    const body = {
+      code: 200,
+      type,
+      dir,
+      device,
+      total: files.length,
+      file: file.split('/').pop(),
+      url: target,
+      thumb: previewUrl(img, file, target),
+    }
     return json(body)
   }
 
-  // 302 必须 no-store：带缓存的话 CDN 会把某一张固定下来，"随机"就名存实亡
+  // 本站页面里的 <img> 会带 Referer：这类请求给缩略图，体积小 3/4，首屏不用等十几秒。
+  // 外部直接调接口（浏览器地址栏、TVBox、脚本）没有本站 Referer，一律给原图，接口语义不变。
+  const ref = request.headers.get('referer') || ''
+  const fromSite =
+    ref === 'https://api.073877.xyz' ||
+    ref.startsWith('https://api.073877.xyz/') ||
+    ref === 'http://api.073877.xyz' ||
+    ref.startsWith('http://api.073877.xyz/')
+  const location = fromSite ? previewUrl(img, file, target) : target
+
+  // 302 必须 no-store：带缓存的话 CDN 会把某一张固定下来，「随机」就名存实亡
   // Vary: User-Agent 让「按设备自动适配」的缓存按设备分开
   return new Response(null, {
     status: 302,
-    headers: { ...CORS, Location: target, 'Cache-Control': 'no-store, max-age=0', Vary: 'User-Agent' },
+    headers: { ...CORS, Location: location, 'Cache-Control': 'no-store, max-age=0', Vary: 'User-Agent' },
   })
 }
