@@ -61,7 +61,7 @@
       "id": "quote",
       "icon": "quote",
       "title": "一言文案",
-      "desc": "一句话、一段句子，随机取用",
+      "desc": "名人一言 + 2005 条文学摘录，随机取用",
       "widget": "quote",
       "items": [
         {
@@ -82,6 +82,27 @@
           "id": "quote-json",
           "name": "一言 JSON",
           "path": "/api/quote?format=json",
+          "badge": "JSON",
+          "pinned": true
+        },
+        {
+          "id": "joke-text",
+          "name": "随机摘录",
+          "path": "/api/joke",
+          "badge": "TXT",
+          "pinned": true
+        },
+        {
+          "id": "joke-from",
+          "name": "摘录 · 带出处",
+          "path": "/api/joke?withFrom=1",
+          "badge": "TXT",
+          "pinned": true
+        },
+        {
+          "id": "joke-json",
+          "name": "摘录 JSON",
+          "path": "/api/joke?format=json",
           "badge": "JSON",
           "pinned": true
         }

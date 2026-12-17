@@ -2,7 +2,7 @@
 
 自己搭的接口站：PC 随机壁纸、一言文案、TVBox 线路。页面与接口都跑在腾讯云 EdgeOne Makers 上，图片不存在本仓库，直接指向「拾光图床」的 GitHub 仓库。
 
-- 站点：`https://api.073877.xyz`（绑定后）
+- 站点：`https://api.073877.xyz`
 - 图床：`https://img.073877.xyz`
 - 博客：`https://blog.073877.xyz`
 

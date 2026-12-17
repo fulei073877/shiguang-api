@@ -15,6 +15,7 @@ const PORT = Number(process.env.PORT || 8080)
 const routes = {
   '/api/wallpaper': '../functions/api/wallpaper.js',
   '/api/quote': '../functions/api/quote.js',
+  '/api/joke': '../functions/api/joke.js',
   '/api/tvbox': '../functions/api/tvbox.js',
   '/api/tvbox-js': '../functions/api/tvbox-js.js',
   '/api/pc_wallpaper': '../functions/api/pc_wallpaper.js',
