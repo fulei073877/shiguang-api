@@ -199,15 +199,15 @@
         },
         {
           "id": "moontv-check",
-          "name": "源站探活",
-          "path": "/api/moontv?all=1",
-          "badge": "JSON",
+          "name": "源站状态",
+          "path": "/status.html",
+          "badge": "页面",
           "pinned": true
         }
       ],
       "tip": {
         "label": "什么时候用",
-        "text": "线路列表看全部 221 条的名字和类型；某条 TVBox 线路失效就换备用多仓；MoonTV 里搜不到片时看源站探活，判断是那个站挂了还是你网络的问题。"
+        "text": "线路列表看全部 221 条的名字和类型；某条 TVBox 线路失效就换备用多仓；MoonTV 里搜不到片时打开源站状态页，一眼看出是哪个站挂了。"
       }
     }
   ],
