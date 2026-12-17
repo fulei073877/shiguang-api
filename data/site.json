@@ -165,13 +165,6 @@
           "pinned": false
         },
         {
-          "id": "tvbox-repo",
-          "name": "备用多仓地址",
-          "path": "/api/tvbox?mode=repo",
-          "badge": "JSON",
-          "pinned": false
-        },
-        {
           "id": "moontv-config",
           "name": "MoonTV 配置",
           "path": "/api/moontv",
