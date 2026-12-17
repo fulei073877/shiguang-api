@@ -76,7 +76,7 @@
       "id": "quote",
       "icon": "quote",
       "title": "一言文案",
-      "desc": "名言 + 摘录 + 段子合并 2211 条，一个地址随机取用",
+      "desc": "名言 + 摘录 + 段子合并 2211 条，正文一行、出处贴右换行",
       "widget": "quote",
       "items": [
         {
@@ -102,8 +102,8 @@
         },
         {
           "id": "quote-author",
-          "name": "一言 · 带出处",
-          "path": "/api/quote?withAuthor=1",
+          "name": "一言 · 只要正文",
+          "path": "/api/quote?plain=1",
           "badge": "TXT",
           "pinned": true
         },
@@ -116,8 +116,8 @@
         },
         {
           "id": "joke-from",
-          "name": "摘录 · 带出处",
-          "path": "/api/joke?withFrom=1",
+          "name": "摘录 · 只要正文",
+          "path": "/api/joke?plain=1",
           "badge": "TXT",
           "pinned": true
         },
@@ -130,8 +130,8 @@
         },
         {
           "id": "humor-from",
-          "name": "段子 · 带出处",
-          "path": "/api/humor?withFrom=1",
+          "name": "段子 · 只要正文",
+          "path": "/api/humor?plain=1",
           "badge": "TXT",
           "pinned": true
         },
