@@ -37,7 +37,35 @@ function collect(tree, dir) {
   return out
 }
 
-// 拉一次全量文件树（失败不阻断构建）
+// 主来源：GitHub 自己的 git/trees（目录改名、增删文件都能立刻反映）
+// 次来源：jsDelivr 文件树——它对部分仓库的元数据会长期停留在旧快照，只能当备用
+async function fetchGithubFiles(dir) {
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${img.owner}/${img.repo}/git/trees/${img.branch}?recursive=1`,
+      { headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'shiguang-api-build' } }
+    )
+    if (!res.ok) {
+      console.warn(`⚠️ GitHub 文件树返回 ${res.status}，改用备用清单`)
+      return []
+    }
+    const data = await res.json()
+    if (data.truncated) console.warn('⚠️ GitHub 文件树被截断，这次清单可能不全')
+    return (data.tree || [])
+      .filter(
+        (n) =>
+          n.type === 'blob' &&
+          n.path.startsWith(dir + '/') &&
+          IMG_RE.test(n.path) &&
+          (n.size || 0) <= MAX_SIZE
+      )
+      .map((n) => n.path)
+  } catch (e) {
+    console.warn('⚠️ 拉取 GitHub 文件树失败：', e.message)
+    return []
+  }
+}
+
 let tree = null
 try {
   const res = await fetch(
@@ -54,23 +82,34 @@ const summary = []
 
 for (const [type, dir] of Object.entries(dirs)) {
   const cacheFile = path.join(CACHE_DIR, `${dir}.json`)
-  let files = tree ? collect(tree, dir) : []
+  let files = await fetchGithubFiles(dir)
+  let usedCache = false
 
-  if (files.length) {
-    // 拉到新清单：更新仓库里的缓存，下次构建即使断网也有数据
+  if (!files.length) {
+    // GitHub 不可用（常见原因：共享出口 IP 打满匿名额度 60 次/小时）→ 先用上次构建的真实快照；
+    // jsDelivr 的元数据会长期停在旧快照（目录改名后就不认了），只能垫底
+    try {
+      const cached = JSON.parse(await readFile(cacheFile, 'utf8'))
+      files = cached.files || []
+      usedCache = true
+      console.warn(
+        `⚠️ ${dir} 本次没拿到 GitHub 清单，使用构建快照 ${files.length} 张（${cached.updated || '时间未知'}）`
+      )
+    } catch {
+      console.warn(`⚠️ ${dir} 没有构建快照`)
+    }
+  }
+
+  if (!files.length && tree) files = collect(tree, dir)
+
+  if (!files.length) console.warn(`⚠️ ${dir} 完全没有清单，接口会回退到运行时实时拉取`)
+
+  if (files.length && !usedCache) {
+    // 拉到新清单：更新仓库里的缓存，下次构建即使上游全挂也有正确数据
     await writeFile(
       cacheFile,
       JSON.stringify({ dir, count: files.length, updated: new Date().toISOString(), files }, null, 2)
     )
-  } else {
-    // 没拉到：退回上次缓存
-    try {
-      const cached = JSON.parse(await readFile(cacheFile, 'utf8'))
-      files = cached.files || []
-      console.warn(`⚠️ ${dir} 本次没拿到新清单，使用缓存 ${files.length} 张（${cached.updated || '时间未知'}）`)
-    } catch {
-      console.warn(`⚠️ ${dir} 没有缓存也没有新清单，接口会回退到运行时实时拉取`)
-    }
   }
 
   await writeFile(
