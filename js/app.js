@@ -135,11 +135,19 @@ function buildRow(item, group) {
         <span class="ep__name">${esc(item.name)}</span>
         <span class="pill">${esc(item.badge || 'GET')}</span>
       </span>
-      <code class="ep__path">${esc(item.path || item.url || '')}</code>
+      <code class="ep__path" title="${esc(toUrl(item))}">${esc(displayPath(item))}</code>
     </span>
     <span class="ep__copy" data-copy>${COPY_ICON}</span>`
   row.addEventListener('click', () => copyItem(item, row))
   return row
+}
+
+/* 页面上要显示的地址：带上当前域名，一眼就是能直接填的地址；
+   点整行复制的是完整 https 链接，鼠标悬停也能看到完整地址 */
+function displayPath(item) {
+  const raw = item.path || item.url || ''
+  if (/^https?:\/\//i.test(raw)) return raw.replace(/^https?:\/\//i, '')
+  return (location.host || '') + raw
 }
 
 /* ---------- 条目变多：限量 + 渐隐 + 行内展开 ---------- */
