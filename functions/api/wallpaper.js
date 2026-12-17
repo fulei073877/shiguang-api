@@ -105,7 +105,7 @@ function collect(tree, dir) {
   return out
 }
 
-// 清单取数优先级：内存/KV 缓存 → GitHub 原生文件树 → 构建期快照 → jsDelivr 文件树
+// 清单取数优先级：内存/KV 缓存 → GitHub 原生文件树 → ungh 公开镜像 → 构建期快照 → jsDelivr 文件树
 // 为什么不以 jsDelivr 为主：它对部分仓库的元数据会长期停留在旧快照（目录改名后就不认了），
 // 结果就是「目录里有几百张图，接口只认得几十张」。
 const memCache = new Map()
@@ -123,6 +123,28 @@ async function listFromGithub(img, dir) {
       .filter(
         (n) =>
           n.type === 'blob' &&
+          n.path.startsWith(dir + '/') &&
+          IMG_RE.test(n.path) &&
+          (n.size || 0) <= MAX_SIZE
+      )
+      .map((n) => n.path)
+  } catch {
+    return []
+  }
+}
+
+// ungh.cc 把 GitHub 文件树转成公开 JSON，不受匿名额度限制；GitHub 直连打满时先用它
+async function listFromUngh(img, dir) {
+  try {
+    const res = await fetch(`https://ungh.cc/repos/${img.owner}/${img.repo}/files/${img.branch}`, {
+      headers: { Accept: 'application/json' },
+    })
+    if (!res.ok) return []
+    const data = await res.json()
+    return (data.files || [])
+      .filter(
+        (n) =>
+          typeof n.path === 'string' &&
           n.path.startsWith(dir + '/') &&
           IMG_RE.test(n.path) &&
           (n.size || 0) <= MAX_SIZE
@@ -174,7 +196,8 @@ async function getFiles(env, img, dir, origin) {
   }
 
   let files = await listFromGithub(img, dir)
-  // GitHub 匿名接口是 60 次/小时/IP，云函数共享出口经常打满，退回同源构建快照更可靠
+  // GitHub 匿名接口是 60 次/小时/IP，云函数共享出口经常打满 → 换公共镜像，再退回同源构建快照
+  if (!files.length) files = await listFromUngh(img, dir)
   if (!files.length) files = await listFromSnapshot(origin, dir)
   if (!files.length) files = await listFromJsdelivr(img, dir)
 
