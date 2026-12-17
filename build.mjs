@@ -184,13 +184,23 @@ try {
   console.warn('⚠️ TVBox 配置拉取失败，使用仓库内 fallback：', e.message)
 }
 
-// MoonTV 配置：构建时把采集站探活结果写成静态快照，
-// /api/moontv 直接读这份，秒回，避免客户端拉取时超时报「拉取错误」
+// MoonTV 配置：构建时探活采集站并生成成品配置，
+// 客户端拉取时不用等实时探活，不会因超时报「拉取错误」
 try {
   const { probeMoontv } = await import('./scripts/moontv-probe.mjs')
   const status = await probeMoontv()
   await writeFile(path.join(OUT, 'data', 'moontv-status.json'), JSON.stringify(status))
-  console.log(`✅ MoonTV 探活快照：${status.alive}/${status.total} 可用`)
+
+  // 顺便生成「成品配置」：筛选后的标准 MoonTV config，纯静态文件，
+  // 客户端可以直接填 /moontv.json，不经过边缘函数，最快也最稳
+  const alive = status.sites.filter((s) => s.ok)
+  const useList = alive.length >= 2 ? alive : status.sites
+  const apiSite = {}
+  for (const s of useList) apiSite[s.key] = { api: s.api, name: s.name }
+  const finalCfg = { cache_time: 7200, api_site: apiSite }
+  await writeFile(path.join(OUT, 'moontv.json'), JSON.stringify(finalCfg, null, 2))
+  await writeFile(path.join(OUT, 'data', 'moontv-config.json'), JSON.stringify(finalCfg))
+  console.log(`✅ MoonTV 探活快照：${status.alive}/${status.total} 可用，静态配置下发 ${useList.length} 个源`)
 } catch (e) {
   console.warn('⚠️ MoonTV 探活失败，接口回退到运行时实时探活：', e.message)
 }
