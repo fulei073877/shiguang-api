@@ -1,15 +1,15 @@
 // functions/api/moontv.js
 // 给 MoonTV / MooTV（自部署的跨平台影视聚合）用的采集站配置，格式就是它的 config.json：
 //   { "cache_time": 3600, "api_site": { "key": { "api": "...", "name": "..." } } }
-// 站点清单在 data/moontv.json（苹果 CMS V10 的 vod 接口），接口每次会先探活：
-//   探活通过的才输出，挂掉的自动剔除，所以不会把一堆打不开的源塞给你。
+// 站点清单在 data/moontv.json（苹果 CMS V10 的 vod 接口）。接口会先探活：
+//   探活通过的才输出，挂掉的自动剔除；探到几乎全挂时直接全量下发兜底。
 // 参数：
 //   /api/moontv               → 只输出当前能用的站点
 //   /api/moontv?all=1         → 输出全部候选，并带上每个站的探活状态
 //   /api/moontv?fresh=1       → 跳过 10 分钟缓存，立刻重新探活
 
 const CONFIG_URL = '/data/moontv.json'
-const PROBE_TIMEOUT = 2500
+const PROBE_TIMEOUT = 2200
 const PROBE_TTL = 10 * 60 * 1000
 
 const CORS = {
@@ -29,7 +29,6 @@ async function loadConfig(origin) {
   return cfgCache
 }
 
-// 探活一个采集站：能返回 {code:1, list:[...]} 才算活着
 // 注意：边缘函数运行时不一定支持 AbortSignal.timeout，这里用 Promise.race 兜底超时
 function withTimeout(promise, ms) {
   return Promise.race([
@@ -96,6 +95,13 @@ export async function onRequest({ request }) {
   const apiSite = {}
   for (const s of alive) {
     apiSite[s.key] = { api: s.api, name: s.name }
+  }
+
+  // 兜底：探活几乎全挂时，不能给一个空配置，全量下发让客户端自己挑
+  if (alive.length < 2) {
+    for (const s of sites) {
+      if (!apiSite[s.key]) apiSite[s.key] = { api: s.api, name: s.name || s.api }
+    }
   }
 
   return json({ cache_time: cfg.cache_time || 3600, api_site: apiSite })
