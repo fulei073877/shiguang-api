@@ -98,7 +98,8 @@ const call = (fn, p) => fn({ request: new Request(ORIGIN + p), env: {} })
   const json = await (await call(quote, '/api/quote?format=json')).json()
   assert.equal(json.code, 200)
   assert.ok(json.data && json.from)
-  console.log('✅ 一言：', text, '｜', withAuthor)
+  assert.ok(json.total > 2000, '一言现在合并了三个池子，total 应该 2000 以上：' + json.total)
+  console.log('✅ 一言：', text, '｜', withAuthor, '｜ 共', json.total, '条')
 }
 
 // 4.5 摘录（joke）：纯文本 / 带出处 / JSON，条数应等于数据文件

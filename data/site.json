@@ -61,12 +61,12 @@
       "id": "quote",
       "icon": "quote",
       "title": "一言文案",
-      "desc": "名人一言 + 2005 条文学摘录 + 93 条段子，随机取用",
+      "desc": "名言 + 摘录 + 段子合并 2211 条，一个地址随机取用",
       "widget": "quote",
       "items": [
         {
           "id": "quote-text",
-          "name": "随机一言",
+          "name": "随机一言（全部内容）",
           "path": "/api/quote",
           "badge": "TXT",
           "pinned": true
