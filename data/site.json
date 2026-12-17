@@ -48,6 +48,13 @@
           "path": "/api/wallpaper?format=json",
           "badge": "JSON",
           "pinned": true
+        },
+        {
+          "id": "wallpaper-phone-json",
+          "name": "手机壁纸 JSON",
+          "path": "/api/wallpaper?format=json&type=phone",
+          "badge": "JSON",
+          "pinned": true
         }
       ],
       "tip": {
@@ -82,11 +89,32 @@
           "path": "/api/humor",
           "badge": "TXT",
           "pinned": true
+        },
+        {
+          "id": "quote-json",
+          "name": "一言 JSON",
+          "path": "/api/quote?format=json",
+          "badge": "JSON",
+          "pinned": true
+        },
+        {
+          "id": "joke-json",
+          "name": "摘录 JSON",
+          "path": "/api/joke?format=json",
+          "badge": "JSON",
+          "pinned": true
+        },
+        {
+          "id": "humor-json",
+          "name": "段子 JSON",
+          "path": "/api/humor?format=json",
+          "badge": "JSON",
+          "pinned": true
         }
       ],
       "tip": {
         "label": "换输出格式",
-        "text": "任一接口加 ?format=json 拿 JSON，加 ?plain=1 只留正文不带出处。"
+        "text": "TXT 想只要正文不带出处，加 ?plain=1；JSON 里带 total、出处在 from 字段。"
       }
     },
     {
@@ -115,11 +143,18 @@
           "path": "/api/tvbox?format=list",
           "badge": "JSON",
           "pinned": true
+        },
+        {
+          "id": "moontv-check",
+          "name": "源站状态",
+          "path": "/status.html",
+          "badge": "页面",
+          "pinned": true
         }
       ],
       "tip": {
         "label": "怎么用",
-        "text": "TVBox / 影视仓：设置 → 配置地址，粘第一条。MoonTV / LunaTV v2：管理员设置 → 配置文件 → 配置订阅，填第二条（Base58）。线路失效换备用多仓（?mode=repo）；搜不到片看页脚的源站状态。"
+        "text": "TVBox / 影视仓：设置 → 配置地址，粘第一条。MoonTV / LunaTV v2：管理员设置 → 配置文件 → 配置订阅，填第二条（Base58）。线路失效换备用多仓（?mode=repo）；搜不到片点源站状态，看哪个资源站挂了。"
       }
     }
   ],
@@ -129,10 +164,6 @@
       {
         "text": "关于与免责",
         "url": "/about.html"
-      },
-      {
-        "text": "源站状态",
-        "url": "/status.html"
       },
       {
         "text": "博客",
