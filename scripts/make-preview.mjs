@@ -13,7 +13,7 @@ const css = ['tokens', 'layout', 'components', 'endpoints'].map((n) => read(`sty
 const appjs = read('js/app.js')
 const site = json('data/site.json')
 const quotes = json('data/quotes.json')
-const manifest = json('manifest-cache/PC壁纸.json')
+const manifest = json('manifest-cache/PC.json')
 
 // ---- 预览用壁纸：直接取图床仓库里的真实图片（jsDelivr 直链，与正式站同一套地址） ----
 const CDN = 'https://cdn.jsdelivr.net/gh/fulei073877/shiguang-images-hosting@master/'

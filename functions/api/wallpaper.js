@@ -1,6 +1,7 @@
 // functions/api/wallpaper.js
-// 路由：/api/wallpaper          → 302 跳到一张随机壁纸
-//      /api/wallpaper?type=pc   → 同上，显式指定目录
+// 路由：/api/wallpaper            → 302 跳到一张随机壁纸（默认 pc）
+//      /api/wallpaper?type=pc     → 同上，显式指定 PC 目录
+//      /api/wallpaper?type=phone  → 同上，手机壁纸
 //      /api/wallpaper?format=json → {"code":200,"type":"pc","total":23,"url":"https://..."}
 // 配置来源：仓库里的 data/site.json → image 块（改配置不用动代码）
 
@@ -14,7 +15,7 @@ const DEFAULT_IMAGE = {
     'https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}',
     'https://gcore.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}',
   ],
-  dirs: { pc: 'PC壁纸' },
+  dirs: { pc: 'PC', phone: 'phone' },
   ttl: 600,
 }
 

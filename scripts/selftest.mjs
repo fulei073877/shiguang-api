@@ -63,7 +63,7 @@ const call = (fn, p) => fn({ request: new Request(ORIGIN + p), env: {} })
   const loc = res.headers.get('Location')
   // 主规则可切换（自建反代 / jsDelivr），这里只校验：跳到图床仓库、走 https、中文目录已编码
   assert.match(loc, /^https:\/\/[^/]+\/(gh\/)?fulei073877\/shiguang-images-hosting(@|\/master\/)/)
-  assert.ok(loc.includes('%E5%A3%81%E7%BA%B8/'), '中文目录应被编码：' + loc)
+  assert.ok(/\/PC\//i.test(loc), '应指向 PC 目录：' + loc)
   assert.equal(res.headers.get('Cache-Control'), 'no-store, max-age=0')
   console.log('✅ 壁纸 302 →', decodeURIComponent(loc).slice(0, 92) + '…')
 }
@@ -78,11 +78,17 @@ const call = (fn, p) => fn({ request: new Request(ORIGIN + p), env: {} })
   console.log('✅ 壁纸 JSON total =', body.total, '｜ url 有效：', body.url.startsWith('https://'))
 }
 
-// 3. 未开放的目录要明确 404，不能悄悄回退到 PC
+// 3. 手机壁纸：现在目录已开放，应正常 302，且不能回退到 PC
 {
   const res = await call(wallpaper, '/api/wallpaper?type=phone')
-  assert.equal(res.status, 404)
-  console.log('✅ 未开放目录 phone → 404（未回退到 PC）')
+  assert.equal(res.status, 302, '手机壁纸应返回 302')
+  const loc = res.headers.get('Location')
+  assert.ok(/\/phone\//i.test(loc), '应指向 phone 目录：' + loc)
+  console.log('✅ 手机壁纸 302 →', decodeURIComponent(loc).slice(0, 92) + '…')
+
+  const json = await (await call(wallpaper, '/api/wallpaper?type=phone&format=json')).json()
+  assert.equal(json.code, 200)
+  console.log('✅ 手机壁纸 JSON total =', json.total, '｜ dir =', json.dir)
 }
 
 // 4. 一言：纯文本 / 带出处 / JSON

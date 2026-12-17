@@ -80,7 +80,7 @@ for (const [type, dir] of Object.entries(dirs)) {
   summary.push({ type, dir, count: files.length })
 }
 
-// 说明：文件名用原文（PC壁纸.json），请求侧用 encodeURIComponent 编码，
+// 说明：目录名直接当文件名（PC.json / phone.json），请求侧用 encodeURIComponent 编码，
 // 静态服务器解码后正好对上；不要给文件起成 %E5%A3%81… 这种名字，线上会 404
 
 // 静态资源

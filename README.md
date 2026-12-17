@@ -63,9 +63,9 @@ node build.mjs && node scripts/selftest.mjs
 图片不在本仓库，全部在「拾光图床」仓库：
 
 - 仓库：`fulei073877/shiguang-images-hosting`，分支 `master`
-- 目录：`PC壁纸/`（当前 23 张，只开放这一个目录）
+- 目录：`PC/`（23 张，横屏）、`phone/`（91 张，竖屏），两个目录都开放
 
-往 `PC壁纸/` 丢图 → push → 站点 5～10 分钟内自动能随机到，不用改任何代码。
+往 `PC/` 或 `phone/` 丢图 → push → 站点 5～10 分钟内自动能随机到，不用改任何代码。
 
 地址规则与图床前端完全同款（jsDelivr）：
 
@@ -84,16 +84,17 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 | 接口变多、只让常用的上首页 | 给常用项加 `"pinned": true`，其余自动进「查看全部」 |
 | 加一句一言 | `data/quotes.json` 追加 `{ "text": "...", "from": "作者《出处》" }` |
 | 换 TVBox 线路来源 | 改 `scripts/tvbox-source.mjs` 顶部的源地址，重新构建即可 |
-| 开手机壁纸 | 图床建 `手机壁纸/` 目录 → `image.dirs` 加 `"phone": "手机壁纸"` → `site.json` 加条目 |
+| 再加一个尺寸目录 | 图床建目录 → `image.dirs` 加 `"tablet": "平板"` → `site.json` 图片组加条目 |
 | 换 logo | 替换 `logo/logo.svg` 与 `logo/favicon.svg`（都是内联 SVG） |
 
 ## 接口一览
 
 | 路径 | 返回 |
 | --- | --- |
-| `/api/wallpaper` | 302 到一张随机 PC 壁纸 |
-| `/api/wallpaper?type=pc` | 同上，显式指定目录 |
-| `/api/wallpaper?format=json` | `{"code":200,"type":"pc","total":23,"url":"…"}` |
+| `/api/wallpaper` | 302 到一张随机 PC 壁纸（默认 `type=pc`） |
+| `/api/wallpaper?type=pc` | 同上，显式指定 `PC/` 目录 |
+| `/api/wallpaper?type=phone` | 302 到一张随机手机壁纸（`phone/`） |
+| `/api/wallpaper?format=json` | `{"code":200,"type":"pc","dir":"PC","total":23,"url":"…"}` |
 | `/api/quote` | 纯文本一句 |
 | `/api/quote?withAuthor=1` | `句子 —— 作者《出处》` |
 | `/api/quote?format=json` | `{"code":200,"data":"…","from":"…"}` |
@@ -132,7 +133,7 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 - **清单三级取数**：KV 缓存 → jsDelivr 实时清单 → 构建快照。任何一层挂了都不影响出图。
 - **构建不依赖网络**：拉不到图床清单时用 `manifest-cache/` 里的上一次结果，构建不会失败。
 - **页面不依赖接口**：`site.json` 读不到时用内置兜底配置，页面完整可用，只在顶部提示一条。
-- **手机壁纸目录未建时**，`?type=phone` 明确 404，不会拿横屏图冒充。
+- **目录没配或里面没图时**，`?type=xxx` 明确 404，不会拿别的尺寸冒充。
 
 ## 已知边界
 

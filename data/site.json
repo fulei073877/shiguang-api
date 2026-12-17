@@ -22,7 +22,8 @@
       "https://gcore.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}"
     ],
     "dirs": {
-      "pc": "PC壁纸"
+      "pc": "PC",
+      "phone": "phone"
     },
     "ttl": 600
   },
@@ -31,7 +32,7 @@
       "id": "image",
       "icon": "image",
       "title": "图片壁纸",
-      "desc": "PC 随机壁纸，直出或 JSON",
+      "desc": "PC / 手机随机壁纸，直出或 JSON",
       "preview": "/api/wallpaper?type=pc",
       "items": [
         {
@@ -49,9 +50,23 @@
           "pinned": true
         },
         {
+          "id": "wallpaper-phone",
+          "name": "随机壁纸 · 手机",
+          "path": "/api/wallpaper?type=phone",
+          "badge": "302",
+          "pinned": true
+        },
+        {
           "id": "wallpaper-json",
           "name": "壁纸 JSON",
           "path": "/api/wallpaper?format=json",
+          "badge": "JSON",
+          "pinned": true
+        },
+        {
+          "id": "wallpaper-phone-json",
+          "name": "手机壁纸 JSON",
+          "path": "/api/wallpaper?format=json&type=phone",
           "badge": "JSON",
           "pinned": true
         }
