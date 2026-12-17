@@ -1,44 +1,191 @@
 {
-  "_comment": "MoonTV / MooTV 采集站清单（苹果 CMS V10）。/api/moontv 会实时探活，只下发当前能连通的站点。",
+  "_comment": "MoonTV / MooTV 采集站清单（苹果 CMS V10）。构建时还会自动抓公开聚合配置补充，这里只留常驻的兜底源。",
   "cache_time": 7200,
   "sites": [
-    { "key": "aiqiyi", "name": "🎬爱奇艺", "api": "https://iqiyizyapi.com/api.php/provide/vod" },
-    { "key": "liangzi", "name": "🎬量子资源", "api": "https://cj.lzcaiji.com/api.php/provide/vod" },
-    { "key": "liangziyingshi", "name": "🎬量子影视", "api": "https://cj.lziapi.com/api.php/provide/vod" },
-    { "key": "feifan", "name": "🎬非凡资源", "api": "https://api.ffzyapi.com/api.php/provide/vod" },
-    { "key": "jisu", "name": "🎬极速资源", "api": "https://jszyapi.com/api.php/provide/vod" },
-    { "key": "baofeng", "name": "🎬暴风资源", "api": "https://bfzyapi.com/api.php/provide/vod" },
-    { "key": "maotai", "name": "🎬茅台资源", "api": "https://caiji.maotaizy.cc/api.php/provide/vod" },
-    { "key": "dianyingtiantang", "name": "🎬电影天堂", "api": "http://caiji.dyttzyapi.com/api.php/provide/vod" },
-    { "key": "maoyan", "name": "🎬猫眼资源", "api": "https://api.maoyanapi.top/api.php/provide/vod" },
-    { "key": "modu", "name": "🎬魔都资源", "api": "https://www.mdzyapi.com/api.php/provide/vod" },
-    { "key": "modudongman", "name": "🎬魔都动漫", "api": "https://caiji.moduapi.cc/api.php/provide/vod" },
-    { "key": "jinying", "name": "🎬金鹰点播", "api": "https://jinyingzy.com/api.php/provide/vod" },
-    { "key": "uku", "name": "🎬U酷影视", "api": "https://api.ukuapi88.com/api.php/provide/vod" },
-    { "key": "uku2", "name": "🎬U酷影视2", "api": "https://api.ukuapi.com/api.php/provide/vod" },
-    { "key": "guangsu", "name": "🎬光速资源", "api": "https://api.guangsuapi.com/api.php/provide/vod" },
-    { "key": "hongniu", "name": "🎬红牛资源", "api": "https://www.hongniuzy2.com/api.php/provide/vod" },
-    { "key": "ruyi", "name": "🎬如意资源", "api": "https://cj.rycjapi.com/api.php/provide/vod" },
-    { "key": "haohua", "name": "🎬豪华资源", "api": "https://hhzyapi.com/api.php/provide/vod" },
-    { "key": "baiduyun", "name": "🎬百度云资源", "api": "https://api.apibdzy.com/api.php/provide/vod" },
-    { "key": "aidan", "name": "🎬艾旦影视", "api": "https://lovedan.net/api.php/provide/vod" },
-    { "key": "huya", "name": "🎬虎牙资源", "api": "https://www.huyaapi.com/api.php/provide/vod" },
-    { "key": "subo", "name": "🎬速播资源", "api": "https://subocaiji.com/api.php/provide/vod" },
-    { "key": "360ziyuan", "name": "🎬360资源", "api": "https://360zyzz.com/api.php/provide/vod" },
-    { "key": "youzhi", "name": "🎬优质资源", "api": "https://api.yzzy-api.com/inc/apijson.php" },
-    { "key": "zuida", "name": "🎬最大资源", "api": "https://api.zuidapi.com/api.php/provide/vod" },
-    { "key": "zuidadiandian", "name": "🎬最大点播", "api": "https://zuidazy.me/api.php/provide/vod" },
-    { "key": "xinlang", "name": "🎬新浪资源", "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod" },
-    { "key": "wujin3", "name": "🎬无尽资源3", "api": "https://api.wujinapi.com/api.php/provide/vod" },
-    { "key": "yutu", "name": "🎬玉兔资源", "api": "https://apiyutu.com/api.php/provide/vod" },
-    { "key": "xigua", "name": "🎬西瓜资源", "api": "https://caiji.xgzyapi.com/api.php/provide/vod" },
-    { "key": "jyzyapi", "name": "🎬金鹰资源站", "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json" },
-    { "key": "wujin", "name": "无尽资源", "api": "https://api.wujinapi.me/api.php/provide/vod" },
-    { "key": "mozhua", "name": "魔爪资源", "api": "https://mozhuazy.com/api.php/provide/vod" },
-    { "key": "sony", "name": "索尼资源", "api": "https://suoniapi.com/api.php/provide/vod" },
-    { "key": "leshi", "name": "乐视资源", "api": "https://leshiapi.com/api.php/provide/vod" },
-    { "key": "haiwaikan", "name": "海外看", "api": "https://haiwaikan.com/api.php/provide/vod" },
-    { "key": "heimuer", "name": "黑木耳", "api": "https://json.heimuer.xyz/api.php/provide/vod" },
-    { "key": "kuaifan", "name": "快帆资源", "api": "https://api.kuaifan.tv/api.php/provide/vod" }
+    {
+      "key": "aiqiyi",
+      "name": "🎬爱奇艺",
+      "api": "https://iqiyizyapi.com/api.php/provide/vod"
+    },
+    {
+      "key": "liangzi",
+      "name": "🎬量子资源",
+      "api": "https://cj.lzcaiji.com/api.php/provide/vod"
+    },
+    {
+      "key": "liangziyingshi",
+      "name": "🎬量子影视",
+      "api": "https://cj.lziapi.com/api.php/provide/vod"
+    },
+    {
+      "key": "feifan",
+      "name": "🎬非凡资源",
+      "api": "https://api.ffzyapi.com/api.php/provide/vod"
+    },
+    {
+      "key": "jisu",
+      "name": "🎬极速资源",
+      "api": "https://jszyapi.com/api.php/provide/vod"
+    },
+    {
+      "key": "baofeng",
+      "name": "🎬暴风资源",
+      "api": "https://bfzyapi.com/api.php/provide/vod"
+    },
+    {
+      "key": "maotai",
+      "name": "🎬茅台资源",
+      "api": "https://caiji.maotaizy.cc/api.php/provide/vod"
+    },
+    {
+      "key": "dianyingtiantang",
+      "name": "🎬电影天堂",
+      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod"
+    },
+    {
+      "key": "maoyan",
+      "name": "🎬猫眼资源",
+      "api": "https://api.maoyanapi.top/api.php/provide/vod"
+    },
+    {
+      "key": "modu",
+      "name": "🎬魔都资源",
+      "api": "https://www.mdzyapi.com/api.php/provide/vod"
+    },
+    {
+      "key": "modudongman",
+      "name": "🎬魔都动漫",
+      "api": "https://caiji.moduapi.cc/api.php/provide/vod"
+    },
+    {
+      "key": "jinying",
+      "name": "🎬金鹰点播",
+      "api": "https://jinyingzy.com/api.php/provide/vod"
+    },
+    {
+      "key": "uku",
+      "name": "🎬U酷影视",
+      "api": "https://api.ukuapi88.com/api.php/provide/vod"
+    },
+    {
+      "key": "uku2",
+      "name": "🎬U酷影视2",
+      "api": "https://api.ukuapi.com/api.php/provide/vod"
+    },
+    {
+      "key": "guangsu",
+      "name": "🎬光速资源",
+      "api": "https://api.guangsuapi.com/api.php/provide/vod"
+    },
+    {
+      "key": "hongniu",
+      "name": "🎬红牛资源",
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod"
+    },
+    {
+      "key": "ruyi",
+      "name": "🎬如意资源",
+      "api": "https://cj.rycjapi.com/api.php/provide/vod"
+    },
+    {
+      "key": "haohua",
+      "name": "🎬豪华资源",
+      "api": "https://hhzyapi.com/api.php/provide/vod"
+    },
+    {
+      "key": "baiduyun",
+      "name": "🎬百度云资源",
+      "api": "https://api.apibdzy.com/api.php/provide/vod"
+    },
+    {
+      "key": "aidan",
+      "name": "🎬艾旦影视",
+      "api": "https://lovedan.net/api.php/provide/vod"
+    },
+    {
+      "key": "huya",
+      "name": "🎬虎牙资源",
+      "api": "https://www.huyaapi.com/api.php/provide/vod"
+    },
+    {
+      "key": "subo",
+      "name": "🎬速播资源",
+      "api": "https://subocaiji.com/api.php/provide/vod"
+    },
+    {
+      "key": "360ziyuan",
+      "name": "🎬360资源",
+      "api": "https://360zyzz.com/api.php/provide/vod"
+    },
+    {
+      "key": "youzhi",
+      "name": "🎬优质资源",
+      "api": "https://api.yzzy-api.com/inc/apijson.php"
+    },
+    {
+      "key": "zuida",
+      "name": "🎬最大资源",
+      "api": "https://api.zuidapi.com/api.php/provide/vod"
+    },
+    {
+      "key": "zuidadiandian",
+      "name": "🎬最大点播",
+      "api": "https://zuidazy.me/api.php/provide/vod"
+    },
+    {
+      "key": "xinlang",
+      "name": "🎬新浪资源",
+      "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod"
+    },
+    {
+      "key": "wujin3",
+      "name": "🎬无尽资源3",
+      "api": "https://api.wujinapi.com/api.php/provide/vod"
+    },
+    {
+      "key": "xigua",
+      "name": "🎬西瓜资源",
+      "api": "https://caiji.xgzyapi.com/api.php/provide/vod"
+    },
+    {
+      "key": "jyzyapi",
+      "name": "🎬金鹰资源站",
+      "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json"
+    },
+    {
+      "key": "wujin",
+      "name": "无尽资源",
+      "api": "https://api.wujinapi.me/api.php/provide/vod"
+    },
+    {
+      "key": "mozhua",
+      "name": "魔爪资源",
+      "api": "https://mozhuazy.com/api.php/provide/vod"
+    },
+    {
+      "key": "sony",
+      "name": "索尼资源",
+      "api": "https://suoniapi.com/api.php/provide/vod"
+    },
+    {
+      "key": "leshi",
+      "name": "乐视资源",
+      "api": "https://leshiapi.com/api.php/provide/vod"
+    },
+    {
+      "key": "haiwaikan",
+      "name": "海外看",
+      "api": "https://haiwaikan.com/api.php/provide/vod"
+    },
+    {
+      "key": "heimuer",
+      "name": "黑木耳",
+      "api": "https://json.heimuer.xyz/api.php/provide/vod"
+    },
+    {
+      "key": "kuaifan",
+      "name": "快帆资源",
+      "api": "https://api.kuaifan.tv/api.php/provide/vod"
+    }
   ]
 }
