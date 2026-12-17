@@ -54,6 +54,7 @@ const { onRequest: tvbox } = await import('../functions/api/tvbox.js')
 const { onRequest: pcWallpaper } = await import('../functions/api/pc_wallpaper.js')
 const { onRequest: yan } = await import('../functions/api/yan.js')
 const { onRequest: joke } = await import('../functions/api/joke.js')
+const { onRequest: humor } = await import('../functions/api/humor.js')
 
 const call = (fn, p) => fn({ request: new Request(ORIGIN + p), env: {} })
 
@@ -118,6 +119,24 @@ const call = (fn, p) => fn({ request: new Request(ORIGIN + p), env: {} })
   const dataLen = JSON.parse(await readFile(path.join(DIST, 'data', 'jokes.json'), 'utf8')).length
   assert.equal(json.total, dataLen, 'json.total 应等于 data/jokes.json 条数')
   console.log('✅ 摘录：', text, '｜', withFrom, '｜ 共', json.total, '条')
+}
+
+// 4.6 段子（humor）：纯文本 / 带出处 / JSON，条数应等于数据文件
+{
+  const plain = await call(humor, '/api/humor')
+  const text = await plain.text()
+  assert.ok(text.length > 3, '段子不应为空：' + text)
+  assert.equal(plain.headers.get('Content-Type'), 'text/plain; charset=utf-8')
+
+  const withFrom = await (await call(humor, '/api/humor?withFrom=1')).text()
+  assert.ok(withFrom.includes('——'), '带出处模式应出现破折号：' + withFrom)
+
+  const json = await (await call(humor, '/api/humor?format=json')).json()
+  assert.equal(json.code, 200)
+  assert.ok(json.data && json.from)
+  const dataLen = JSON.parse(await readFile(path.join(DIST, 'data', 'humor.json'), 'utf8')).length
+  assert.equal(json.total, dataLen, 'json.total 应等于 data/humor.json 条数')
+  console.log('✅ 段子：', text, '｜', withFrom, '｜ 共', json.total, '条')
 }
 
 // 5. TVBox：完整配置与线路数组

@@ -61,13 +61,27 @@
       "id": "quote",
       "icon": "quote",
       "title": "一言文案",
-      "desc": "名人一言 + 2005 条文学摘录，随机取用",
+      "desc": "名人一言 + 2005 条文学摘录 + 93 条段子，随机取用",
       "widget": "quote",
       "items": [
         {
           "id": "quote-text",
           "name": "随机一言",
           "path": "/api/quote",
+          "badge": "TXT",
+          "pinned": true
+        },
+        {
+          "id": "joke-text",
+          "name": "随机摘录",
+          "path": "/api/joke",
+          "badge": "TXT",
+          "pinned": true
+        },
+        {
+          "id": "humor-text",
+          "name": "随机段子",
+          "path": "/api/humor",
           "badge": "TXT",
           "pinned": true
         },
@@ -86,13 +100,6 @@
           "pinned": true
         },
         {
-          "id": "joke-text",
-          "name": "随机摘录",
-          "path": "/api/joke",
-          "badge": "TXT",
-          "pinned": true
-        },
-        {
           "id": "joke-from",
           "name": "摘录 · 带出处",
           "path": "/api/joke?withFrom=1",
@@ -103,6 +110,20 @@
           "id": "joke-json",
           "name": "摘录 JSON",
           "path": "/api/joke?format=json",
+          "badge": "JSON",
+          "pinned": true
+        },
+        {
+          "id": "humor-from",
+          "name": "段子 · 带出处",
+          "path": "/api/humor?withFrom=1",
+          "badge": "TXT",
+          "pinned": true
+        },
+        {
+          "id": "humor-json",
+          "name": "段子 JSON",
+          "path": "/api/humor?format=json",
           "badge": "JSON",
           "pinned": true
         }
