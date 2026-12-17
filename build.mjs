@@ -111,6 +111,7 @@ for (const [type, dir] of Object.entries(dirs)) {
   let files = await fetchGithubFiles(dir)
   if (!files.length) files = await fetchUnghFiles(dir)
   let usedCache = false
+  let fromJsdelivr = false
 
   if (!files.length) {
     // GitHub 不可用（常见原因：共享出口 IP 打满匿名额度 60 次/小时）→ 先用上次构建的真实快照；
@@ -127,11 +128,17 @@ for (const [type, dir] of Object.entries(dirs)) {
     }
   }
 
-  if (!files.length && tree) files = collect(tree, dir)
+  if (!files.length && tree) {
+    files = collect(tree, dir)
+    // jsDelivr 的元数据会长期停在旧快照（PC 缓存曾被它写坏成 23 张），
+    // 所以它只算本次的可用清单，绝不回写缓存
+    fromJsdelivr = files.length > 0
+    if (fromJsdelivr) console.warn(`⚠️ ${dir} 用的是 jsDelivr 快照 ${files.length} 张，本次不更新缓存`)
+  }
 
   if (!files.length) console.warn(`⚠️ ${dir} 完全没有清单，接口会回退到运行时实时拉取`)
 
-  if (files.length && !usedCache) {
+  if (files.length && !usedCache && !fromJsdelivr) {
     // 拉到新清单：更新仓库里的缓存，下次构建即使上游全挂也有正确数据
     await writeFile(
       cacheFile,
