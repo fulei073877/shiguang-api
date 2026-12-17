@@ -136,6 +136,18 @@ for (const [type, dir] of Object.entries(dirs)) {
     if (fromJsdelivr) console.warn(`⚠️ ${dir} 用的是 jsDelivr 快照 ${files.length} 张，本次不更新缓存`)
   }
 
+  // 构建快照与 jsDelivr 谁多信谁：旧目录时代留下的快照可能只有真清单的零头，
+  // 不能让它把更大的一份盖掉（PC 曾因缓存只剩 23 张）
+  if (usedCache && tree) {
+    const alt = collect(tree, dir)
+    if (alt.length > files.length * 1.5) {
+      console.warn(`⚠️ ${dir} 构建快照 ${files.length} 张、jsDelivr ${alt.length} 张，改用后者（不回写缓存）`)
+      files = alt
+      usedCache = false
+      fromJsdelivr = true
+    }
+  }
+
   if (!files.length) console.warn(`⚠️ ${dir} 完全没有清单，接口会回退到运行时实时拉取`)
 
   if (files.length && !usedCache && !fromJsdelivr) {
