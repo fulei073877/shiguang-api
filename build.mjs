@@ -38,7 +38,8 @@ function collect(tree, dir) {
 }
 
 // 主来源：GitHub 自己的 git/trees（目录改名、增删文件都能立刻反映）
-// 次来源：jsDelivr 文件树——它对部分仓库的元数据会长期停留在旧快照，只能当备用
+// 次来源：ungh.cc 的公开镜像（GitHub 匿名额度打满时用它，数据同样是实时文件树）
+// 三来源：jsDelivr 文件树——它对部分仓库的元数据会长期停留在旧快照，只能垫底
 async function fetchGithubFiles(dir) {
   try {
     const res = await fetch(
@@ -66,6 +67,31 @@ async function fetchGithubFiles(dir) {
   }
 }
 
+async function fetchUnghFiles(dir) {
+  try {
+    const res = await fetch(`https://ungh.cc/repos/${img.owner}/${img.repo}/files/${img.branch}`, {
+      headers: { Accept: 'application/json' },
+    })
+    if (!res.ok) {
+      console.warn(`⚠️ ungh 镜像返回 ${res.status}`)
+      return []
+    }
+    const data = await res.json()
+    return (data.files || [])
+      .filter(
+        (n) =>
+          typeof n.path === 'string' &&
+          n.path.startsWith(dir + '/') &&
+          IMG_RE.test(n.path) &&
+          (n.size || 0) <= MAX_SIZE
+      )
+      .map((n) => n.path)
+  } catch (e) {
+    console.warn('⚠️ 拉取 ungh 镜像失败：', e.message)
+    return []
+  }
+}
+
 let tree = null
 try {
   const res = await fetch(
@@ -83,6 +109,7 @@ const summary = []
 for (const [type, dir] of Object.entries(dirs)) {
   const cacheFile = path.join(CACHE_DIR, `${dir}.json`)
   let files = await fetchGithubFiles(dir)
+  if (!files.length) files = await fetchUnghFiles(dir)
   let usedCache = false
 
   if (!files.length) {
