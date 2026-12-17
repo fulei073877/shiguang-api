@@ -233,8 +233,41 @@ function json(body, status = 200, extra = {}) {
   })
 }
 
+// ---------- 简易 IP 限流 ----------
+// 单实例内存计数：挡得住单点脚本刷取，多实例之间不共享，只作第一道闸。
+// 平台层的限速规则（EdgeOne 的 WAF 速率限制）开了之后，这层就是兜底。
+const RATE = { windowMs: 60000, max: 120 }
+const hits = new Map()
+
+function limited(ip) {
+  if (!ip) return false
+  const now = Date.now()
+  const rec = hits.get(ip)
+  if (!rec || now - rec.t > RATE.windowMs) {
+    hits.set(ip, { t: now, n: 1 })
+    // 顺手清掉过期记录，别让 Map 一直涨
+    if (hits.size > 5000) {
+      for (const [k, v] of hits) if (now - v.t > RATE.windowMs) hits.delete(k)
+    }
+    return false
+  }
+  rec.n += 1
+  return rec.n > RATE.max
+}
+
+function clientIp(request) {
+  const h = request.headers
+  const fwd = h.get('cf-connecting-ip') || h.get('x-forwarded-for') || h.get('x-real-ip') || ''
+  return fwd.split(',')[0].trim()
+}
+
 export async function onRequest({ request, env }) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
+
+  // 每人每分钟 120 次足够任何正常用法，超了直接 429，别把上游额度刷光
+  if (limited(clientIp(request))) {
+    return json({ code: 429, msg: 'too many requests, slow down' }, 429, { 'Retry-After': '60' })
+  }
 
   const url = new URL(request.url)
   const asked = (url.searchParams.get('type') || 'auto').trim().toLowerCase()
