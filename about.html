@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>关于与免责 · 拾光接口</title>
+  <meta name="description" content="拾光接口的用途说明、数据来源、使用条款与免责声明。">
+  <meta name="theme-color" content="#0b0f1a">
+  <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg">
+  <link rel="apple-touch-icon" href="/logo/logo.svg">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <style>
+    /* 复用 .card 的玻璃底与描边，但正文按普通文档流排，避免 flex gap 把段落拉散 */
+    .about { display: block; padding: 38px 34px; }
+    .about h1 { font-size: 25px; margin: 0 0 8px; letter-spacing: .01em; }
+    .about .lead { color: var(--text-2); margin: 0 0 28px; line-height: 1.85; font-size: 14.5px; }
+    .about h2 { font-size: 15px; margin: 32px 0 10px; color: var(--text-1); font-weight: 600; }
+    .about h2::before {
+      content: ''; display: inline-block; width: 4px; height: 14px; border-radius: 2px;
+      background: var(--brand-grad); margin-right: 9px; vertical-align: -2px;
+    }
+    .about p, .about li { color: var(--text-2); line-height: 1.9; font-size: 14px; }
+    .about p { margin: 0 0 10px; }
+    .about ul { padding-left: 20px; margin: 8px 0 10px; }
+    .about li { margin: 4px 0; }
+    .about strong { color: var(--text-1); font-weight: 600; }
+    .about a { color: var(--brand); text-decoration: none; }
+    .about a:hover { text-decoration: underline; }
+    .about code {
+      font-family: var(--font-mono); font-size: 12.5px; color: var(--text-1);
+      background: rgba(255, 255, 255, .07); padding: 2px 6px; border-radius: 6px;
+    }
+    .about__meta {
+      margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
+      color: var(--text-3); font-size: 12.5px; line-height: 1.9;
+    }
+    @media (max-width: 640px) { .about { padding: 26px 20px; } .about h1 { font-size: 22px; } }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg__layer" id="bgLayer"></div>
+    <div class="bg__overlay"></div>
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="/">
+      <img class="brand__logo" src="/logo/logo.svg" alt="拾光接口" width="40" height="40">
+      <span>拾光接口</span>
+    </a>
+    <nav class="nav__links">
+      <a href="/">首页</a>
+      <a href="/endpoints.html">全部接口</a>
+      <a href="https://blog.073877.xyz" target="_blank" rel="noopener">博客</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="card about">
+      <h1>关于与免责</h1>
+      <p class="lead">拾光接口是一个个人维护的免费接口站，提供随机壁纸、一言文案与 TVBox 配置三类能力。页面与接口跑在腾讯云 EdgeOne 上，图片不存放在本站，直接指向「拾光图床」的仓库。</p>
+
+      <h2>提供什么</h2>
+      <ul>
+        <li><strong>随机壁纸</strong>：按访问设备自动给电脑横屏图或手机竖屏图，支持 <code>?type=pc</code>、<code>?type=phone</code>、<code>?format=json</code>。新增图片会自动出现在清单里，不需要手动登记。</li>
+        <li><strong>一言文案</strong>：名言、摘录、段子三个池子合并共 2000 余条，<code>/api/quote</code> 一次取全部内容，<code>/api/joke</code>、<code>/api/humor</code> 可单独取用。</li>
+        <li><strong>TVBox 配置</strong>：汇总公开可得的线路配置，供播放器读取。本站只做配置汇总与格式转发。</li>
+      </ul>
+
+      <h2>数据从哪来</h2>
+      <ul>
+        <li>壁纸为自己整理的图床仓库中的图片，图片本身多为公开网络上流传的素材。</li>
+        <li>一言、摘录内容来自开源语料库 <a href="https://github.com/hitokoto-osc/sentences-bundle" target="_blank" rel="noopener">hitokoto-osc/sentences-bundle</a>；段子为在此基础上人工筛选整理。</li>
+        <li>TVBox 线路来自互联网上公开的配置源，会随源站变动，本站不做筛选与担保。</li>
+      </ul>
+
+      <h2>使用条款</h2>
+      <ul>
+        <li>全部接口<strong>免费开放</strong>，无需注册，也不收集任何个人信息。服务器日志仅保留访问时间与 IP，用于排查故障与限流。</li>
+        <li>请勿高频刷取。单人正常使用远低于每分钟 60 次；超过限制会返回 <code>429</code>，被持续刷取时可能临时封禁来源 IP。</li>
+        <li>禁止用于任何违法用途，禁止将本站接口整体打包转售、二次分发为付费服务。</li>
+        <li>转载或引用本站内容请注明来源。接口地址与返回格式可能随维护调整，恕不另行通知。</li>
+      </ul>
+
+      <h2>免责声明</h2>
+      <ul>
+        <li><strong>图片版权归原作者所有。</strong>本站仅作展示用途，不主张任何权利。若你是权利人且不希望作品出现在这里，请通过下方邮箱联系，核实后会立即删除。</li>
+        <li><strong>本站不提供、不存储、不分发任何影视内容。</strong>TVBox 配置中的线路均由第三方提供，与本站无关；相关内容是否合法、是否可用，由使用者自行判断并承担相应责任。</li>
+        <li>本站按「现状」提供服务，尽力保持可用，但不承诺可用性与连续性。因上游仓库、CDN 或平台额度变动导致的中断，本站不承担赔偿责任。</li>
+        <li>使用本站接口所产生的任何直接或间接后果，由使用者自行承担。</li>
+      </ul>
+
+      <h2>联系</h2>
+      <p>问题反馈、侵权删除、合作事宜：<a href="mailto:306111564@163.com">306111564@163.com</a><br>
+      也可以在 <a href="https://github.com/fulei073877/shiguang-api" target="_blank" rel="noopener">GitHub 仓库</a> 提 Issue。</p>
+
+      <p class="about__meta">
+        本站上线于 2026 年 5 月，页面与接口均在持续维护。<br>
+        最后更新：2026 年 12 月 17 日 · 本页内容如与实际情况冲突，以本页最新版本为准。
+      </p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__left">
+      <span>© 2026 拾光接口</span>
+      <span style="color:var(--text-3)">接口免费开放，请勿高频刷取。</span>
+    </div>
+    <div class="foot__links">
+      <a href="/">首页</a>
+      <a href="/endpoints.html">全部接口</a>
+    </div>
+  </footer>
+</body>
+</html>

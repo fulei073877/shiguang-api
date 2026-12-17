@@ -1,0 +1,7 @@
+# 拾光接口 https://api.073877.xyz
+User-agent: *
+Allow: /
+# 接口与清单不参与收录，也避免爬虫批量抓取
+Disallow: /api/
+Disallow: /manifest/
+Disallow: /data/
