@@ -202,22 +202,50 @@ try {
   console.warn('⚠️ TVBox 配置拉取失败，使用仓库内 fallback：', e.message)
 }
 
-// MoonTV 配置：构建时探活采集站并生成成品配置，
-// 客户端拉取时不用等实时探活，不会因超时报「拉取错误」
+// MoonTV 配置：构建时把采集站探活结果写成静态快照，
+// /api/moontv 直接读这份，秒回，避免客户端拉取时超时报「拉取错误」
 try {
+  // 先自动抓公开聚合配置，扩充源池；抓不到就只用手工源，不阻塞构建
+  try {
+    const { fetchSeeds } = await import('./scripts/fetch-seeds.mjs')
+    await fetchSeeds()
+  } catch (e) {
+    console.warn('⚠️ 自动抓取源列表失败，本次只用手工源：', e.message)
+  }
+
   const { probeMoontv } = await import('./scripts/moontv-probe.mjs')
   const status = await probeMoontv()
   await writeFile(path.join(OUT, 'data', 'moontv-status.json'), JSON.stringify(status))
+  await writeFile(path.join(DATA_DIR, 'moontv-status.json'), JSON.stringify(status))
 
-  // 顺便生成「成品配置」：筛选后的标准 MoonTV config，纯静态文件
-  const alive = status.sites.filter((s) => s.ok)
-  const useList = alive.length >= 2 ? alive : status.sites
+  // 顺便生成「成品配置」：筛选后的标准 MoonTV config，纯静态文件，
+  // 客户端可以直接填 /moontv.json，不经过边缘函数，最快也最稳
+  // 源太多会把客户端搜索拖慢，按能取到的片数排序取前 60 个
+  const alive = status.sites.filter((s) => s.ok).sort((a, b) => (b.count || 0) - (a.count || 0))
+  let useList = alive.length >= 2 ? alive : status.sites
+
+  // 兜底：构建机的出口 IP 会被不少采集站拒绝，某次探活结果明显偏少时，
+  // 把上一版已发布的源并回来，保证订阅只会变多不会变少
+  let prevApi = {}
+  try {
+    const prevCfg = JSON.parse(await readFile(path.join(ROOT, 'data', 'moontv-config.json'), 'utf8'))
+    prevApi = prevCfg.api_site || {}
+  } catch {}
+  const prevList = Object.entries(prevApi).map(([key, v]) => ({ key, name: v.name, api: v.api, ok: true, count: 0, status: 'carried' }))
+  if (prevList.length && alive.length < prevList.length * 0.8) {
+    const have = new Set(useList.map((s) => s.api))
+    const carried = prevList.filter((p) => !have.has(p.api))
+    useList = useList.concat(carried)
+    console.log(`   本次只探到 ${alive.length} 个，并入上版 ${carried.length} 个源保证不下滑`)
+  }
+
+  useList = useList.slice(0, 60)
   const apiSite = {}
   for (const s of useList) apiSite[s.key] = { api: s.api, name: s.name }
   const finalCfg = { cache_time: 7200, api_site: apiSite }
   const body = JSON.stringify(finalCfg, null, 2)
   await writeFile(path.join(OUT, 'moontv.json'), body)
-  await writeFile(path.join(OUT, 'data', 'moontv-config.json'), JSON.stringify(finalCfg))
+  await writeFile(path.join(DATA_DIR, 'moontv-config.json'), JSON.stringify(finalCfg))
   // 订阅地址：MoonTV / LunaTV v2 的「配置订阅」只认 Base58 编码后的 JSON 文本
   const b58 = base58Encode(Buffer.from(JSON.stringify(finalCfg), 'utf8'))
   await writeFile(path.join(OUT, 'moontv.txt'), b58)
