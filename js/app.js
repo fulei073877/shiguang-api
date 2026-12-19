@@ -436,25 +436,72 @@ const ICON_SIDE_ALL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor
 const ICON_FOOT_API = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M7.5 10l2.2 2-2.2 2"/><path d="M12.8 14.2h3.4"/></svg>'
 const ICON_FOOT_CAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h6"/></svg>'
 
-/* 列表里的一行：图标 + 名称 + GET 路径 + 类型 + 复制 */
+/* 状态药丸四态：idle 未检测 / checking 检测中 / ok 在线 / bad 不可达 */
+function setPill(pill, state, text) {
+  pill.dataset.state = state
+  pill.textContent = text
+}
+
+// 轻量探活：GET 一次接口，2xx/3xx 算在线，记录耗时；5 秒超时
+async function probeApi(url, pill) {
+  if (pill.dataset.state === 'checking') return
+  const t0 = performance.now()
+  setPill(pill, 'checking', '检测中')
+  try {
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => ctrl.abort(), 5000)
+    const res = await fetch(url, {
+      headers: { Accept: 'application/json,text/plain,*/*' },
+      signal: ctrl.signal,
+      cache: 'no-store',
+    })
+    clearTimeout(timer)
+    const ms = Math.round(performance.now() - t0)
+    const ok = res.ok || (res.status >= 300 && res.status < 400)
+    setPill(pill, ok ? 'ok' : 'bad', ok ? `在线 ${ms}ms` : `HTTP ${res.status}`)
+  } catch (e) {
+    setPill(pill, 'bad', e.name === 'AbortError' ? '超时' : '不可达')
+  }
+}
+
+/* 列表里的一行：图标 + 名称/完整地址 + 状态药丸 + 检测 + 复制 */
 function buildApiRow(entry) {
   const item = entry.item
   const group = entry.group
-  const row = document.createElement('button')
-  row.type = 'button'
+  const url = toUrl(item)
+  const row = document.createElement('div')
   row.className = 'api-row'
   row.dataset.group = group.id
   if (item.id) row.id = `ep-${item.id}`
-  row.setAttribute('aria-label', `复制 ${item.name || '接口'} 链接`)
   row.innerHTML = `
     <span class="api-row__icon">${item.icon && ICONS[item.icon] ? ICONS[item.icon] : ICONS[group.icon] || ICONS.link}</span>
     <span class="api-row__main">
       <span class="api-row__name">${esc(item.name)}</span>
-      <code class="api-row__path"><b>GET</b> ${esc(item.path || item.url || '')}</code>
+      <code class="api-row__url">${esc(url)}</code>
     </span>
-    <span class="api-row__badge">${esc(item.badge || 'GET')}</span>
-    <span class="api-row__copy" data-copy>${COPY_ICON}</span>`
-  row.addEventListener('click', () => copyItem(item, row))
+    <span class="api-row__pill" data-state="idle">未检测</span>
+    <button class="api-row__btn" type="button" data-probe>检测</button>
+    <button class="api-row__btn api-row__btn--primary" type="button" data-copy>复制</button>`
+
+  const pill = row.querySelector('.api-row__pill')
+  row.querySelector('[data-probe]').addEventListener('click', () => probeApi(url, pill))
+
+  const copyBtn = row.querySelector('[data-copy]')
+  copyBtn.addEventListener('click', async () => {
+    const ok = await copyText(url)
+    if (!ok) {
+      toast('复制失败，请手动选择')
+      return
+    }
+    toast(`已复制 ${url}`)
+    const old = copyBtn.textContent
+    copyBtn.textContent = '已复制'
+    row.classList.add('is-done')
+    setTimeout(() => {
+      copyBtn.textContent = old
+      row.classList.remove('is-done')
+    }, 1600)
+  })
   return row
 }
 
