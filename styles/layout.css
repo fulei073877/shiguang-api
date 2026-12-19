@@ -139,11 +139,11 @@ body {
 }
 
 .hero__title {
-  margin: 0 0 10px;
-  font-size: 34px;
-  line-height: 1.2;
+  margin: 0 0 12px;
+  font-size: 40px;
+  line-height: 1.15;
   font-weight: 700;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.6px;
   background: linear-gradient(120deg, #ffffff 12%, #c9d4ff 58%, #b8a6ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -181,13 +181,28 @@ body {
   box-shadow: 0 0 0 3px rgba(242, 101, 122, 0.16);
 }
 
-/* 三栏栅格 */
+/* 首页栅格：12 列不对称布局，图片壁纸卡最宽做视觉主角，其余按主次收窄 */
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 20px;
-  /* 三张卡四个边对齐，内容少的靠底部注解收口，不再一高一低 */
   align-items: stretch;
+}
+
+.card--image {
+  grid-column: span 7;
+}
+
+.card--quote {
+  grid-column: span 5;
+}
+
+.card--tvbox {
+  grid-column: span 5;
+}
+
+.card--tvbox-tools {
+  grid-column: span 7;
 }
 
 /* 目录页：单列长条，不搞侧边栏 */
@@ -247,8 +262,8 @@ body {
   color: var(--text-1);
 }
 
-/* 断点：900 以下两列，影视线路独占一行；900 以上始终三块并列 */
-@media (max-width: 899px) {
+/* 平板：两列等宽，四张卡依次两行排满 */
+@media (max-width: 1023px) {
   .wrap {
     padding-left: 24px;
     padding-right: 24px;
@@ -258,8 +273,11 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .grid > .card:last-child {
-    grid-column: span 2;
+  .card--image,
+  .card--quote,
+  .card--tvbox,
+  .card--tvbox-tools {
+    grid-column: span 1;
   }
 }
 
@@ -293,37 +311,25 @@ body {
   }
 
   .hero__title {
-    font-size: 27px;
+    font-size: 30px;
   }
 
   .hero__sub {
     font-size: 14px;
   }
 
-  /* 手机：三块仍然横向并列，做成左右滑动的卡片带 */
+  /* 手机：四组单列纵向堆叠，不再横滑 */
   .grid {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 86%;
-    gap: 12px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding: 0 16px;
-    padding: 0 16px 6px;
-    margin: 0 -16px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+    grid-template-columns: 1fr;
+    grid-auto-flow: row;
+    gap: 16px;
+    overflow: visible;
   }
 
-  .grid::-webkit-scrollbar {
-    display: none;
-  }
-
-  .grid > .card {
-    scroll-snap-align: center;
-  }
-
-  .grid > .card:last-child {
+  .card--image,
+  .card--quote,
+  .card--tvbox,
+  .card--tvbox-tools {
     grid-column: auto;
   }
 

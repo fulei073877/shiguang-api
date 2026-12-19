@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="/styles/components.css">
   <meta property="og:type" content="website">
   <meta property="og:title" content="拾光接口">
-  <meta property="og:description" content="电脑与手机随机壁纸、一言文案、TVBox 线路，免费直连">
+  <meta property="og:description" content="常用API接口平台">
   <meta property="og:image" content="/api/wallpaper?type=pc">
 </head>
 <body>
@@ -49,7 +49,7 @@
 
     <!-- 骨架先占位，结构与真实卡片一致，避免加载时跳动 -->
     <div class="grid" id="grid">
-      <section class="card" aria-hidden="true">
+      <section class="card card--image" aria-hidden="true">
         <div class="card__head">
           <div class="skeleton" style="width:42px;height:42px;border-radius:12px"></div>
           <div style="flex:1;display:flex;flex-direction:column;gap:8px">
@@ -61,7 +61,7 @@
         <div class="skeleton skeleton--line"></div>
         <div class="skeleton skeleton--short"></div>
       </section>
-      <section class="card" aria-hidden="true">
+      <section class="card card--quote" aria-hidden="true">
         <div class="card__head">
           <div class="skeleton" style="width:42px;height:42px;border-radius:12px"></div>
           <div style="flex:1;display:flex;flex-direction:column;gap:8px">
@@ -73,7 +73,19 @@
         <div class="skeleton skeleton--line"></div>
         <div class="skeleton skeleton--short"></div>
       </section>
-      <section class="card" aria-hidden="true">
+      <section class="card card--tvbox" aria-hidden="true">
+        <div class="card__head">
+          <div class="skeleton" style="width:42px;height:42px;border-radius:12px"></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+            <div class="skeleton skeleton--title"></div>
+            <div class="skeleton skeleton--short"></div>
+          </div>
+        </div>
+        <div class="skeleton skeleton--line"></div>
+        <div class="skeleton skeleton--line"></div>
+        <div class="skeleton skeleton--short"></div>
+      </section>
+      <section class="card card--tvbox-tools" aria-hidden="true">
         <div class="card__head">
           <div class="skeleton" style="width:42px;height:42px;border-radius:12px"></div>
           <div style="flex:1;display:flex;flex-direction:column;gap:8px">
