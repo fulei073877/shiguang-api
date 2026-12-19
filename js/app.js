@@ -234,7 +234,7 @@ function buildQuoteBox(group) {
 function buildCard(group, opts = {}) {
   const items = group.items || []
   const card = document.createElement('section')
-  card.className = 'card'
+  card.className = `card card--${group.id}`
   card.id = `group-${group.id}`
 
   const head = document.createElement('header')
@@ -358,7 +358,8 @@ function buildSkeleton() {
     </div>
     <div class="skeleton skeleton--thumb"></div>
     <div class="skeleton skeleton--line"></div>
-    <div class="skeleton skeleton--line"></div>`
+    <div class="skeleton skeleton--line"></div>
+    <div class="skeleton skeleton--short"></div>`
   return card
 }
 
