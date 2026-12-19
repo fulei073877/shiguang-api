@@ -197,28 +197,22 @@ body[data-page="endpoints"] .nav__search {
   height: 15px;
 }
 
-/* 列表行 */
+/* 列表行：图标 + 名称/完整地址 + 状态药丸 + 检测 + 复制 */
 .api-row {
-  width: 100%;
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 10px 14px;
-  margin-bottom: 8px;
-  border-radius: 14px;
+  padding: 13px 16px;
+  margin-bottom: 10px;
+  border-radius: 16px;
   background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.055);
-  color: inherit;
-  font-family: inherit;
-  text-align: left;
-  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.06);
   transition: background 160ms ease-out, border-color 160ms ease-out, transform 160ms ease-out;
 }
 
 .api-row:hover {
-  background: rgba(255, 255, 255, 0.085);
-  border-color: rgba(255, 255, 255, 0.12);
-  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.13);
 }
 
 .api-row.is-done {
@@ -249,6 +243,10 @@ body[data-page="endpoints"] .nav__search {
   background: linear-gradient(135deg, #22c3d6, #5b8bff);
 }
 
+.api-row[data-group="tvbox-tools"] .api-row__icon {
+  background: linear-gradient(135deg, #22c3d6, #5b8bff);
+}
+
 .api-row__main {
   flex: 1;
   min-width: 0;
@@ -261,7 +259,7 @@ body[data-page="endpoints"] .nav__search {
   color: var(--text-1);
 }
 
-.api-row__path {
+.api-row__url {
   display: block;
   margin-top: 3px;
   font-size: 12px;
@@ -272,48 +270,69 @@ body[data-page="endpoints"] .nav__search {
   text-overflow: ellipsis;
 }
 
-.api-row__path b {
-  font-weight: 400;
-  color: rgba(183, 192, 216, 0.65);
-}
-
-.api-row__badge {
+/* 状态药丸：未检测 / 检测中 / 在线 / 不可达 */
+.api-row__pill {
   flex: 0 0 auto;
-  padding: 4px 9px;
-  border-radius: 7px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  color: var(--text-2);
-  font-size: 11px;
-  letter-spacing: 0.3px;
+  padding: 4px 11px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-3);
+  background: rgba(255, 255, 255, 0.05);
+  white-space: nowrap;
 }
 
-.api-row__copy {
-  width: 34px;
-  height: 34px;
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.055);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  color: var(--text-2);
-  transition: background 160ms ease-out, color 160ms ease-out;
-}
-
-.api-row:hover .api-row__copy {
-  background: rgba(108, 140, 255, 0.18);
-  color: #fff;
-}
-
-.api-row.is-done .api-row__copy {
-  background: rgba(69, 214, 160, 0.2);
+.api-row__pill[data-state="ok"] {
   color: var(--ok);
+  border-color: rgba(69, 214, 160, 0.3);
+  background: rgba(69, 214, 160, 0.1);
 }
 
-.api-row__copy svg {
-  width: 16px;
-  height: 16px;
+.api-row__pill[data-state="bad"] {
+  color: var(--err);
+  border-color: rgba(248, 113, 113, 0.3);
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.api-row__pill[data-state="checking"] {
+  color: var(--warn);
+  border-color: rgba(251, 191, 36, 0.3);
+  background: rgba(251, 191, 36, 0.1);
+}
+
+/* 行内按钮 */
+.api-row__btn {
+  flex: 0 0 auto;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out, filter 160ms ease-out;
+  white-space: nowrap;
+}
+
+.api-row__btn:hover {
+  background: rgba(255, 255, 255, 0.11);
+  color: var(--text-1);
+}
+
+.api-row__btn--primary {
+  background: var(--brand-grad);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(120, 96, 255, 0.28);
+}
+
+.api-row__btn--primary:hover {
+  filter: brightness(1.08);
+  color: #fff;
 }
 
 /* 底部统计 */
@@ -448,14 +467,29 @@ body[data-page="endpoints"] .nav__search {
   }
 
   .api-row {
-    gap: 11px;
-    padding: 11px 12px;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    padding: 12px 13px;
     margin-bottom: 8px;
   }
 
-  /* 手机上行宽有限，类型徽章让位给完整路径 */
-  .api-row__badge {
-    display: none;
+  .api-row__main {
+    flex: 1 1 auto;
+  }
+
+  .api-row__url {
+    white-space: normal;
+    word-break: break-all;
+  }
+
+  .api-row__pill {
+    margin-right: auto;
+  }
+
+  .api-row__btn {
+    height: 30px;
+    padding: 0 11px;
+    font-size: 12px;
   }
 
   .api-row__icon {
