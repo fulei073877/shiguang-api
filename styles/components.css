@@ -12,13 +12,13 @@
   background: var(--card-bg);
   backdrop-filter: blur(var(--blur));
   -webkit-backdrop-filter: blur(var(--blur));
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   transition: transform 200ms ease-out, box-shadow 200ms ease-out, background 200ms ease-out;
 }
 
 .card:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-card-hover);
+  box-shadow: var(--shadow-card-hover), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   background: var(--card-bg-hover);
 }
 
@@ -43,6 +43,26 @@
 .card__icon svg {
   width: 20px;
   height: 20px;
+}
+
+/* 分组图标按类别着色，与目录页行图标呼应 */
+.card--image .card__icon {
+  background: linear-gradient(135deg, #5b8bff, #7c6cff);
+  border-color: transparent;
+  color: #fff;
+}
+
+.card--quote .card__icon {
+  background: linear-gradient(135deg, #9a6cff, #f472b6);
+  border-color: transparent;
+  color: #fff;
+}
+
+.card--tvbox .card__icon,
+.card--tvbox-tools .card__icon {
+  background: linear-gradient(135deg, #22c3d6, #5b8bff);
+  border-color: transparent;
+  color: #fff;
 }
 
 .card__titlewrap {
@@ -570,7 +590,7 @@
 }
 
 
-/* 平板窄屏仍要三块并列：卡片内收一点、类型徽章让位给完整名称 */
+/* 平板窄屏仍要两块并列：卡片内收一点、类型徽章让位给完整名称 */
 @media (min-width: 641px) and (max-width: 1023px) {
   .card {
     gap: 12px;
