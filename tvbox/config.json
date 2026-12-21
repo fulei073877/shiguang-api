@@ -2430,9 +2430,10 @@
   ],
   "lives": [
     {
-      "name": "拾光直播",
+      "group": "拾光直播",
+      "name": "聚合直播（自动更新）",
       "type": 0,
-      "url": "https://iptv.073877.xyz:88/output/default/playlist.m3u8",
+      "url": "https://api.073877.xyz/api/iptv",
       "playerType": 1,
       "ua": "okhttp/3.15"
     }

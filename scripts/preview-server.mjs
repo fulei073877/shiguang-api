@@ -18,6 +18,7 @@ const routes = {
   '/api/joke': '../functions/api/joke.js',
   '/api/humor': '../functions/api/humor.js',
   '/api/tvbox': '../functions/api/tvbox.js',
+  '/api/iptv': '../functions/api/iptv.js',
   '/api/hits': '../functions/api/hits.js',
 }
 

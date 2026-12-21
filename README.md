@@ -24,6 +24,7 @@
 │   ├── wallpaper.js   # /api/wallpaper（302 随机图 / ?format=json）
 │   ├── quote.js       # /api/quote（纯文本 / ?withAuthor=1 / ?format=json）
 │   ├── hits.js        # /api/hits（页脚访问计数，走 KV；没绑 KV 就内存计数）
+│   ├── iptv.js        # /api/iptv（自动抓取公开直播源，聚合成 m3u / txt / json）
 │   ├── tvbox.js       # /api/tvbox（配置 / ?format=list / ?mode=repo）
 │   └── joke.js 等      # /api/joke、/api/humor
 ├── index.html         # 首页：三栏玻璃卡
@@ -119,6 +120,12 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 | `/api/hits` | 站点访问计数 `{"total":123,"today":9,"date":"2026-12-21","persistent":true}` |
 | `/api/hits?hit=1` | 同上，先记一次访问再返回（页脚每次加载调一次） |
 | `/api/hits?plain=1` | 只返回累计次数的纯文本 |
+| `/api/iptv` | 自动抓取聚合的直播源 m3u（免维护，TVBox 当直播地址用） |
+| `/api/iptv?format=txt` | 同上，输出 `分组,#genre#` 的 txt 格式 |
+| `/api/iptv?format=json` | `{"code":200,"total":528,"groups":[{"name":"央视频道","count":72,"channels":[{"name":"CCTV-1","url":"…"}]}]}` |
+| `/api/iptv?group=央视,卫视` | 只保留指定分组 |
+| `/api/iptv?ipv6=1` | 额外并入 IPv6 专用源（家里有 IPv6 才用） |
+| `/api/iptv?refresh=1` | 跳过缓存立刻回源 |
 
 旧路径别名已全部删除，现在只保留上表这些新路径；访问已下线的旧地址会直接 404。
 
@@ -136,6 +143,18 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 改线路：直接编辑 `tvbox/config.json`，再 `node build.mjs`。新增脚本就丢进 `tvbox/js/`，配置里按 `https://api.073877.xyz/tvbox/js/xxx.js` 引用。
 
 线路由第三方维护，**会失效**，这是这类接口的常态。失效换一条即可，或把 `/api/tvbox?mode=repo` 填进支持多仓的客户端。
+
+## 直播源怎么来的（`/api/iptv`）
+
+TVBox 配置里的 `lives` 只填了一个地址 `https://api.073877.xyz/api/iptv`，剩下全自动：
+
+1. 请求进来先看缓存（内存 30 分钟 → KV 3 小时），命中直接回，不回源；
+2. 没命中就并行抓 4 个公开源（Guovin/iptv-api 每天自动测活、vbskycn/iptv、YanG-1989/m3u、iptv-org 中国区），单个源超时 9 秒、失败就跳过，不影响其它源；
+3. 抓回来统一解析（m3u 与 `#genre#` txt 都认）、清洗：丢掉内网地址（`127.0.0.1`/`192.168.*`）、录播广告（`.mp4` 结尾）、源作者的「更新时间/公告」占位条；
+4. 分组归一到 央视 / 卫视 / 地方 / 专题 / 港澳台 / 国际 / 其他 七类，同名频道最多留 2 个源，每组还有条数上限；
+5. 输出 m3u（默认）、txt 或 json，并带 `Cache-Control` 让边缘再缓存 10 分钟。
+
+要加源只改 `functions/api/iptv.js` 顶部的 `SOURCES` 数组，频道清单完全不用维护。IPv6 源（`http://[2409:…]` 这种）默认不并，`?ipv6=1` 才带上。
 
 ## 稳定性设计
 
