@@ -516,6 +516,68 @@ body {
   color: var(--text-3);
 }
 
+/* ---- 横向分类条（搜索框下面那一排） ---- */
+.cats {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  padding-bottom: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cats::-webkit-scrollbar {
+  display: none;
+}
+
+.cat {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(11, 16, 28, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 150ms ease-out, background 150ms ease-out, color 150ms ease-out;
+}
+
+.cat svg {
+  width: 14px;
+  height: 14px;
+  color: #9aa6ff;
+}
+
+.cat__count {
+  color: var(--text-3);
+  font-size: 11px;
+}
+
+.cat:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--text-1);
+}
+
+.cat.is-active {
+  border-color: rgba(122, 132, 255, 0.55);
+  background: rgba(122, 132, 255, 0.17);
+  color: var(--text-1);
+}
+
+.cat.is-active svg,
+.cat.is-active .cat__count {
+  color: #c7ccff;
+}
+
 /* ---- 分类清单 ---- */
 .apilist {
   display: flex;

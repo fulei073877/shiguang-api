@@ -148,7 +148,7 @@
       "id": "tvbox",
       "icon": "play",
       "title": "影视线路",
-      "desc": "TVBox 184 条线路（脚本自带）+ MoonTV 订阅（Base58）",
+      "desc": "TVBox 184 条线路 + MoonTV 订阅 + 自动更新的直播源",
       "items": [
         {
           "id": "tvbox-config",
@@ -170,11 +170,25 @@
           "path": "/moontv.json",
           "badge": "JSON",
           "pinned": true
+        },
+        {
+          "id": "iptv-m3u",
+          "name": "聚合直播源 · M3U",
+          "path": "/api/iptv",
+          "badge": "M3U",
+          "pinned": true
+        },
+        {
+          "id": "iptv-json",
+          "name": "聚合直播源 JSON",
+          "path": "/api/iptv?format=json",
+          "badge": "JSON",
+          "pinned": true
         }
       ],
       "tip": {
         "label": "怎么用",
-        "text": "TVBox / 影视仓：设置 → 配置地址，粘贴第一条。线路脚本与爬虫都在本站 /tvbox/ 下，不依赖 jsDelivr；失效源、成人向源、网盘搜索类已剔除。MoonTV / LunaTV v2：管理员设置 → 配置文件 → 配置订阅，填第二条（Base58）；离线配置或挂载文件用第三条。"
+        "text": "TVBox / 影视仓：设置 → 配置地址，粘贴第一条。线路脚本与爬虫都在本站 /tvbox/ 下，不依赖 jsDelivr；失效源、成人向源、网盘搜索类已剔除。MoonTV / LunaTV v2：管理员设置 → 配置文件 → 配置订阅，填第二条（Base58）；离线配置或挂载文件用第三条。直播：第四条就是聚合直播源，TVBox 的「直播源」或「lives」填它即可，每天自动换一批、无需手动维护；要现抓最新的在地址后面加 ?live=1，只想要央视 / 卫视加 &group=央视,卫视。"
       }
     },
     {
@@ -235,10 +249,6 @@
   "footer": {
     "copyright": "© 2026 拾光接口",
     "links": [
-      {
-        "text": "全部接口",
-        "url": "/endpoints.html"
-      },
       {
         "text": "关于与免责",
         "url": "/about.html"

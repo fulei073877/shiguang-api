@@ -6,7 +6,6 @@
   "caches": [
     { "source": "/", "cacheTtl": 300 },
     { "source": "/index.html", "cacheTtl": 300 },
-    { "source": "/endpoints.html", "cacheTtl": 300 },
     { "source": "/about.html", "cacheTtl": 600 },
     { "source": "/moontv.json", "cacheTtl": 300 },
     { "source": "/moontv.txt", "cacheTtl": 300 },
@@ -33,10 +32,6 @@
     },
     {
       "source": "/index.html",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
-    },
-    {
-      "source": "/endpoints.html",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
     },
     {

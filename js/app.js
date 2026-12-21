@@ -1,5 +1,5 @@
 // app.js —— 页面渲染：文案、分组、接口全部来自 /data/site.json
-// 页面结构见 index.html（首页三卡）与 endpoints.html（全部接口）
+// 页面结构见 index.html（首页：hero + 搜索 + 横向分类 + 分类清单）
 
 const $ = (sel, root = document) => root.querySelector(sel)
 
@@ -125,92 +125,6 @@ function rollPlaceholder(input, maxLen) {
   loop()
 }
 // 复制出去的链接前缀：正式站用当前域名；静态预览页可用 __API_BASE__ 指向线上域名
-/* 全部接口页顶栏：一言跑马灯 + 发光；句子短就直接静态显示，句子长才横向滚 */
-function setupNavMarquee(input) {
-  if (!input) return
-  const box = input.closest('.nav__search')
-  if (!box || box.querySelector('.nav-marquee')) return
-  const base = input.placeholder
-
-  const layer = document.createElement('div')
-  layer.className = 'nav-marquee'
-  layer.setAttribute('aria-hidden', 'true')
-  layer.innerHTML = '<div class="nav-marquee__track"><span></span><span></span></div>'
-  box.appendChild(layer)
-
-  const track = layer.firstElementChild
-  const segA = track.children[0]
-  const segB = track.children[1]
-  const SPEED = 26 // px/s
-  const GAP = 72 // 两段之间的空隙，和 CSS 的 padding-right 保持一致
-  let hasText = false
-  let scrolling = false
-  let pos = 0
-  let last = 0
-
-  const measure = () => {
-    if (layer.hidden) return
-    const boxWidth = layer.clientWidth
-    const textWidth = segA.getBoundingClientRect().width - GAP
-    scrolling = boxWidth > 0 && textWidth > boxWidth + 4
-    segB.style.display = scrolling ? '' : 'none'
-    pos = 0
-    track.style.transform = 'translateX(0)'
-  }
-
-  const sync = () => {
-    const idle = !input.value && document.activeElement !== input
-    const wasHidden = layer.hidden
-    layer.hidden = !(idle && hasText)
-    input.placeholder = idle && hasText ? '' : base
-    // 从隐藏变可见时要重新量一次宽度，否则短句也被当成要滚的
-    if (wasHidden && !layer.hidden) requestAnimationFrame(measure)
-  }
-
-  const load = async () => {
-    try {
-      const res = await fetch('/api/quote?plain=1', { cache: 'no-store' })
-      if (!res.ok) throw new Error(String(res.status))
-      const text = (await res.text()).trim().replace(/\s+/g, ' ')
-      if (!text) throw new Error('empty')
-      segA.textContent = text
-      segB.textContent = text
-      hasText = true
-      segB.style.display = ''
-      sync()
-      requestAnimationFrame(measure)
-    } catch {
-      hasText = false
-      scrolling = false
-      layer.hidden = true
-      input.placeholder = base
-    }
-  }
-
-  const frame = (ts) => {
-    if (!last) last = ts
-    const dt = Math.min(80, ts - last) / 1000
-    last = ts
-    if (scrolling && !layer.hidden && hasText) {
-      pos += SPEED * dt
-      const segWidth = segA.getBoundingClientRect().width
-      if (segWidth > 0 && pos >= segWidth) {
-        pos -= segWidth
-        load()
-      }
-      track.style.transform = 'translateX(' + -pos.toFixed(1) + 'px)'
-    }
-    requestAnimationFrame(frame)
-  }
-
-  input.addEventListener('input', sync)
-  input.addEventListener('focus', sync)
-  input.addEventListener('blur', sync)
-  window.addEventListener('resize', () => requestAnimationFrame(measure))
-  requestAnimationFrame(frame)
-  load()
-}
-
 function toUrl(item) {
   const p = item.url || item.path || ''
   if (/^https?:\/\//i.test(p)) return p
@@ -298,151 +212,6 @@ function displayPath(item) {
 }
 
 /* ---------- 每次打开随机挑几条：组内不重复，不够 n 条就全上 ---------- */
-function pickRandom(items, n) {
-  if (items.length <= n) return items.slice(0, n)
-  const pool = items.slice()
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    const tmp = pool[i]
-    pool[i] = pool[j]
-    pool[j] = tmp
-  }
-  return pool.slice(0, n)
-}
-
-/* ---------- 图片预览 ---------- */
-function buildPreview(endpoint, groupId) {
-  const box = document.createElement('div')
-  box.className = 'preview'
-  box.innerHTML = `
-    <div class="preview__ph">${ICONS.image}</div>
-    <img class="preview__img" alt="随机壁纸预览" loading="lazy" decoding="async">
-    <button class="preview__btn" type="button">换一张</button>`
-
-  const img = $('img', box)
-  const ph = $('.preview__ph', box)
-  const load = () => {
-    img.classList.remove('is-on')
-    ph.style.display = ''
-    img.src = `${endpoint}${endpoint.includes('?') ? '&' : '?'}t=${Date.now()}`
-  }
-  img.addEventListener('load', () => {
-    img.classList.add('is-on')
-    ph.style.display = 'none'
-  })
-  img.addEventListener('error', () => {
-    img.classList.remove('is-on')
-    ph.style.display = ''
-  })
-  $('.preview__btn', box).addEventListener('click', load)
-  load()
-  return box
-}
-
-/* ---------- 一言引文块 ---------- */
-function buildQuoteBox(group) {
-  const box = document.createElement('div')
-  box.className = 'quote'
-  box.setAttribute('role', 'button')
-  box.tabIndex = 0
-  box.innerHTML = `
-    <span class="quote__hint">点击换一条</span>
-    <p class="quote__text">正在取一句…</p>
-    <p class="quote__from"></p>`
-
-  const textEl = $('.quote__text', box)
-  const fromEl = $('.quote__from', box)
-
-  const load = async () => {
-    try {
-      const res = await fetch(`/api/quote?format=json&t=${Date.now()}`)
-      const data = await res.json()
-      textEl.textContent = data.data || '浅行浅悟，自在安然。'
-      fromEl.textContent = data.from ? `—— ${data.from}` : ''
-    } catch {
-      textEl.textContent = '浅行浅悟，自在安然。'
-      fromEl.textContent = ''
-    }
-  }
-
-  box.addEventListener('click', load)
-  box.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault()
-      load()
-    }
-  })
-  load()
-  return box
-}
-
-/* ---------- 一张分组卡 ---------- */
-function buildCard(group, opts = {}) {
-  const items = group.items || []
-  const card = document.createElement('section')
-  card.className = `card card--${group.id}`
-  card.id = `group-${group.id}`
-
-  const head = document.createElement('header')
-  head.className = 'card__head'
-  head.innerHTML = `
-    <span class="card__icon">${ICONS[group.icon] || ICONS.link}</span>
-    <div class="card__titlewrap">
-      <div class="card__titlerow">
-        <h2 class="card__title">${esc(group.title)}</h2>
-        <span class="card__count">${items.length} 个接口</span>
-      </div>
-      <p class="card__desc">${esc(group.desc || '')}</p>
-    </div>`
-  card.appendChild(head)
-
-  // 图片组：顶部随机预览（目录页不显示，否则一张 16:9 图就占满整屏）
-  if (group.preview && !opts.compact) card.appendChild(buildPreview(group.preview))
-  // 文字组：引文块
-  if (group.widget === 'quote' && !opts.compact) card.appendChild(buildQuoteBox(group))
-  // 注解块（影视线路的「怎么用」）也放这一层，三张卡的上半截才对得齐
-  if (group.tip && !opts.compact) {
-    const tip = document.createElement('div')
-    tip.className = 'card__tip'
-    if (typeof group.tip === 'string') {
-      tip.textContent = group.tip
-    } else {
-      tip.innerHTML = `<strong>${esc(group.tip.label || '')}</strong>${esc(group.tip.text || '')}`
-    }
-    card.appendChild(tip)
-  }
-
-  if (!items.length) {
-    const empty = document.createElement('div')
-    empty.className = 'empty'
-    empty.innerHTML = `这组接口还在路上<br><a href="/data/site.json">去 site.json 补一条</a>`
-    card.appendChild(empty)
-    return card
-  }
-
-  // 每次打开只摆 3 条，随机的；要看全的走右下角「全部接口」
-  const list = document.createElement('ul')
-  list.className = 'ep-list'
-  pickRandom(items, 3).forEach((it) => {
-    const li = document.createElement('li')
-    li.appendChild(buildRow(it, group))
-    list.appendChild(li)
-  })
-  card.appendChild(list)
-
-  // 卡底右下角：钉到全部接口页的对应分类（#group-xxx 会被目录页接住并选中）
-  const foot = document.createElement('div')
-  foot.className = 'card__foot'
-  // 单文件预览没有 /endpoints.html，走它自己的 hash 路由
-  const allHref = window.__PREVIEW_ROUTE__
-    ? `#/all/${esc(group.id)}`
-    : `/endpoints.html#group-${esc(group.id)}`
-  foot.innerHTML = `<a class="card__all" href="${allHref}" aria-label="去全部接口页的「${esc(group.title)}」">全部接口${ICONS.arrow}</a>`
-  card.appendChild(foot)
-
-  return card
-}
-
 /* ---------- 背景壁纸 ---------- */
 function paintBackground(site) {
   const layer = $('#bgLayer')
@@ -467,11 +236,8 @@ function paintFooter(site) {
 
   const links = $('#footerLinks')
   if (links) {
-    const isEndpoints = document.body.dataset.page === 'endpoints'
     links.innerHTML = ((site.footer && site.footer.links) || [])
-      .map((l) => {
-        // 全部接口页里「全部接口」就是当前页，换成回首页的入口
-        const item = isEndpoints && l.url === '/endpoints.html' ? { text: '返回首页', url: '/' } : l
+      .map((item) => {
         const inner = `<a href="${esc(item.url)}">${esc(item.text)}</a>`
         return /^https?:/i.test(item.url || '')
           ? `<a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.text)}</a>`
@@ -498,25 +264,6 @@ function paintFooter(site) {
 }
 
 /* ---------- 骨架屏 ---------- */
-function buildSkeleton() {
-  const card = document.createElement('section')
-  card.className = 'card'
-  card.setAttribute('aria-hidden', 'true')
-  card.innerHTML = `
-    <div class="card__head">
-      <div class="skeleton" style="width:42px;height:42px;border-radius:12px"></div>
-      <div style="flex:1;display:flex;flex-direction:column;gap:8px">
-        <div class="skeleton skeleton--title"></div>
-        <div class="skeleton skeleton--short"></div>
-      </div>
-    </div>
-    <div class="skeleton skeleton--thumb"></div>
-    <div class="skeleton skeleton--line"></div>
-    <div class="skeleton skeleton--line"></div>
-    <div class="skeleton skeleton--short"></div>`
-  return card
-}
-
 /* ---------- 启动 ---------- */
 async function boot() {
   const apilist = $('#apilist')
@@ -537,20 +284,10 @@ async function boot() {
   if (brand) brand.textContent = site.name || DEFAULT_SITE.name
   document.title = site.name || DEFAULT_SITE.name
 
-  const isEndpoints = document.body.dataset.page === 'endpoints'
-
   const title = $('#heroTitle')
-  if (title) {
-    title.textContent = isEndpoints
-      ? '全部接口'
-      : site.name || (site.hero && site.hero.title) || site.slogan
-  }
+  if (title) title.textContent = site.name || (site.hero && site.hero.title) || site.slogan
   const sub = $('#heroSub')
-  if (sub) {
-    sub.textContent = isEndpoints
-      ? '按名称或路径搜索，点一行即复制完整链接'
-      : (site.hero && site.hero.desc) || ''
-  }
+  if (sub) sub.textContent = (site.hero && site.hero.desc) || ''
 
   paintBackground(site)
   paintFooter(site)
@@ -560,12 +297,6 @@ async function boot() {
   if (refresh) refresh.addEventListener('click', () => paintBackground(site))
 
   const groups = site.groups || []
-
-  // 全部接口页：左分类 + 右列表，渲染逻辑完全独立
-  if (isEndpoints) {
-    renderEndpoints(groups)
-    return
-  }
 
   if (!apilist) return
   renderHome(apilist, groups)
@@ -603,6 +334,9 @@ function buildRow(item, group) {
   return btn
 }
 
+const ICON_CAT_ALL =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>'
+
 function renderHome(root, groups) {
   root.innerHTML = ''
   if (!groups.length) {
@@ -610,6 +344,7 @@ function renderHome(root, groups) {
     return
   }
 
+  const sections = []
   groups.forEach((g) => {
     const items = g.items || []
     const box = document.createElement('section')
@@ -630,6 +365,7 @@ function renderHome(root, groups) {
     items.forEach((it) => rows.appendChild(buildRow(it, g)))
     box.appendChild(rows)
     root.appendChild(box)
+    sections.push({ id: g.id, el: box, rows: Array.from(rows.children) })
   })
 
   const meta = $('#heroMeta')
@@ -638,191 +374,62 @@ function renderHome(root, groups) {
     meta.textContent = total + ' 个接口 · ' + groups.length + ' 类 · 全部免费，点一行复制'
   }
 
+  // 横向分类条：全部 + 每个分组，手机可以横向滑动
+  const catBar = $('#homeCats')
+  let active = 'all'
+  if (catBar) {
+    catBar.innerHTML = ''
+    const addCat = (id, title, icon, count) => {
+      const b = document.createElement('button')
+      b.type = 'button'
+      b.className = 'cat'
+      b.dataset.cat = id
+      b.innerHTML = icon + '<span>' + esc(title) + '</span><em class="cat__count">' + count + '</em>'
+      b.addEventListener('click', () => {
+        active = id
+        paint()
+      })
+      catBar.appendChild(b)
+    }
+    const total = groups.reduce((n, g) => n + (g.items || []).length, 0)
+    addCat('all', '全部', ICON_CAT_ALL, total)
+    groups.forEach((g) => addCat(g.id, g.title, ICONS[g.icon] || ICONS.link, (g.items || []).length))
+  }
+
   const input = $('#homeSearch')
-  if (!input) return
-  rollPlaceholder(input, 26)
-  const sections = Array.from(root.querySelectorAll('.apigroup'))
   const tip = document.createElement('div')
   tip.className = 'apilist__tip'
   tip.textContent = '没有匹配的接口'
   tip.hidden = true
   root.appendChild(tip)
 
-  input.addEventListener('input', () => {
-    const kw = input.value.trim().toLowerCase()
+  // 一处筛选逻辑：没输入关键词时按分类过滤，一输入就跨分类搜（分类条临时高亮「全部」）
+  const paint = () => {
+    const kw = input ? input.value.trim().toLowerCase() : ''
     let hits = 0
     sections.forEach((sec) => {
       let shown = 0
-      sec.querySelectorAll('.row').forEach((row) => {
+      sec.rows.forEach((row) => {
         const ok = !kw || row.dataset.search.includes(kw)
         row.hidden = !ok
         if (ok) shown += 1
       })
-      sec.hidden = shown === 0
-      hits += shown
+      const inCat = kw || active === 'all' ? true : active === sec.id
+      sec.el.hidden = !inCat || shown === 0
+      if (inCat) hits += shown
     })
     tip.hidden = hits > 0
-  })
-}
-
-/* ---------- 全部接口页：左侧分类 + 右侧列表 ---------- */
-const ICON_SIDE_ALL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>'
-const ICON_FOOT_API = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M7.5 10l2.2 2-2.2 2"/><path d="M12.8 14.2h3.4"/></svg>'
-const ICON_FOOT_CAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h6"/></svg>'
-
-/* 状态药丸四态：idle 未检测 / checking 检测中 / ok 在线 / bad 不可达 */
-function setPill(pill, state, text) {
-  pill.dataset.state = state
-  pill.textContent = text
-}
-
-// 轻量探活：GET 一次接口，2xx/3xx 算在线，记录耗时；5 秒超时
-async function probeApi(url, pill) {
-  if (pill.dataset.state === 'checking') return
-  const t0 = performance.now()
-  setPill(pill, 'checking', '检测中')
-  try {
-    const ctrl = new AbortController()
-    const timer = setTimeout(() => ctrl.abort(), 5000)
-    const res = await fetch(url, {
-      headers: { Accept: 'application/json,text/plain,*/*' },
-      signal: ctrl.signal,
-      cache: 'no-store',
-    })
-    clearTimeout(timer)
-    const ms = Math.round(performance.now() - t0)
-    const ok = res.ok || (res.status >= 300 && res.status < 400)
-    setPill(pill, ok ? 'ok' : 'bad', ok ? `在线 ${ms}ms` : `HTTP ${res.status}`)
-  } catch (e) {
-    setPill(pill, 'bad', e.name === 'AbortError' ? '超时' : '不可达')
-  }
-}
-
-/* 列表里的一行：图标 + 名称/完整地址 + 状态药丸 + 检测 + 复制 */
-function buildApiRow(entry) {
-  const item = entry.item
-  const group = entry.group
-  const url = toUrl(item)
-  const row = document.createElement('div')
-  row.className = 'api-row'
-  row.dataset.group = group.id
-  if (item.id) row.id = `ep-${item.id}`
-  row.innerHTML = `
-    <span class="api-row__icon">${item.icon && ICONS[item.icon] ? ICONS[item.icon] : ICONS[group.icon] || ICONS.link}</span>
-    <span class="api-row__main">
-      <span class="api-row__name">${esc(item.name)}</span>
-      <code class="api-row__url">${esc(url)}</code>
-    </span>
-    <span class="api-row__pill" data-state="idle">未检测</span>
-    <button class="api-row__btn" type="button" data-probe>检测</button>
-    <button class="api-row__btn api-row__btn--primary" type="button" data-copy>复制</button>`
-
-  const pill = row.querySelector('.api-row__pill')
-  row.querySelector('[data-probe]').addEventListener('click', () => probeApi(url, pill))
-
-  const copyBtn = row.querySelector('[data-copy]')
-  copyBtn.addEventListener('click', async () => {
-    const ok = await copyText(url)
-    if (!ok) {
-      toast('复制失败，请手动选择')
-      return
-    }
-    toast(`已复制 ${url}`)
-    const old = copyBtn.textContent
-    copyBtn.textContent = '已复制'
-    row.classList.add('is-done')
-    setTimeout(() => {
-      copyBtn.textContent = old
-      row.classList.remove('is-done')
-    }, 1600)
-  })
-  return row
-}
-
-function renderEndpoints(groups) {
-  const side = $('#apiSide')
-  const list = $('#apiList')
-  const foot = $('#apiFoot')
-  const input = $('#search')
-  if (!side || !list) return
-  setupNavMarquee(input)
-
-  const rows = groups.flatMap((g) => (g.items || []).map((it) => ({ item: it, group: g })))
-  let active = 'all'
-  let keyword = ''
-
-  const shownRows = () =>
-    rows.filter(
-      (r) =>
-        (active === 'all' || r.group.id === active) &&
-        (!keyword || `${r.item.name || ''} ${r.item.path || ''} ${r.item.url || ''}`.toLowerCase().includes(keyword))
-    )
-
-  const sideBtn = (id, title, icon, count) => {
-    const b = document.createElement('button')
-    b.type = 'button'
-    b.className = 'side__item' + (id === active ? ' is-active' : '')
-    b.dataset.group = id
-    b.innerHTML = `<span class="side__icon">${icon}</span><span>${esc(title)}</span><em class="side__count">${count}</em>`
-    b.addEventListener('click', () => {
-      active = id
-      side.querySelectorAll('.side__item').forEach((el) => el.classList.toggle('is-active', el.dataset.group === id))
-      paint()
-    })
-    return b
-  }
-
-  const paint = () => {
-    const shown = shownRows()
-    list.innerHTML = ''
-    if (!shown.length) {
-      list.innerHTML = '<div class="api-empty">没有匹配的接口，换个词试试</div>'
-    } else {
-      shown.forEach((entry) => list.appendChild(buildApiRow(entry)))
-    }
-    if (foot) {
-      const cats = active === 'all' ? groups.length : 1
-      foot.innerHTML = `
-        <span>${ICON_FOOT_API}共 ${shown.length} 个接口</span>
-        <span>${ICON_FOOT_CAT}${cats} 个分类</span>`
+    if (catBar) {
+      const lit = kw ? 'all' : active
+      catBar.querySelectorAll('.cat').forEach((b) => b.classList.toggle('is-active', b.dataset.cat === lit))
     }
   }
-
-  side.innerHTML = ''
-  side.appendChild(sideBtn('all', '全部', ICON_SIDE_ALL, rows.length))
-  groups.forEach((g) => side.appendChild(sideBtn(g.id, g.title, ICONS[g.icon] || ICONS.link, (g.items || []).length)))
 
   if (input) {
-    input.addEventListener('input', () => {
-      keyword = input.value.trim().toLowerCase()
-      paint()
-    })
-    document.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault()
-        input.focus()
-      }
-    })
+    rollPlaceholder(input, 26)
+    input.addEventListener('input', paint)
   }
-
   paint()
-
-  // 深链：#group-quote 选中分类；#ep-xxx 定位到某一行
-  const hash = decodeURIComponent(location.hash.replace('#', ''))
-  if (hash) {
-    if (hash.indexOf('group-') === 0 && groups.some((g) => g.id === hash.slice(6))) {
-      active = hash.slice(6)
-      side.querySelectorAll('.side__item').forEach((el) => el.classList.toggle('is-active', el.dataset.group === active))
-      paint()
-    } else {
-      const target = document.getElementById(hash)
-      if (target) {
-        target.scrollIntoView({ block: 'center', behavior: 'smooth' })
-        target.classList.add('is-flash')
-        setTimeout(() => target.classList.remove('is-flash'), 1500)
-      }
-    }
-  }
 }
 
 /* ---------- 顶栏滚动状态 + 启动 ---------- */
