@@ -3,7 +3,7 @@
   "notice": "本接口仅供个人学习与技术研究使用，所有内容均来自第三方公开网络采集，本接口不存储、不制作、不传播任何视频文件。请在下载/观看后 24 小时内删除，喜欢的内容请支持正版。如权利人认为内容侵权，请联系删除。使用本接口即表示您已阅读并同意《免责声明》。",
   "wallpaper": "https://api.073877.xyz/api/wallpaper",
   "homepage": "https://tv.073877.xyz/",
-  "homeLogo": "https://cdn.073877.xyz/fulei073877/shiguang-images-hosting/master/LOGO/icon.7so2pgm4y1.webp",
+  "homeLogo": "https://api.073877.xyz/logo/logo-512.png",
   "spider": "https://api.073877.xyz/tvbox/jar/pg.jar",
   "sites": [
     {
