@@ -16,7 +16,7 @@
 │   └── tvbox.json     # 与 tvbox/config.json 同一份成品配置（由它同步过来）
 ├── tvbox/             # TVBox 一体包：配置 + 线路脚本 + drpy2 + 爬虫 jar
 │   ├── config.json    # 成品配置（184 条线路，地址已写成本站绝对地址）
-│   ├── index.html     # 使用说明页（先弹免责声明，同意后才给地址）
+│   ├── 检测报告.md     # 这 403 条线路的体检记录（失效 / 成人向 / 网盘搜索怎么筛的）
 │   ├── js/            # 180 个 drpy 线路脚本
 │   ├── api/           # drpy2.min.js 与公共库（pako / jsencrypt / node-rsa / gbk …）
 │   ├── json/          # 线路用到的 json（live2cms / moli）
@@ -116,8 +116,8 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 | `/api/tvbox` | TVBox 配置 JSON（内置 184 条线路，脚本自带） |
 | `/api/tvbox?format=list` | 线路数组 `[{name, api, type}]` |
 | `/api/tvbox?mode=repo` | 备用多仓地址 `{"urls":[…]}` |
-| `/tvbox/` | 使用说明页，先弹免责声明，同意后才显示配置地址 |
 | `/tvbox/config.json` | 同一份配置的静态地址（不经函数，缓存更狠） |
+| 首页 / 目录页的「TVBox 配置」条目 | 点一下先弹免责声明，同意后自动复制地址（会话内只弹一次） |
 | `/api/hits` | 站点访问计数 `{"total":123,"today":9,"date":"2026-12-21","persistent":true}` |
 | `/api/hits?hit=1` | 同上，先记一次访问再返回（页脚每次加载调一次） |
 | `/api/hits?plain=1` | 只返回累计次数的纯文本 |
