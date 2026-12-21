@@ -2433,7 +2433,7 @@
       "group": "拾光直播",
       "name": "聚合直播（自动更新）",
       "type": 0,
-      "url": "https://api.073877.xyz/api/iptv",
+      "url": "https://api.073877.xyz/api/iptv?format=txt",
       "playerType": 1,
       "ua": "okhttp/3.15"
     }
