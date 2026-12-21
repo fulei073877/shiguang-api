@@ -1,5 +1,7 @@
 // functions/api/iptv.js
-// 自动抓取 + 聚合公开 IPTV 直播源，免维护：源站每天自己更新，我们只在请求时拉一次并缓存
+// 自动抓取 + 聚合公开 IPTV 直播源，免维护：
+//   · 优先读构建快照（data/iptv.json，由 GitHub Actions 每天定时刷新），毫秒级返回
+//   · 快照不存在、或带 ?live=1 时才现场抓源（边缘函数里 2~3 秒）
 // 路由：
 //   /api/iptv                       → 合并后的 m3u（默认，TVBox / 影视仓 直接填这个当地址）
 //   /api/iptv?format=txt            → TVBox 老版本吃的 txt（分组,#genre# 格式）
@@ -7,7 +9,8 @@
 //   /api/iptv?group=央视,卫视        → 只要这几个分组
 //   /api/iptv?ipv6=1                → 额外并入 IPv6 源（家里有 IPv6 才开，移动网络多半播不了）
 //   /api/iptv?limit=600             → 限制总条数（默认 800）
-//   /api/iptv?refresh=1             → 跳过缓存立刻回源（刚换源、想马上看到时用）
+//   /api/iptv?live=1                → 忽略快照，现场回源
+//   /api/iptv?refresh=1             → 同 live=1（旧参数，兼容用）
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -26,14 +29,16 @@ const SOURCES = [
   { name: 'fanmingming-ipv6', url: 'https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u', ipv6: true },
 ]
 
-const TTL_MS = 30 * 60 * 1000 // 内存缓存 30 分钟
-const KV_TTL = 3 * 3600 // KV 缓存 3 小时
+const TTL_MS = 30 * 60 * 1000 // 现场抓取的实例内缓存 30 分钟
+const KV_TTL = 3 * 3600 // KV 缓存 3 小时（绑了 KV 才生效）
 const KV_KEY = 'iptv:v1'
+const SNAP_TTL_MS = 5 * 60 * 1000 // 快照读取的实例内缓存 5 分钟
 const FETCH_TIMEOUT = 9000
 const MAX_PER_NAME = 2 // 同频道最多留 2 个源，多了列表会很长
 const DEFAULT_LIMIT = 800
 
 const memCache = { at: 0, data: null }
+const snapCache = { at: 0, data: null }
 
 // 内网 / 本机地址一律丢掉：这类源在用户手机上是「自己手机」，必播不了
 const LOCAL_RE =
@@ -107,7 +112,7 @@ function parseTxt(text, tag) {
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.trim()
     if (!line || line.startsWith('#')) continue
-    if (/,#genre#$/i.test(line)) {
+    if (/,#genre#$/.test(line)) {
       group = line.split(',')[0].trim()
       continue
     }
@@ -125,17 +130,6 @@ function parseAny(text, tag) {
   return /#EXTINF/i.test(text) ? parseM3u(text, tag) : parseTxt(text, tag)
 }
 
-function canonGroup(g) {
-  const s = (g || '').replace(EMOJI_RE, '').replace(/[•·\-—_|/\\]/g, '').trim()
-  if (/央视|CCTV/i.test(s)) return '央视频道'
-  if (/卫视/.test(s)) return '卫视频道'
-  if (/港澳台|香港|台湾|澳门/.test(s)) return '港澳台'
-  if (/国际|海外/.test(s)) return '国际频道'
-  if (/电影|电视剧|体育|少儿|纪录|音乐|新闻|影视/.test(s)) return '专题频道'
-  if (/地方|省内|城市|移动|联通|电信|咪咕/.test(s)) return '地方频道'
-  return '其他频道'
-}
-
 const GROUP_ORDER = ['央视频道', '卫视频道', '地方频道', '专题频道', '港澳台', '国际频道', '其他频道']
 // 每组上限：「其他频道」里混了大量海外/杂项源，不限的话列表会被它撑满，翻起来很难找
 const GROUP_CAP = {
@@ -146,6 +140,18 @@ const GROUP_CAP = {
   港澳台: 60,
   国际频道: 60,
   其他频道: 120,
+}
+
+function canonGroup(g) {
+  const s = (g || '').replace(EMOJI_RE, '').replace(/[•·\-—_|/\\]/g, '').trim()
+  if (GROUP_ORDER.includes(s)) return s // 快照里的分组已经是归一化后的名字
+  if (/央视|CCTV/i.test(s)) return '央视频道'
+  if (/卫视/.test(s)) return '卫视频道'
+  if (/港澳台|香港|台湾|澳门/.test(s)) return '港澳台'
+  if (/国际|海外/.test(s)) return '国际频道'
+  if (/电影|电视剧|体育|少儿|纪录|音乐|新闻|影视/.test(s)) return '专题频道'
+  if (/地方|省内|城市|移动|联通|电信|咪咕/.test(s)) return '地方频道'
+  return '其他频道'
 }
 
 function cleanName(n) {
@@ -213,7 +219,19 @@ async function gather(allowIpv6) {
   return { channels, used }
 }
 
-// 缓存优先级：内存 → KV → 回源
+// 给 scripts/iptv-build.mjs 用：抓一轮、清洗、返回可直接落盘的分组结构
+export async function buildSnapshot({ allowIpv6 = false, limit = DEFAULT_LIMIT, onlyGroups = null } = {}) {
+  const fresh = await gather(allowIpv6)
+  const groups = build(fresh.channels, { allowIpv6, limit, onlyGroups })
+  return {
+    at: Date.now(),
+    groups,
+    total: groups.reduce((n, g) => n + g.count, 0),
+    sources: fresh.used,
+  }
+}
+
+// 现场抓取缓存：内存 → KV → 回源
 async function getChannels(env, allowIpv6, force) {
   const kv = env && env.SG_KV
   const key = allowIpv6 ? KV_KEY + ':v6' : KV_KEY
@@ -250,7 +268,24 @@ async function getChannels(env, allowIpv6, force) {
   return { ...payload, cached: 'origin' }
 }
 
-function toM3u(groups) {
+// 读构建快照：/data/iptv.json（GitHub Actions 每天刷一次，构建时打进 dist）
+async function readSnapshot(origin) {
+  const now = Date.now()
+  if (snapCache.data && now - snapCache.at < SNAP_TTL_MS) return snapCache.data
+  try {
+    const res = await fetch(new URL('/data/iptv.json', origin))
+    if (!res.ok) return null
+    const data = await res.json()
+    if (!data || !Array.isArray(data.groups) || !data.groups.length) return null
+    snapCache.at = now
+    snapCache.data = data
+    return data
+  } catch {
+    return null
+  }
+}
+
+export function toM3u(groups) {
   const lines = ['#EXTM3U']
   for (const g of groups) {
     for (const c of g.channels) {
@@ -278,7 +313,7 @@ export async function onRequest({ request, env }) {
   const q = url.searchParams
   const format = (q.get('format') || 'm3u').toLowerCase()
   const allowIpv6 = q.get('ipv6') === '1' || q.get('ipv6') === 'true'
-  const force = q.get('refresh') === '1' || q.get('refresh') === 'true'
+  const force = q.get('refresh') === '1' || q.get('refresh') === 'true' || q.get('live') === '1'
   const limit = Math.min(Math.max(parseInt(q.get('limit') || DEFAULT_LIMIT, 10) || DEFAULT_LIMIT, 20), 3000)
   const onlyGroups = (q.get('group') || '')
     .split(',')
@@ -286,29 +321,50 @@ export async function onRequest({ request, env }) {
     .filter(Boolean)
     .map((s) => canonGroup(s))
 
-  let data
-  try {
-    data = await getChannels(env, allowIpv6, force)
-  } catch (e) {
-    return new Response(JSON.stringify({ code: 502, msg: '抓取直播源失败：' + e.message }), {
-      status: 502,
-      headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8' },
-    })
+  let channels = []
+  let used = []
+  let at = Date.now()
+  let cached = 'snapshot'
+
+  // 1. 先吃快照（默认不含 IPv6；要 IPv6 或显式 live 才回源）
+  if (!force && !allowIpv6) {
+    const snap = await readSnapshot(url.origin)
+    if (snap) {
+      for (const g of snap.groups) for (const c of g.channels) channels.push({ ...c, group: g.name })
+      used = snap.sources || []
+      at = Date.parse(snap.updated || '') || Date.now()
+    }
   }
 
-  const groups = build(data.channels || [], { allowIpv6, limit, onlyGroups })
+  // 2. 没快照 / 要实时 → 现场抓
+  if (!channels.length) {
+    try {
+      const data = await getChannels(env, allowIpv6, force)
+      channels = data.channels || []
+      used = data.used || []
+      at = data.at || Date.now()
+      cached = data.cached || 'origin'
+    } catch (e) {
+      return new Response(JSON.stringify({ code: 502, msg: '抓取直播源失败：' + e.message }), {
+        status: 502,
+        headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8' },
+      })
+    }
+  }
+
+  const groups = build(channels, { allowIpv6, limit, onlyGroups })
   const total = groups.reduce((n, g) => n + g.count, 0)
   const base = {
     ...CORS,
     // 边缘先缓存 10 分钟、浏览器 5 分钟：TVBox 每次进直播不会都等一遍回源
     'Cache-Control': 'public, max-age=300, s-maxage=600',
     'X-IPTV-Total': String(total),
-    'X-IPTV-Sources': (data.used || []).join(','),
-    'X-IPTV-Cache': data.cached || 'origin',
+    'X-IPTV-Sources': used.join(','),
+    'X-IPTV-Cache': cached,
   }
 
   if (!total) {
-    const body = JSON.stringify({ code: 503, msg: '这次所有源都没抓到，稍后再试', sources: data.used || [] })
+    const body = JSON.stringify({ code: 503, msg: '这次所有源都没抓到，稍后再试', sources: used })
     return new Response(body, { status: 503, headers: { ...base, 'Content-Type': 'application/json; charset=utf-8' } })
   }
 
@@ -316,9 +372,9 @@ export async function onRequest({ request, env }) {
     return new Response(
       JSON.stringify({
         code: 200,
-        updated: new Date(data.at || Date.now()).toISOString(),
+        updated: new Date(at).toISOString(),
         total,
-        sources: data.used || [],
+        sources: used,
         groups: groups.map((g) => ({ name: g.name, count: g.count, channels: g.channels })),
       }),
       { headers: { ...base, 'Content-Type': 'application/json; charset=utf-8' } }

@@ -126,6 +126,7 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 | `/api/iptv?group=央视,卫视` | 只保留指定分组 |
 | `/api/iptv?ipv6=1` | 额外并入 IPv6 专用源（家里有 IPv6 才用） |
 | `/api/iptv?refresh=1` | 跳过缓存立刻回源 |
+| `/data/iptv.m3u` | 同一份直播列表的静态文件（每天定时刷新，不经函数） |
 
 旧路径别名已全部删除，现在只保留上表这些新路径；访问已下线的旧地址会直接 404。
 
@@ -148,13 +149,16 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 
 TVBox 配置里的 `lives` 只填了一个地址 `https://api.073877.xyz/api/iptv`，剩下全自动：
 
-1. 请求进来先看缓存（内存 30 分钟 → KV 3 小时），命中直接回，不回源；
-2. 没命中就并行抓 4 个公开源（Guovin/iptv-api 每天自动测活、vbskycn/iptv、YanG-1989/m3u、iptv-org 中国区），单个源超时 9 秒、失败就跳过，不影响其它源；
-3. 抓回来统一解析（m3u 与 `#genre#` txt 都认）、清洗：丢掉内网地址（`127.0.0.1`/`192.168.*`）、录播广告（`.mp4` 结尾）、源作者的「更新时间/公告」占位条；
-4. 分组归一到 央视 / 卫视 / 地方 / 专题 / 港澳台 / 国际 / 其他 七类，同名频道最多留 2 个源，每组还有条数上限；
-5. 输出 m3u（默认）、txt 或 json，并带 `Cache-Control` 让边缘再缓存 10 分钟。
+1. **每天自动刷一次快照**：`.github/workflows/iptv-refresh.yml` 北京时间 03:10 跑 `node scripts/iptv-build.mjs`，把结果写进 `data/iptv.json`（接口用）和 `data/iptv.m3u`（静态地址），有变化才提交，提交即触发 EdgeOne 重新构建；
+2. `/api/iptv` 默认读这份快照，**0.1 秒级返回**；快照缺失时才现场抓；
+3. 现场抓（`?live=1`）时并行拉 4 个公开源（Guovin/iptv-api 每天自动测活、vbskycn/iptv、YanG-1989/m3u、iptv-org 中国区），单个超时 9 秒、失败跳过，不影响其它源；
+4. 抓回来统一解析（m3u 与 `#genre#` txt 都认）、清洗：丢掉内网地址（`127.0.0.1`/`192.168.*`）、录播广告（`.mp4` 结尾）、源作者的「更新时间/公告」占位条；
+5. 分组归一到 央视 / 卫视 / 地方 / 专题 / 港澳台 / 国际 / 其他 七类，同名频道最多留 2 个源，每组还有条数上限（合计约 520 条）；
+6. 输出 m3u（默认）、txt 或 json，并带 `Cache-Control` 让边缘再缓存 10 分钟。
 
 要加源只改 `functions/api/iptv.js` 顶部的 `SOURCES` 数组，频道清单完全不用维护。IPv6 源（`http://[2409:…]` 这种）默认不并，`?ipv6=1` 才带上。
+
+想自己手动刷一次：`node scripts/iptv-build.mjs`，产物在 `data/iptv.json`、`data/iptv.m3u`。静态直播地址是 `https://api.073877.xyz/data/iptv.m3u`（不经函数，最省事）。
 
 ## 稳定性设计
 

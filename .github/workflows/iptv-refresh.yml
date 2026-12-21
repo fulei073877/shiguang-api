@@ -1,0 +1,36 @@
+name: 刷新直播源快照
+
+# 每天北京时间 03:10 抓一轮公开直播源，写进 data/iptv.json 与 data/iptv.m3u
+# 有变化才提交；提交会触发 EdgeOne 重新构建，线上 /api/iptv 就吃新快照
+on:
+  schedule:
+    - cron: '10 19 * * *' # UTC 19:10 = 北京时间 03:10
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 抓取并生成快照
+        run: node scripts/iptv-build.mjs
+
+      - name: 有变化就提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/iptv.json data/iptv.m3u
+          if git diff --staged --quiet; then
+            echo "直播源没变化，不提交"
+          else
+            git commit -m "chore: 每日刷新直播源快照 ($(date -u '+%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi
