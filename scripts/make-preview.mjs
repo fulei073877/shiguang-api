@@ -77,6 +77,9 @@ window.fetch = function (input, init) {
   if (url.indexOf('/data/site.json') > -1) return reply(PREVIEW_SITE)
   if (url.indexOf('/api/quote') > -1) {
     const q = PREVIEW_QUOTES[Math.floor(Math.random() * PREVIEW_QUOTES.length)]
+    if (url.indexOf('plain=1') > -1) {
+      return Promise.resolve(new Response(q.text, { status: 200, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }))
+    }
     return reply({ code: 200, data: q.text, from: q.from, total: PREVIEW_QUOTES.length })
   }
   return __realFetch ? __realFetch(input, init) : reply({})

@@ -753,6 +753,27 @@ body {
   }
 }
 
+/* 全部接口页：标题上方的返回入口 */
+.api-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+  color: var(--text-3);
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 160ms ease-out;
+}
+
+.api-back svg {
+  width: 14px;
+  height: 14px;
+}
+
+.api-back:hover {
+  color: var(--text-1);
+}
+
 
 /* components.css —— 卡片、接口行、徽标、Toast、骨架 */
 
@@ -1947,6 +1968,10 @@ body[data-page="endpoints"] .nav__search {
       <section class="api-main">
         <header class="api-main__head">
           <div>
+            <a class="api-back" href="/">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
+              返回首页
+            </a>
             <h1 class="api-main__title">接口列表</h1>
             <p class="api-main__desc">自己常用的接口，点一行即复制完整链接</p>
           </div>
@@ -1987,6 +2012,9 @@ window.fetch = function (input, init) {
   if (url.indexOf('/data/site.json') > -1) return reply(PREVIEW_SITE)
   if (url.indexOf('/api/quote') > -1) {
     const q = PREVIEW_QUOTES[Math.floor(Math.random() * PREVIEW_QUOTES.length)]
+    if (url.indexOf('plain=1') > -1) {
+      return Promise.resolve(new Response(q.text, { status: 200, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }))
+    }
     return reply({ code: 200, data: q.text, from: q.from, total: PREVIEW_QUOTES.length })
   }
   return __realFetch ? __realFetch(input, init) : reply({})
@@ -2059,6 +2087,47 @@ function esc(s) {
 }
 
 // 复制出去的链接前缀：正式站用当前域名；静态预览页可用 __API_BASE__ 指向线上域名
+/* 搜索框里轮播一言：默认提示与随机一言交替；取不到就一直是默认提示 */
+function rollPlaceholder(input, maxLen) {
+  if (!input) return
+  const base = input.placeholder
+  let shown = base
+  let busy = false
+
+  const restore = () => {
+    input.placeholder = base
+    shown = base
+  }
+
+  const tick = async () => {
+    if (document.hidden || busy || input.value) return
+    if (shown !== base) {
+      restore()
+      return
+    }
+    busy = true
+    try {
+      const res = await fetch('/api/quote?plain=1', { cache: 'no-store' })
+      if (!res.ok) throw new Error(String(res.status))
+      const text = (await res.text()).trim().replace(/\s+/g, ' ')
+      if (text) {
+        input.placeholder = '一言 · ' + (text.length > maxLen ? text.slice(0, maxLen) + '…' : text)
+        shown = input.placeholder
+      }
+    } catch {
+      clearInterval(timer)
+      restore()
+    } finally {
+      busy = false
+    }
+  }
+
+  const timer = setInterval(tick, 4000)
+  input.addEventListener('input', () => {
+    if (!input.value) restore()
+  })
+}
+
 function toUrl(item) {
   const p = item.url || item.path || ''
   if (/^https?:\/\//i.test(p)) return p
@@ -2315,8 +2384,16 @@ function paintFooter(site) {
 
   const links = $('#footerLinks')
   if (links) {
+    const isEndpoints = document.body.dataset.page === 'endpoints'
     links.innerHTML = ((site.footer && site.footer.links) || [])
-      .map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text)}</a>`)
+      .map((l) => {
+        // 全部接口页里「全部接口」就是当前页，换成回首页的入口
+        const item = isEndpoints && l.url === '/endpoints.html' ? { text: '返回首页', url: '/' } : l
+        const inner = `<a href="${esc(item.url)}">${esc(item.text)}</a>`
+        return /^https?:/i.test(item.url || '')
+          ? `<a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.text)}</a>`
+          : inner
+      })
       .join('')
   }
 
@@ -2480,6 +2557,7 @@ function renderHome(root, groups) {
 
   const input = $('#homeSearch')
   if (!input) return
+  rollPlaceholder(input, 26)
   const sections = Array.from(root.querySelectorAll('.apigroup'))
   const tip = document.createElement('div')
   tip.className = 'apilist__tip'
@@ -2584,6 +2662,7 @@ function renderEndpoints(groups) {
   const foot = $('#apiFoot')
   const input = $('#search')
   if (!side || !list) return
+  rollPlaceholder(input, 20)
 
   const rows = groups.flatMap((g) => (g.items || []).map((it) => ({ item: it, group: g })))
   let active = 'all'

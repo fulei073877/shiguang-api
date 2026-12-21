@@ -65,6 +65,47 @@ function esc(s) {
 }
 
 // 复制出去的链接前缀：正式站用当前域名；静态预览页可用 __API_BASE__ 指向线上域名
+/* 搜索框里轮播一言：默认提示与随机一言交替；取不到就一直是默认提示 */
+function rollPlaceholder(input, maxLen) {
+  if (!input) return
+  const base = input.placeholder
+  let shown = base
+  let busy = false
+
+  const restore = () => {
+    input.placeholder = base
+    shown = base
+  }
+
+  const tick = async () => {
+    if (document.hidden || busy || input.value) return
+    if (shown !== base) {
+      restore()
+      return
+    }
+    busy = true
+    try {
+      const res = await fetch('/api/quote?plain=1', { cache: 'no-store' })
+      if (!res.ok) throw new Error(String(res.status))
+      const text = (await res.text()).trim().replace(/\s+/g, ' ')
+      if (text) {
+        input.placeholder = '一言 · ' + (text.length > maxLen ? text.slice(0, maxLen) + '…' : text)
+        shown = input.placeholder
+      }
+    } catch {
+      clearInterval(timer)
+      restore()
+    } finally {
+      busy = false
+    }
+  }
+
+  const timer = setInterval(tick, 4000)
+  input.addEventListener('input', () => {
+    if (!input.value) restore()
+  })
+}
+
 function toUrl(item) {
   const p = item.url || item.path || ''
   if (/^https?:\/\//i.test(p)) return p
@@ -321,8 +362,16 @@ function paintFooter(site) {
 
   const links = $('#footerLinks')
   if (links) {
+    const isEndpoints = document.body.dataset.page === 'endpoints'
     links.innerHTML = ((site.footer && site.footer.links) || [])
-      .map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text)}</a>`)
+      .map((l) => {
+        // 全部接口页里「全部接口」就是当前页，换成回首页的入口
+        const item = isEndpoints && l.url === '/endpoints.html' ? { text: '返回首页', url: '/' } : l
+        const inner = `<a href="${esc(item.url)}">${esc(item.text)}</a>`
+        return /^https?:/i.test(item.url || '')
+          ? `<a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.text)}</a>`
+          : inner
+      })
       .join('')
   }
 
@@ -486,6 +535,7 @@ function renderHome(root, groups) {
 
   const input = $('#homeSearch')
   if (!input) return
+  rollPlaceholder(input, 26)
   const sections = Array.from(root.querySelectorAll('.apigroup'))
   const tip = document.createElement('div')
   tip.className = 'apilist__tip'
@@ -590,6 +640,7 @@ function renderEndpoints(groups) {
   const foot = $('#apiFoot')
   const input = $('#search')
   if (!side || !list) return
+  rollPlaceholder(input, 20)
 
   const rows = groups.flatMap((g) => (g.items || []).map((it) => ({ item: it, group: g })))
   let active = 'all'

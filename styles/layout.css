@@ -704,3 +704,24 @@ body {
     grid-area: copy;
   }
 }
+
+/* 全部接口页：标题上方的返回入口 */
+.api-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+  color: var(--text-3);
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 160ms ease-out;
+}
+
+.api-back svg {
+  width: 14px;
+  height: 14px;
+}
+
+.api-back:hover {
+  color: var(--text-1);
+}
