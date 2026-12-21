@@ -1,9 +1,10 @@
 {
   "name": "拾光影视接口",
-  "notice": "本接口仅供个人学习与技术研究使用，所有内容均来自第三方公开网络采集，本接口不存储、不制作、不传播任何视频文件。请在下载/观看后 24 小时内删除，喜欢的内容请支持正版。如权利人认为内容侵权，请联系删除。使用本接口即表示您已阅读并同意《免责声明》。",
+  "notice": "【免责声明】\n本接口仅供个人学习与技术研究使用。\n\n所有内容均来自第三方公开网络采集，本接口不存储、不制作、不传播任何视频文件。\n· 请在下载/观看后 24 小时内删除，喜欢的内容请支持正版。\n· 如权利人认为内容侵权，请联系删除。\n\n使用本接口即表示您已阅读并同意《免责声明》。",
   "wallpaper": "https://api.073877.xyz/api/wallpaper",
   "homepage": "https://tv.073877.xyz/",
-  "homeLogo": "https://api.073877.xyz/logo/logo-512.png",
+  "homeLogo": "https://api.073877.xyz/logo/logo-home.png",
+  "logo": "https://api.073877.xyz/logo/logo-home.png",
   "spider": "https://api.073877.xyz/tvbox/jar/pg.jar",
   "sites": [
     {
