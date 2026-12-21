@@ -34,6 +34,7 @@ const MIME = {
 }
 
 const server = http.createServer(async (req, res) => {
+  res.on('error', () => {})
   const url = new URL(req.url, `http://localhost:${PORT}`)
   const pathname = decodeURIComponent(url.pathname)
 
@@ -71,12 +72,19 @@ const server = http.createServer(async (req, res) => {
         } catch {}
       }
 
-      res.writeHead(response.status, headers)
+      if (!res.headersSent) res.writeHead(response.status, headers)
       const body = response.body ? Buffer.from(await response.arrayBuffer()) : null
-      res.end(body)
+      if (!res.writableEnded) res.end(body)
     } catch (e) {
-      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' })
-      res.end('函数执行出错：' + e.message)
+      // 浏览器中途刷新/取消请求时响应头可能已发出，这里不能再写一次，否则整个预览服务会退出
+      if (res.headersSent || res.writableEnded) {
+        try {
+          res.end()
+        } catch {}
+      } else {
+        res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' })
+        res.end('函数执行出错：' + e.message)
+      }
     }
     return
   }

@@ -64,48 +64,67 @@ function esc(s) {
   })[c])
 }
 
-// 复制出去的链接前缀：正式站用当前域名；静态预览页可用 __API_BASE__ 指向线上域名
-/* 搜索框里轮播一言：默认提示与随机一言交替；取不到就一直是默认提示 */
+/* 搜索框里的打字机一言：默认提示先停一会儿，再逐字打出一句，打完停顿后换下一句 */
 function rollPlaceholder(input, maxLen) {
   if (!input) return
   const base = input.placeholder
-  let shown = base
-  let busy = false
+  let stopped = false
 
-  const restore = () => {
-    input.placeholder = base
-    shown = base
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+
+  const grab = async () => {
+    const res = await fetch('/api/quote?plain=1', { cache: 'no-store' })
+    if (!res.ok) throw new Error(String(res.status))
+    const text = (await res.text()).trim().replace(/\s+/g, ' ')
+    return text.length > maxLen ? text.slice(0, maxLen - 1) + '…' : text
   }
 
-  const tick = async () => {
-    if (document.hidden || busy || input.value) return
-    if (shown !== base) {
-      restore()
-      return
-    }
-    busy = true
-    try {
-      const res = await fetch('/api/quote?plain=1', { cache: 'no-store' })
-      if (!res.ok) throw new Error(String(res.status))
-      const text = (await res.text()).trim().replace(/\s+/g, ' ')
-      if (text) {
-        input.placeholder = '一言 · ' + (text.length > maxLen ? text.slice(0, maxLen) + '…' : text)
-        shown = input.placeholder
+  // 一个字一个字打出来；中途用户开始输入就放弃这一轮
+  const typeOut = async (text) => {
+    for (let i = 1; i <= text.length; i++) {
+      if (stopped) return false
+      if (input.value) return false
+      if (document.hidden) {
+        i -= 1
+        await sleep(500)
+        continue
       }
-    } catch {
-      clearInterval(timer)
-      restore()
-    } finally {
-      busy = false
+      input.placeholder = text.slice(0, i) + '|'
+      await sleep(90 + Math.round(Math.random() * 70))
+    }
+    input.placeholder = text
+    return true
+  }
+
+  const loop = async () => {
+    while (!stopped) {
+      input.placeholder = base
+      await sleep(2400)
+      if (stopped) return
+      if (input.value) continue
+      let text = ''
+      try {
+        text = await grab()
+      } catch {
+        input.placeholder = base
+        return
+      }
+      if (!text) continue
+      const done = await typeOut(text)
+      if (!done) continue
+      await sleep(3200)
+      input.placeholder = base
+      await sleep(400)
     }
   }
 
-  const timer = setInterval(tick, 4000)
   input.addEventListener('input', () => {
-    if (!input.value) restore()
+    if (!input.value) input.placeholder = base
   })
-}
 
+  loop()
+}
+// 复制出去的链接前缀：正式站用当前域名；静态预览页可用 __API_BASE__ 指向线上域名
 function toUrl(item) {
   const p = item.url || item.path || ''
   if (/^https?:\/\//i.test(p)) return p
