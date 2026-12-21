@@ -16,7 +16,6 @@
 │   └── tvbox.json     # 与 tvbox/config.json 同一份成品配置（由它同步过来）
 ├── tvbox/             # TVBox 一体包：配置 + 线路脚本 + drpy2 + 爬虫 jar
 │   ├── config.json    # 成品配置（184 条线路，地址已写成本站绝对地址）
-│   ├── 检测报告.md     # 这 403 条线路的体检记录（失效 / 成人向 / 网盘搜索怎么筛的）
 │   ├── js/            # 180 个 drpy 线路脚本
 │   ├── api/           # drpy2.min.js 与公共库（pako / jsencrypt / node-rsa / gbk …）
 │   ├── json/          # 线路用到的 json（live2cms / moli）
