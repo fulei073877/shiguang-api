@@ -2,6 +2,9 @@
 dist/
 node_modules/
 
+# 构建时抓取的临时采集站清单（每次构建重写，不需要版本管理）
+data/moontv-auto.json
+
 # 系统杂项
 .DS_Store
 Thumbs.db
