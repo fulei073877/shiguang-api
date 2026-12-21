@@ -33,10 +33,10 @@ const favSrc = `data:image/png;base64,${b64('logo/favicon-32.png')}`
 // ---- 两个页面各自的 main，原样搬进来 ----
 const grabMain = (file, id, hidden) => {
   const html = read(file)
-  const m = html.match(/<main class="wrap">[\s\S]*?<\/main>/)
-  if (!m) throw new Error(`${file} 里没找到 <main class="wrap">`)
+  const m = html.match(/<main class="(?:wrap|home)">[\s\S]*?<\/main>/)
+  if (!m) throw new Error(`${file} 里没找到 <main class="wrap|home">`)
   const raw = m[0]
-  const tagged = raw.replace('<main class="wrap">', `<main class="wrap" id="${id}"${hidden ? ' hidden' : ''}>`)
+  const tagged = raw.replace(/<main class="(wrap|home)">/, (all, cls) => `<main class="${cls}" id="${id}"${hidden ? ' hidden' : ''}>`)
   return { raw, tagged }
 }
 const home = grabMain('index.html', 'mainHome', false)

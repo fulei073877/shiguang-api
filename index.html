@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>拾光接口</title>
-  <meta name="description" content="拾光接口 · 常用API接口平台：电脑/手机随机壁纸、一言文案、TVBox 影视线路，免费直连。">
+  <meta name="description" content="拾光接口 · 常用API接口平台：PC 随机壁纸、一言文案、TVBox 影视线路。">
   <meta name="theme-color" content="#0b0f1a">
   <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg">
   <link rel="apple-touch-icon" href="/logo/logo.svg">
@@ -30,73 +30,36 @@
     </a>
     <nav class="nav__links">
       <a href="/endpoints.html">全部接口</a>
-      <a href="/about.html">关于</a>
       <a href="https://blog.073877.xyz" target="_blank" rel="noopener">博客</a>
     </nav>
   </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <h1 class="hero__title" id="heroTitle">常用API接口平台</h1>
-      <p class="hero__sub" id="heroSub">电脑与手机壁纸、一言、TVBox 线路，点一行即复制完整链接。</p>
+  <main class="home">
+    <!-- 首屏：logo + 站名 + 一句话 + 一排接口胶囊 -->
+    <section class="hero hero--center">
+      <img class="hero__logo" src="/logo/logo.svg" alt="" width="88" height="88">
+      <h1 class="hero__title" id="heroTitle">拾光接口</h1>
+      <p class="hero__sub" id="heroSub">PC 壁纸、一言、TVBox 线路，点一下即复制完整链接。</p>
+      <p class="hero__meta" id="heroMeta">正在读取接口…</p>
       <p class="hero__status">
         <span class="dot" id="statusDot"></span>
         <span id="runTime">本站已稳定运行</span>
+        <button class="hero__refresh" type="button" id="bgRefresh">换个壁纸</button>
       </p>
     </section>
 
     <div class="banner" id="banner">配置没读出来，当前显示的是内置默认接口</div>
 
-    <!-- 骨架先占位，结构与真实卡片一致，避免加载时跳动 -->
-    <div class="grid" id="grid">
-      <section class="card card--image" aria-hidden="true">
-        <div class="card__head">
-          <div class="skeleton" style="width:42px;height:42px;border-radius:12px"></div>
-          <div style="flex:1;display:flex;flex-direction:column;gap:8px">
-            <div class="skeleton skeleton--title"></div>
-            <div class="skeleton skeleton--short"></div>
-          </div>
+    <!-- 接口胶囊：三组平铺，点一下复制 -->
+    <div class="piles" id="piles">
+      <div class="piles__group" aria-hidden="true">
+        <div class="piles__label"><span>读取中</span></div>
+        <div class="piles__list">
+          <span class="skeleton" style="width:132px;height:40px;border-radius:999px"></span>
+          <span class="skeleton" style="width:150px;height:40px;border-radius:999px"></span>
+          <span class="skeleton" style="width:120px;height:40px;border-radius:999px"></span>
         </div>
-        <div class="skeleton skeleton--thumb"></div>
-        <div class="skeleton skeleton--line"></div>
-        <div class="skeleton skeleton--short"></div>
-      </section>
-      <section class="card card--quote" aria-hidden="true">
-        <div class="card__head">
-          <div class="skeleton" style="width:42px;height:42px;border-radius:12px"></div>
-          <div style="flex:1;display:flex;flex-direction:column;gap:8px">
-            <div class="skeleton skeleton--title"></div>
-            <div class="skeleton skeleton--short"></div>
-          </div>
-        </div>
-        <div class="skeleton" style="width:100%;height:74px;border-radius:14px"></div>
-        <div class="skeleton skeleton--line"></div>
-        <div class="skeleton skeleton--short"></div>
-      </section>
-      <section class="card card--tvbox" aria-hidden="true">
-        <div class="card__head">
-          <div class="skeleton" style="width:42px;height:42px;border-radius:12px"></div>
-          <div style="flex:1;display:flex;flex-direction:column;gap:8px">
-            <div class="skeleton skeleton--title"></div>
-            <div class="skeleton skeleton--short"></div>
-          </div>
-        </div>
-        <div class="skeleton skeleton--line"></div>
-        <div class="skeleton skeleton--line"></div>
-        <div class="skeleton skeleton--short"></div>
-      </section>
-      <section class="card card--tvbox-tools" aria-hidden="true">
-        <div class="card__head">
-          <div class="skeleton" style="width:42px;height:42px;border-radius:12px"></div>
-          <div style="flex:1;display:flex;flex-direction:column;gap:8px">
-            <div class="skeleton skeleton--title"></div>
-            <div class="skeleton skeleton--short"></div>
-          </div>
-        </div>
-        <div class="skeleton skeleton--line"></div>
-        <div class="skeleton skeleton--line"></div>
-        <div class="skeleton skeleton--short"></div>
-      </section>
+      </div>
     </div>
   </main>
 

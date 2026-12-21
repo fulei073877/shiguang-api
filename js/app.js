@@ -365,7 +365,7 @@ function buildSkeleton() {
 
 /* ---------- 启动 ---------- */
 async function boot() {
-  const grid = $('#grid')
+  const piles = $('#piles')
 
   let site = DEFAULT_SITE
   let failed = false
@@ -389,7 +389,7 @@ async function boot() {
   if (title) {
     title.textContent = isEndpoints
       ? '全部接口'
-      : (site.hero && site.hero.title) || site.slogan || site.name
+      : site.name || (site.hero && site.hero.title) || site.slogan
   }
   const sub = $('#heroSub')
   if (sub) {
@@ -401,6 +401,10 @@ async function boot() {
   paintBackground(site)
   paintFooter(site)
 
+  // 首屏「换个壁纸」：重新拉一张随机壁纸当背景
+  const refresh = $('#bgRefresh')
+  if (refresh) refresh.addEventListener('click', () => paintBackground(site))
+
   const groups = site.groups || []
 
   // 全部接口页：左分类 + 右列表，渲染逻辑完全独立
@@ -409,16 +413,8 @@ async function boot() {
     return
   }
 
-  if (!grid) return
-  grid.innerHTML = ''
-  grid.className = 'grid'
-
-  if (!groups.length) {
-    grid.innerHTML = '<div class="empty">还没有任何接口，去 <a href="/data/site.json">site.json</a> 加一组</div>'
-    return
-  }
-
-  groups.forEach((g) => grid.appendChild(buildCard(g, {})))
+  if (!piles) return
+  renderHome(piles, groups)
 
   // 深链：#ep-wallpaper-json → 定位并高亮
   const hash = decodeURIComponent(location.hash.replace('#', ''))
@@ -429,6 +425,55 @@ async function boot() {
       target.classList.add('is-flash')
       setTimeout(() => target.classList.remove('is-flash'), 1500)
     }
+  }
+}
+
+/* ---------- 首页：三组接口胶囊，点一下复制 ---------- */
+function buildPile(item) {
+  const btn = document.createElement('button')
+  btn.type = 'button'
+  btn.className = 'pile'
+  if (item.id) btn.id = `ep-${item.id}`
+  btn.setAttribute('aria-label', `复制 ${item.name || '接口'} 链接`)
+  btn.title = toUrl(item)
+  btn.innerHTML = `
+    <span class="pile__name">${esc(item.name)}</span>
+    <span class="pile__badge">${esc(item.badge || 'GET')}</span>
+    <span class="pile__copy" data-copy>${COPY_ICON}</span>`
+  btn.addEventListener('click', () => copyItem(item, btn))
+  return btn
+}
+
+function renderHome(root, groups) {
+  root.innerHTML = ''
+  if (!groups.length) {
+    root.innerHTML = '<div class="empty">还没有任何接口，去 <a href="/data/site.json">site.json</a> 加一组</div>'
+    return
+  }
+
+  groups.forEach((g) => {
+    const items = g.items || []
+    const box = document.createElement('section')
+    box.className = 'piles__group'
+    box.id = `group-${g.id}`
+
+    const label = document.createElement('div')
+    label.className = 'piles__label'
+    label.innerHTML = `<span>${esc(g.title)}</span><em>${items.length}</em>`
+    box.appendChild(label)
+
+    const list = document.createElement('div')
+    list.className = 'piles__list'
+    items.forEach((it) => list.appendChild(buildPile(it)))
+    box.appendChild(list)
+    root.appendChild(box)
+  })
+
+  // 首屏统计：接口数 / 分类数
+  const meta = $('#heroMeta')
+  if (meta) {
+    const total = groups.reduce((n, g) => n + (g.items || []).length, 0)
+    meta.textContent = `${total} 个接口 · ${groups.length} 类 · 全部免费，点一下复制`
   }
 }
 
