@@ -148,26 +148,12 @@
       "id": "tvbox",
       "icon": "play",
       "title": "影视线路",
-      "desc": "TVBox 184 条线路 + MoonTV 订阅 + 自动更新的直播源",
+      "desc": "TVBox 184 条线路 + 自动更新的直播源 + MoonTV 订阅",
       "items": [
         {
           "id": "tvbox-config",
           "name": "TVBox 配置",
           "path": "/api/tvbox",
-          "badge": "JSON",
-          "pinned": true
-        },
-        {
-          "id": "moontv-sub",
-          "name": "MoonTV 订阅",
-          "path": "/moontv.txt",
-          "badge": "TXT",
-          "pinned": true
-        },
-        {
-          "id": "moontv-config",
-          "name": "MoonTV 配置 JSON",
-          "path": "/moontv.json",
           "badge": "JSON",
           "pinned": true
         },
@@ -179,16 +165,23 @@
           "pinned": true
         },
         {
-          "id": "iptv-json",
-          "name": "聚合直播源 JSON",
-          "path": "/api/iptv?format=json",
-          "badge": "JSON",
+          "id": "iptv-txt",
+          "name": "聚合直播源 · TXT",
+          "path": "/api/iptv?format=txt",
+          "badge": "TXT",
+          "pinned": true
+        },
+        {
+          "id": "moontv-sub",
+          "name": "MoonTV 订阅",
+          "path": "/moontv.txt",
+          "badge": "TXT",
           "pinned": true
         }
       ],
       "tip": {
         "label": "怎么用",
-        "text": "TVBox / 影视仓：设置 → 配置地址，粘贴第一条。线路脚本与爬虫都在本站 /tvbox/ 下，不依赖 jsDelivr；失效源、成人向源、网盘搜索类已剔除。MoonTV / LunaTV v2：管理员设置 → 配置文件 → 配置订阅，填第二条（Base58）；离线配置或挂载文件用第三条。直播：第四条就是聚合直播源，TVBox 的「直播源」或「lives」填它即可，每天自动换一批、无需手动维护；要现抓最新的在地址后面加 ?live=1，只想要央视 / 卫视加 &group=央视,卫视。"
+        "text": "TVBox / 影视仓：设置 → 配置地址，粘贴第一条。线路脚本与爬虫都在本站 /tvbox/ 下，不依赖 jsDelivr；失效源、成人向源、网盘搜索类已剔除。直播：第二条（M3U）或第三条（TXT）填到 TVBox 的「直播源」/「lives」即可，每天自动换一批、不用手动维护；要现抓最新的加 ?live=1，只要央卫视加 &group=央视,卫视。MoonTV / LunaTV v2：管理员设置 → 配置文件 → 配置订阅，填第四条（Base58），给自建 MoonTV 用。"
       }
     },
     {
