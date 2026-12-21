@@ -125,6 +125,92 @@ function rollPlaceholder(input, maxLen) {
   loop()
 }
 // 复制出去的链接前缀：正式站用当前域名；静态预览页可用 __API_BASE__ 指向线上域名
+/* 全部接口页顶栏：一言跑马灯 + 发光；句子短就直接静态显示，句子长才横向滚 */
+function setupNavMarquee(input) {
+  if (!input) return
+  const box = input.closest('.nav__search')
+  if (!box || box.querySelector('.nav-marquee')) return
+  const base = input.placeholder
+
+  const layer = document.createElement('div')
+  layer.className = 'nav-marquee'
+  layer.setAttribute('aria-hidden', 'true')
+  layer.innerHTML = '<div class="nav-marquee__track"><span></span><span></span></div>'
+  box.appendChild(layer)
+
+  const track = layer.firstElementChild
+  const segA = track.children[0]
+  const segB = track.children[1]
+  const SPEED = 26 // px/s
+  const GAP = 72 // 两段之间的空隙，和 CSS 的 padding-right 保持一致
+  let hasText = false
+  let scrolling = false
+  let pos = 0
+  let last = 0
+
+  const measure = () => {
+    if (layer.hidden) return
+    const boxWidth = layer.clientWidth
+    const textWidth = segA.getBoundingClientRect().width - GAP
+    scrolling = boxWidth > 0 && textWidth > boxWidth + 4
+    segB.style.display = scrolling ? '' : 'none'
+    pos = 0
+    track.style.transform = 'translateX(0)'
+  }
+
+  const sync = () => {
+    const idle = !input.value && document.activeElement !== input
+    const wasHidden = layer.hidden
+    layer.hidden = !(idle && hasText)
+    input.placeholder = idle && hasText ? '' : base
+    // 从隐藏变可见时要重新量一次宽度，否则短句也被当成要滚的
+    if (wasHidden && !layer.hidden) requestAnimationFrame(measure)
+  }
+
+  const load = async () => {
+    try {
+      const res = await fetch('/api/quote?plain=1', { cache: 'no-store' })
+      if (!res.ok) throw new Error(String(res.status))
+      const text = (await res.text()).trim().replace(/\s+/g, ' ')
+      if (!text) throw new Error('empty')
+      segA.textContent = text
+      segB.textContent = text
+      hasText = true
+      segB.style.display = ''
+      sync()
+      requestAnimationFrame(measure)
+    } catch {
+      hasText = false
+      scrolling = false
+      layer.hidden = true
+      input.placeholder = base
+    }
+  }
+
+  const frame = (ts) => {
+    if (!last) last = ts
+    const dt = Math.min(80, ts - last) / 1000
+    last = ts
+    if (scrolling && !layer.hidden && hasText) {
+      pos += SPEED * dt
+      const segWidth = segA.getBoundingClientRect().width
+      if (segWidth > 0 && pos >= segWidth) {
+        pos -= segWidth
+        load()
+      }
+      track.style.transform = 'translateX(' + -pos.toFixed(1) + 'px)'
+    }
+    requestAnimationFrame(frame)
+  }
+
+  input.addEventListener('input', sync)
+  input.addEventListener('focus', sync)
+  input.addEventListener('blur', sync)
+  window.addEventListener('resize', () => requestAnimationFrame(measure))
+  requestAnimationFrame(frame)
+  load()
+}
+
 function toUrl(item) {
   const p = item.url || item.path || ''
   if (/^https?:\/\//i.test(p)) return p
@@ -659,7 +745,7 @@ function renderEndpoints(groups) {
   const foot = $('#apiFoot')
   const input = $('#search')
   if (!side || !list) return
-  rollPlaceholder(input, 20)
+  setupNavMarquee(input)
 
   const rows = groups.flatMap((g) => (g.items || []).map((it) => ({ item: it, group: g })))
   let active = 'all'

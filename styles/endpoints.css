@@ -502,3 +502,34 @@ body[data-page="endpoints"] .nav__search {
     gap: 12px;
   }
 }
+
+/* 顶栏搜索框里的跑马灯一言（只在全部接口页，位移由 JS 驱动） */
+.nav__search {
+  position: relative;
+}
+
+.nav-marquee {
+  position: absolute;
+  left: 37px;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 26px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 26px), transparent 100%);
+}
+
+.nav-marquee__track {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.nav-marquee__track span {
+  padding-right: 72px;
+  color: #d9ddff;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 6px rgba(150, 160, 255, 0.85), 0 0 16px rgba(122, 132, 255, 0.6), 0 0 30px rgba(122, 132, 255, 0.38);
+}
