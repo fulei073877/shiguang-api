@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>拾光影视接口 · 免责声明</title>
+<link rel="icon" href="https://cdn.073877.xyz/fulei073877/shiguang-images-hosting/master/LOGO/icon.7so2pgm4y1.webp">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --text:#1c1f23; --sub:#6b7280;
+    --line:#e6e8ec; --brand:#2f6df6; --brand-2:#1f57d6; --danger:#c2410c;
+    --shadow:0 12px 40px rgba(16,24,40,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0f1115; --card:#171a20; --text:#e8eaee; --sub:#9aa3af;
+      --line:#262b34; --brand:#5b8cff; --brand-2:#7aa2ff; --danger:#fb923c;
+      --shadow:0 12px 40px rgba(0,0,0,.45); }
+  }
+  html,body{height:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",Segoe UI,Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.7;
+    display:flex;flex-direction:column;min-height:100dvh;
+  }
+  .wrap{width:100%;max-width:720px;margin:0 auto;padding:40px 20px 24px;flex:1;display:flex;flex-direction:column}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+  .brand img{width:44px;height:44px;border-radius:12px;object-fit:cover;background:var(--card)}
+  .brand h1{font-size:19px;margin:0;letter-spacing:.5px}
+  .brand p{margin:2px 0 0;font-size:12px;color:var(--sub);letter-spacing:2px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+  .card h2{font-size:16px;margin:0 0 6px}
+  .card .desc{margin:0 0 18px;color:var(--sub);font-size:13px}
+  .url-row{display:flex;gap:10px;flex-wrap:wrap}
+  .url{
+    flex:1 1 320px;min-width:0;background:rgba(127,127,127,.08);border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:13px;overflow:auto;white-space:nowrap;user-select:all;
+  }
+  button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid transparent;transition:.18s}
+  .btn-primary{background:var(--brand);color:#fff;padding:12px 20px;font-weight:600}
+  .btn-primary:hover{background:var(--brand-2)}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--line);padding:12px 20px}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+  .tip{margin-top:16px;font-size:12.5px;color:var(--sub)}
+  .steps{margin:22px 0 0;padding:0;list-style:none;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding-left:34px;margin-bottom:12px;font-size:13.5px;color:var(--sub)}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;
+    background:rgba(47,109,246,.12);color:var(--brand);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  footer{padding:20px;text-align:center;color:var(--sub);font-size:12px}
+  footer a{color:var(--sub);text-decoration:none;border-bottom:1px solid var(--line)}
+  footer a:hover{color:var(--brand);border-color:var(--brand)}
+
+  /* 弹窗 */
+  .mask{position:fixed;inset:0;background:rgba(8,10,14,.55);backdrop-filter:blur(6px);
+    display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+  .mask[hidden]{display:none}
+  .modal{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);overflow:hidden;animation:pop .22s ease-out}
+  @keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+  .modal-head{padding:20px 24px 0}
+  .modal-head h3{margin:0 0 4px;font-size:17px}
+  .modal-head .warn{color:var(--danger);font-size:12.5px}
+  .modal-body{padding:14px 24px 0;max-height:min(46vh,320px);overflow:auto;font-size:13.5px;color:var(--sub)}
+  .modal-body p{margin:0 0 10px}
+  .modal-body strong{color:var(--text)}
+  .modal-foot{display:flex;gap:10px;justify-content:flex-end;padding:18px 24px 22px;flex-wrap:wrap}
+  .modal-foot .btn-primary{flex:1 1 auto}
+  .declined{color:var(--sub);font-size:13.5px;margin-top:18px;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <img src="https://cdn.073877.xyz/fulei073877/shiguang-images-hosting/master/LOGO/icon.7so2pgm4y1.webp" alt="拾光">
+    <div>
+      <h1>拾光影视接口</h1>
+      <p>SHIGUANG · TV INTERFACE</p>
+    </div>
+  </div>
+
+  <div class="card" id="main" aria-hidden="true">
+    <h2>接口地址</h2>
+    <p class="desc">把下面这行地址复制到影视客户端的「配置地址 / 接口」里即可使用。</p>
+    <div class="url-row">
+      <div class="url" id="apiUrl">https://api.073877.xyz/api/tvbox</div>
+      <button class="btn-primary" id="copyBtn">复制接口</button>
+    </div>
+    <p class="tip" id="copyTip">提示：长按地址也可以直接复制。备用静态地址：<span id="staticUrl">https://api.073877.xyz/tvbox/config.json</span></p>
+
+    <ol class="steps">
+      <li>打开电视盒子 / 手机上的影视客户端（TVBox、影视TV、FongMi 等）。</li>
+      <li>进入「设置 → 配置地址」，粘贴上面的接口地址并保存。</li>
+      <li>回到首页点「确定 / 重启」，等待站点列表加载完成。</li>
+      <li>若某个源打不开，属于上游站点失效，与本接口无关，可换源观看。</li>
+    </ol>
+  </div>
+
+  <p class="declined" id="declined">您未同意免责声明，页面内容已隐藏。关闭浏览器标签即可退出。</p>
+</div>
+
+<footer>© 2026 拾光影视接口 · 仅供个人学习研究使用 · <a href="/">返回拾光接口</a></footer>
+
+<!-- ============ 免责声明弹窗 ============ -->
+<div class="mask" id="mask" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="dlgTitle">免责声明</h3>
+      <div class="warn">请仔细阅读后再决定是否继续使用</div>
+    </div>
+    <div class="modal-body">
+      <p><strong>一、内容来源。</strong>本接口仅提供影视资源的索引与聚合搜索，所有影片、剧集、直播等内容均来自第三方公开网络，本接口不存储、不制作、不上传、不传播任何视频文件。</p>
+      <p><strong>二、使用范围。</strong>本接口仅供个人学习、技术研究与交流使用，请在下载或观看后 24 小时内删除，喜欢的内容请支持正版。</p>
+      <p><strong>三、责任承担。</strong>用户使用本接口产生的一切行为及后果由用户本人承担。因使用本接口导致的任何直接或间接损失，本接口及维护者不承担任何责任。</p>
+      <p><strong>四、合规提示。</strong>请勿将本接口用于任何商业用途、二次分发或违法用途；如所在地区法律法规不允许访问此类内容，请立即停止使用。</p>
+      <p><strong>五、侵权处理。</strong>如权利人认为本接口索引的内容侵犯其合法权益，请联系维护者，我们将在核实后第一时间移除相关站点。</p>
+      <p>点击「我已阅读并同意」即表示您已完整阅读、理解并接受上述全部条款。</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" id="rejectBtn">不同意并退出</button>
+      <button class="btn-primary" id="acceptBtn">我已阅读并同意</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var mask = document.getElementById('mask');
+  var main = document.getElementById('main');
+  var declined = document.getElementById('declined');
+  var KEY = 'sg_tv_disclaimer_agreed_v1';
+
+  function show() { main.style.display = 'block'; main.setAttribute('aria-hidden', 'false'); mask.hidden = true; }
+  function hideAll() { mask.hidden = true; main.style.display = 'none'; declined.style.display = 'block'; }
+
+  // 本次会话已同意过则不再弹窗
+  var agreed = false;
+  try { agreed = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (agreed) { show(); } else { main.style.display = 'none'; mask.hidden = false; }
+
+  document.getElementById('acceptBtn').addEventListener('click', function () {
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+    show();
+  });
+  document.getElementById('rejectBtn').addEventListener('click', function () {
+    try { sessionStorage.removeItem(KEY); } catch (e) {}
+    hideAll();
+  });
+
+  // 复制
+  var copyBtn = document.getElementById('copyBtn');
+  var copyTip = document.getElementById('copyTip');
+  copyBtn.addEventListener('click', function () {
+    var text = document.getElementById('apiUrl').textContent.trim();
+    var done = function () { copyBtn.textContent = '已复制'; copyTip.textContent = '已复制到剪贴板，去客户端粘贴吧。';
+      setTimeout(function () { copyBtn.textContent = '复制接口'; }, 1800); };
+    var fail = function () { copyTip.textContent = '复制失败，请长按上面的地址手动复制。'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { fail(); }
+        document.body.removeChild(ta);
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>

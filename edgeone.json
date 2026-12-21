@@ -11,6 +11,11 @@
     { "source": "/moontv.json", "cacheTtl": 300 },
     { "source": "/moontv.txt", "cacheTtl": 300 },
     { "source": "/manifest/*", "cacheTtl": 300 },
+    { "source": "/tvbox/jar/*", "cacheTtl": 86400 },
+    { "source": "/tvbox/api/*", "cacheTtl": 86400 },
+    { "source": "/tvbox/js/*", "cacheTtl": 86400 },
+    { "source": "/tvbox/*.json", "cacheTtl": 300 },
+    { "source": "/tvbox/*", "cacheTtl": 300 },
     { "source": "/data/*", "cacheTtl": 60 },
     { "source": "/api/*", "cacheTtl": 0 }
   ],

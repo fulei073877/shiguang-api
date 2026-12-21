@@ -192,14 +192,17 @@ await cp(path.join(ROOT, 'js'), path.join(OUT, 'js'), { recursive: true })
 await cp(path.join(ROOT, 'logo'), path.join(OUT, 'logo'), { recursive: true })
 await cp(DATA_DIR, path.join(OUT, 'data'), { recursive: true })
 
-// TVBox 配置：构建时按源拉一次，生成完整版（200+ 条线路）；
-// 拉不到就用仓库里 data/tvbox.json 那份精简 fallback，构建不因此失败
+// TVBox：整份自带，构建只做拷贝，不再联网生成
+// tvbox/config.json 是成品配置（184 条线路），tvbox/js、api、jar 是它引用的脚本与爬虫
+await cp(path.join(ROOT, 'tvbox'), path.join(OUT, 'tvbox'), { recursive: true })
 try {
   const cfg = await buildTvboxConfig()
   await writeFile(path.join(OUT, 'data', 'tvbox.json'), JSON.stringify(cfg))
-  console.log(`✅ TVBox 配置生成：${cfg.sites.length} 条线路 / ${cfg.lives.length} 条直播 / ${cfg.parses.length} 个解析`)
+  console.log(
+    `✅ TVBox 配置：${cfg.sites?.length || 0} 条线路 / ${cfg.lives?.length || 0} 条直播 / ${cfg.parses?.length || 0} 个解析（含脚本目录 tvbox/）`
+  )
 } catch (e) {
-  console.warn('⚠️ TVBox 配置拉取失败，使用仓库内 fallback：', e.message)
+  console.warn('⚠️ TVBox 配置读取失败：', e.message)
 }
 
 // MoonTV 配置：构建时把采集站探活结果写成静态快照，

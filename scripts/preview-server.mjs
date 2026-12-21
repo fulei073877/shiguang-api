@@ -18,7 +18,6 @@ const routes = {
   '/api/joke': '../functions/api/joke.js',
   '/api/humor': '../functions/api/humor.js',
   '/api/tvbox': '../functions/api/tvbox.js',
-  '/api/tvbox-js': '../functions/api/tvbox-js.js',
   '/api/hits': '../functions/api/hits.js',
 }
 
@@ -32,6 +31,7 @@ const MIME = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.txt': 'text/plain; charset=utf-8',
+  '.jar': 'application/java-archive',
 }
 
 const server = http.createServer(async (req, res) => {
@@ -91,8 +91,9 @@ const server = http.createServer(async (req, res) => {
   }
 
   // 2. 静态资源
+  // 目录结尾的地址（/、/tvbox/）按目录下的 index.html 处理，跟 EdgeOne 静态托管一致
   let file = path.join(DIST, pathname)
-  if (pathname === '/' || pathname.endsWith('/')) file = path.join(DIST, 'index.html')
+  if (pathname.endsWith('/')) file = path.join(DIST, pathname, 'index.html')
 
   try {
     const buf = await readFile(file)

@@ -1,17 +1,9 @@
 {
-  "_comment": "备用多仓地址：TVBox 里「多仓」类客户端可直接粘这个地址，也可以打开 /api/tvbox 用内置单仓",
+  "_comment": "多仓地址：TVBox 里「多仓」类客户端可直接粘这个地址；单仓客户端用 /api/tvbox 即可。只留本站自己这一仓，不再引用上游",
   "urls": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/js.json",
-      "name": "高天流云 · js 版"
-    },
-    {
-      "url": "https://cdn.jsdelivr.net/gh/qirenzhidao/tvbox18@main/XYQTVBox/drpy_js/drjs_config.json",
-      "name": "道长 · drpy 仓"
-    },
-    {
-      "url": "https://cdn.jsdelivr.net/gh/qirenzhidao/tvbox18@main/fongmi.json",
-      "name": "蜂蜜 · fongmi 仓"
+      "url": "https://api.073877.xyz/tvbox/config.json",
+      "name": "拾光影视接口"
     }
   ]
 }

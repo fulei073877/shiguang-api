@@ -148,7 +148,7 @@
       "id": "tvbox",
       "icon": "play",
       "title": "影视线路",
-      "desc": "TVBox 221 条线路 + MoonTV 订阅（Base58）",
+      "desc": "TVBox 184 条线路（脚本自带）+ MoonTV 订阅（Base58）",
       "items": [
         {
           "id": "tvbox-config",
@@ -170,11 +170,18 @@
           "path": "/moontv.json",
           "badge": "JSON",
           "pinned": true
+        },
+        {
+          "id": "tvbox-guide",
+          "name": "使用说明 · 免责声明",
+          "path": "/tvbox/",
+          "badge": "HTML",
+          "pinned": true
         }
       ],
       "tip": {
         "label": "怎么用",
-        "text": "TVBox / 影视仓：设置 → 配置地址，粘贴第一条。MoonTV / LunaTV v2：管理员设置 → 配置文件 → 配置订阅，填第二条（Base58，专给订阅用）；离线配置或挂载文件用第三条。"
+        "text": "先看第四条「使用说明 · 免责声明」，同意后才给配置地址。TVBox / 影视仓：设置 → 配置地址，粘贴第一条。线路脚本与爬虫都在本站 /tvbox/ 下，不依赖 jsDelivr；失效源、成人向源、网盘搜索类已剔除。MoonTV / LunaTV v2：管理员设置 → 配置文件 → 配置订阅，填第二条（Base58）；离线配置用第三条。"
       }
     },
     {
@@ -238,6 +245,10 @@
       {
         "text": "全部接口",
         "url": "/endpoints.html"
+      },
+      {
+        "text": "TVBox 说明",
+        "url": "/tvbox/"
       },
       {
         "text": "关于与免责",

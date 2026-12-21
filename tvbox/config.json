@@ -1,0 +1,2508 @@
+{
+  "name": "拾光影视接口",
+  "notice": "本接口仅供个人学习与技术研究使用，所有内容均来自第三方公开网络采集，本接口不存储、不制作、不传播任何视频文件。请在下载/观看后 24 小时内删除，喜欢的内容请支持正版。如权利人认为内容侵权，请联系删除。使用本接口即表示您已阅读并同意《免责声明》。",
+  "wallpaper": "https://api.073877.xyz/api/wallpaper",
+  "homepage": "https://tv.073877.xyz/",
+  "homeLogo": "https://cdn.073877.xyz/fulei073877/shiguang-images-hosting/master/LOGO/icon.7so2pgm4y1.webp",
+  "spider": "https://api.073877.xyz/tvbox/jar/pg.jar",
+  "sites": [
+    {
+      "key": "shiguang_js_豆瓣[官]",
+      "name": "拾光影库",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/豆瓣[官].js"
+    },
+    {
+      "key": "shiguang_js_多多影音",
+      "name": "多多影音(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/多多影音.js"
+    },
+    {
+      "key": "shiguang_js_360影视[官]",
+      "name": "360影视[官](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/360影视[官].js"
+    },
+    {
+      "key": "shiguang_js_菜狗[官]",
+      "name": "菜狗[官](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/菜狗[官].js"
+    },
+    {
+      "key": "shiguang_js_奇珍异兽[官]",
+      "name": "奇珍异兽[官](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/奇珍异兽[官].js"
+    },
+    {
+      "key": "shiguang_js_优酷[官]",
+      "name": "优酷[官](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/优酷[官].js"
+    },
+    {
+      "key": "shiguang_js_腾云驾雾[官]",
+      "name": "腾云驾雾[官](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/腾云驾雾[官].js"
+    },
+    {
+      "key": "shiguang_js_百忙无果[官]",
+      "name": "百忙无果[官](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/百忙无果[官].js"
+    },
+    {
+      "key": "shiguang_js_哔哩影视[官]",
+      "name": "哔哩影视[官](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/哔哩影视[官].js"
+    },
+    {
+      "key": "shiguang_js_4khdr",
+      "name": "4khdr(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/4khdr.js"
+    },
+    {
+      "key": "shiguang_js_6V新版[磁]",
+      "name": "6V新版[磁](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/6V新版[磁].js"
+    },
+    {
+      "key": "shiguang_js_7猫小说[书]",
+      "name": "7猫小说[书](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/7猫小说[书].js"
+    },
+    {
+      "key": "shiguang_js_8号影院",
+      "name": "8号影院(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/8号影院.js"
+    },
+    {
+      "key": "shiguang_js_58动漫[漫]",
+      "name": "58动漫[漫](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/58动漫[漫].js"
+    },
+    {
+      "key": "shiguang_js_222听书[听]",
+      "name": "222听书[听](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/222听书[听].js"
+    },
+    {
+      "key": "shiguang_js_348电影网",
+      "name": "348电影网(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/348电影网.js"
+    },
+    {
+      "key": "shiguang_js_539影视",
+      "name": "539影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/539影视.js"
+    },
+    {
+      "key": "shiguang_js_555影视[飞]",
+      "name": "555影视[飞](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/555影视[飞].js"
+    },
+    {
+      "key": "shiguang_js_777影视",
+      "name": "777影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/777影视.js"
+    },
+    {
+      "key": "shiguang_js_啊哈DJ[听]",
+      "name": "啊哈DJ[听](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/啊哈DJ[听].js"
+    },
+    {
+      "key": "shiguang_js_爱车MV[听]",
+      "name": "爱车MV[听](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/爱车MV[听].js"
+    },
+    {
+      "key": "shiguang_js_爱看机器人[虫]",
+      "name": "爱看机器人[虫](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/爱看机器人[虫].js"
+    },
+    {
+      "key": "shiguang_js_爱看农民[优]",
+      "name": "爱看农民[优](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/爱看农民[优].js"
+    },
+    {
+      "key": "shiguang_js_爱看农民2[优]",
+      "name": "爱看农民2[优](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/爱看农民2[优].js"
+    },
+    {
+      "key": "shiguang_js_爱看影院",
+      "name": "爱看影院(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/爱看影院.js"
+    },
+    {
+      "key": "shiguang_js_爱看hd",
+      "name": "爱看hd(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/爱看hd.js"
+    },
+    {
+      "key": "shiguang_js_爱优影视[自动]",
+      "name": "爱优影视[自动](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/爱优影视[自动].js"
+    },
+    {
+      "key": "shiguang_js_榜一短剧",
+      "name": "榜一短剧(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/榜一短剧.js"
+    },
+    {
+      "key": "shiguang_js_宝片视频",
+      "name": "宝片视频(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/宝片视频.js"
+    },
+    {
+      "key": "shiguang_js_笔趣阁13[书]",
+      "name": "笔趣阁13[书](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/笔趣阁13[书].js"
+    },
+    {
+      "key": "shiguang_js_哔嘀影视",
+      "name": "哔嘀影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/哔嘀影视.js"
+    },
+    {
+      "key": "shiguang_js_哔嘀影视[优]",
+      "name": "哔嘀影视[优](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/哔嘀影视[优].js"
+    },
+    {
+      "key": "shiguang_js_哔哩直播[官]",
+      "name": "哔哩直播[官](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/哔哩直播[官].js"
+    },
+    {
+      "key": "shiguang_js_播客[听]",
+      "name": "播客[听](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/播客[听].js"
+    },
+    {
+      "key": "shiguang_js_博看听书[听]",
+      "name": "博看听书[听](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/博看听书[听].js"
+    },
+    {
+      "key": "shiguang_js_茶杯狐",
+      "name": "茶杯狐(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/茶杯狐.js"
+    },
+    {
+      "key": "shiguang_js_厂长资源",
+      "name": "厂长资源(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/厂长资源.js"
+    },
+    {
+      "key": "shiguang_js_畅梦影视[优]",
+      "name": "畅梦影视[优](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/畅梦影视[优].js"
+    },
+    {
+      "key": "shiguang_js_橙汁影视",
+      "name": "橙汁影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/橙汁影视.js"
+    },
+    {
+      "key": "shiguang_js_臭蛋蛋",
+      "name": "臭蛋蛋(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/臭蛋蛋.js"
+    },
+    {
+      "key": "shiguang_js_次元城动漫[漫]",
+      "name": "次元城动漫[漫](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/次元城动漫[漫].js"
+    },
+    {
+      "key": "shiguang_js_刺猬影视",
+      "name": "刺猬影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/刺猬影视.js"
+    },
+    {
+      "key": "shiguang_js_大米动漫[漫]",
+      "name": "大米动漫[漫](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/大米动漫[漫].js"
+    },
+    {
+      "key": "shiguang_js_大全[央]",
+      "name": "大全[央](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/大全[央].js"
+    },
+    {
+      "key": "shiguang_js_大师兄影视[优]",
+      "name": "大师兄影视[优](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/大师兄影视[优].js"
+    },
+    {
+      "key": "shiguang_js_低端",
+      "name": "低端(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/低端.js"
+    },
+    {
+      "key": "shiguang_js_嘀哩嘀哩",
+      "name": "嘀哩嘀哩(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/嘀哩嘀哩.js"
+    },
+    {
+      "key": "shiguang_js_第一韩漫[画]",
+      "name": "第一韩漫[画](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/第一韩漫[画].js"
+    },
+    {
+      "key": "shiguang_js_电影狗",
+      "name": "电影狗(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/电影狗.js"
+    },
+    {
+      "key": "shiguang_js_电影猎手[自动]",
+      "name": "电影猎手[自动](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/电影猎手[自动].js"
+    },
+    {
+      "key": "shiguang_js_电影天堂",
+      "name": "电影天堂(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/电影天堂.js"
+    },
+    {
+      "key": "shiguang_js_电影兔",
+      "name": "电影兔(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/电影兔.js"
+    },
+    {
+      "key": "shiguang_js_动漫巴士[漫]",
+      "name": "动漫巴士[漫](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/动漫巴士[漫].js"
+    },
+    {
+      "key": "shiguang_js_动漫网[漫]",
+      "name": "动漫网[漫](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/动漫网[漫].js"
+    },
+    {
+      "key": "shiguang_js_毒蛇电影[优]",
+      "name": "毒蛇电影[优](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/毒蛇电影[优].js"
+    },
+    {
+      "key": "shiguang_js_短剧TV网",
+      "name": "短剧TV网(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/短剧TV网.js"
+    },
+    {
+      "key": "shiguang_js_番茄小说[书]",
+      "name": "番茄小说[书](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/番茄小说[书].js"
+    },
+    {
+      "key": "shiguang_js_饭团影视",
+      "name": "饭团影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/饭团影视.js"
+    },
+    {
+      "key": "shiguang_js_飞翔鸟[书]",
+      "name": "飞翔鸟[书](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/飞翔鸟[书].js"
+    },
+    {
+      "key": "shiguang_js_飞鱼影视",
+      "name": "飞鱼影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/飞鱼影视.js"
+    },
+    {
+      "key": "shiguang_js_分享短视频",
+      "name": "分享短视频(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/分享短视频.js"
+    },
+    {
+      "key": "shiguang_js_干饭影视",
+      "name": "干饭影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/干饭影视.js"
+    },
+    {
+      "key": "shiguang_js_咕咕番[漫]",
+      "name": "咕咕番[漫](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/咕咕番[漫].js"
+    },
+    {
+      "key": "shiguang_js_古风漫画[画]",
+      "name": "古风漫画[画](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/古风漫画[画].js"
+    },
+    {
+      "key": "shiguang_js_冠建影视",
+      "name": "冠建影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/冠建影视.js"
+    },
+    {
+      "key": "shiguang_js_广播迷FM[听]",
+      "name": "广播迷FM[听](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/广播迷FM[听].js"
+    },
+    {
+      "key": "shiguang_js_好趣网[播]",
+      "name": "好趣网[播](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/好趣网[播].js"
+    },
+    {
+      "key": "shiguang_js_黑狐影院",
+      "name": "黑狐影院(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/黑狐影院.js"
+    },
+    {
+      "key": "shiguang_js_黑木耳资源[资]",
+      "name": "黑木耳资源[资](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/黑木耳资源[资].js"
+    },
+    {
+      "key": "shiguang_js_虎牙直播[官]",
+      "name": "虎牙直播[官](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/虎牙直播[官].js"
+    },
+    {
+      "key": "shiguang_js_花子动漫[漫]",
+      "name": "花子动漫[漫](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/花子动漫[漫].js"
+    },
+    {
+      "key": "shiguang_js_极客资源[资]",
+      "name": "极客资源[资](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/极客资源[资].js"
+    },
+    {
+      "key": "shiguang_js_极速资源[资]",
+      "name": "极速资源[资](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/极速资源[资].js"
+    },
+    {
+      "key": "shiguang_js_金鹰资源[资]",
+      "name": "金鹰资源[资](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/金鹰资源[资].js"
+    },
+    {
+      "key": "shiguang_js_剧迷",
+      "name": "剧迷(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/剧迷.js"
+    },
+    {
+      "key": "shiguang_js_剧圈圈",
+      "name": "剧圈圈(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/剧圈圈.js"
+    },
+    {
+      "key": "shiguang_js_剧圈圈[自动]",
+      "name": "剧圈圈[自动](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/剧圈圈[自动].js"
+    },
+    {
+      "key": "shiguang_js_咖啡影视",
+      "name": "咖啡影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/咖啡影视.js"
+    },
+    {
+      "key": "shiguang_js_看客视频",
+      "name": "看客视频(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/看客视频.js"
+    },
+    {
+      "key": "shiguang_js_看客影院",
+      "name": "看客影院(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/看客影院.js"
+    },
+    {
+      "key": "shiguang_js_看了么",
+      "name": "看了么(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/看了么.js"
+    },
+    {
+      "key": "shiguang_js_看呀看",
+      "name": "看呀看(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/看呀看.js"
+    },
+    {
+      "key": "shiguang_js_可可影视[优]",
+      "name": "可可影视[优](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/可可影视[优].js"
+    },
+    {
+      "key": "酷狗",
+      "name": "酷狗",
+      "type": 3,
+      "api": "csp_Kugou",
+      "searchable": 1,
+      "changeable": 0,
+      "order_num": 9999
+    },
+    {
+      "key": "shiguang_js_酷我听书[听]",
+      "name": "酷我听书[听](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/酷我听书[听].js"
+    },
+    {
+      "key": "shiguang_js_酷云影视",
+      "name": "酷云影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/酷云影视.js"
+    },
+    {
+      "key": "shiguang_js_蓝光影视",
+      "name": "蓝光影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/蓝光影视.js"
+    },
+    {
+      "key": "shiguang_js_老王电影[自动]",
+      "name": "老王电影[自动](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/老王电影[自动].js"
+    },
+    {
+      "key": "shiguang_js_路漫漫[漫]",
+      "name": "路漫漫[漫](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/路漫漫[漫].js"
+    },
+    {
+      "key": "shiguang_js_绿茶",
+      "name": "绿茶(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/绿茶.js"
+    },
+    {
+      "key": "shiguang_js_麻雀视频[优]",
+      "name": "麻雀视频[优](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/麻雀视频[优].js"
+    },
+    {
+      "key": "shiguang_js_蚂蚁影视",
+      "name": "蚂蚁影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/蚂蚁影视.js"
+    },
+    {
+      "key": "shiguang_js_猫视界",
+      "name": "猫视界(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/猫视界.js"
+    },
+    {
+      "key": "shiguang_js_美剧窝",
+      "name": "美剧窝(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/美剧窝.js"
+    },
+    {
+      "key": "shiguang_js_美剧星球",
+      "name": "美剧星球(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/美剧星球.js"
+    },
+    {
+      "key": "shiguang_js_魔都资源[资]",
+      "name": "魔都资源[资](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/魔都资源[资].js"
+    },
+    {
+      "key": "shiguang_js_魔方影视",
+      "name": "魔方影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/魔方影视.js"
+    },
+    {
+      "key": "shiguang_js_木瓜影视",
+      "name": "木瓜影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/木瓜影视.js"
+    },
+    {
+      "key": "shiguang_js_那兔视频",
+      "name": "那兔视频(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/那兔视频.js"
+    },
+    {
+      "key": "shiguang_js_南瓜影视",
+      "name": "南瓜影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/南瓜影视.js"
+    },
+    {
+      "key": "shiguang_js_南瓜影视[优]",
+      "name": "南瓜影视[优](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/南瓜影视[优].js"
+    },
+    {
+      "key": "shiguang_js_泥视频[资]",
+      "name": "泥视频[资](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/泥视频[资].js"
+    },
+    {
+      "key": "shiguang_js_柠檬影视[V2]",
+      "name": "柠檬影视[V2](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/柠檬影视[V2].js"
+    },
+    {
+      "key": "shiguang_js_努努影院1",
+      "name": "努努影院1(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/努努影院1.js"
+    },
+    {
+      "key": "shiguang_js_暖光影视",
+      "name": "暖光影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/暖光影视.js"
+    },
+    {
+      "key": "shiguang_js_胖虎影视",
+      "name": "胖虎影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/胖虎影视.js"
+    },
+    {
+      "key": "shiguang_js_皮皮影视",
+      "name": "皮皮影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/皮皮影视.js"
+    },
+    {
+      "key": "shiguang_js_片多多[优]",
+      "name": "片多多[优](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/片多多[优].js"
+    },
+    {
+      "key": "shiguang_js_飘花影院",
+      "name": "飘花影院(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/飘花影院.js"
+    },
+    {
+      "key": "shiguang_js_七年影视",
+      "name": "七年影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/七年影视.js"
+    },
+    {
+      "key": "shiguang_js_七色番[漫]",
+      "name": "七色番[漫](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/七色番[漫].js"
+    },
+    {
+      "key": "shiguang_js_奇米动漫[漫]",
+      "name": "奇米动漫[漫](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/奇米动漫[漫].js"
+    },
+    {
+      "key": "shiguang_js_千神影视",
+      "name": "千神影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/千神影视.js"
+    },
+    {
+      "key": "shiguang_js_热播之家",
+      "name": "热播之家(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/热播之家.js"
+    },
+    {
+      "key": "shiguang_js_热片网",
+      "name": "热片网(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/热片网.js"
+    },
+    {
+      "key": "shiguang_js_人人影视",
+      "name": "人人影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/人人影视.js"
+    },
+    {
+      "key": "shiguang_js_忍者影视",
+      "name": "忍者影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/忍者影视.js"
+    },
+    {
+      "key": "shiguang_js_如意影视",
+      "name": "如意影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/如意影视.js"
+    },
+    {
+      "key": "shiguang_js_烧火影视[优]",
+      "name": "烧火影视[优](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/烧火影视[优].js"
+    },
+    {
+      "key": "shiguang_js_神仙影视",
+      "name": "神仙影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/神仙影视.js"
+    },
+    {
+      "key": "logError",
+      "name": "生成式错误日志",
+      "msg": "get appv2_path error:ENOENT: no such file or directory, open 'C:\\Users\\dashen\\AppData\\Roaming\\zyplayer\\file\\drpy_dzlive\\appv2.txt'\n",
+      "type": 8
+    },
+    {
+      "key": "shiguang_js_时光影院",
+      "name": "时光影院(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/时光影院.js"
+    },
+    {
+      "key": "shiguang_js_世纪DJ音乐网[听]",
+      "name": "世纪DJ音乐网[听](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/世纪DJ音乐网[听].js"
+    },
+    {
+      "key": "shiguang_js_天启",
+      "name": "天启(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/天启.js"
+    },
+    {
+      "key": "shiguang_js_天天影视",
+      "name": "天天影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/天天影视.js"
+    },
+    {
+      "key": "shiguang_js_兔小贝[儿]",
+      "name": "兔小贝[儿](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/兔小贝[儿].js"
+    },
+    {
+      "key": "shiguang_js_歪片星球[资]",
+      "name": "歪片星球[资](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/歪片星球[资].js"
+    },
+    {
+      "key": "shiguang_js_网飞.TV",
+      "name": "网飞.TV(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/网飞.js"
+    },
+    {
+      "key": "shiguang_js_网飞猫[优]",
+      "name": "网飞猫[优](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/网飞猫[优].js"
+    },
+    {
+      "key": "shiguang_js_往往影视[慢]",
+      "name": "往往影视[慢](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/往往影视[慢].js"
+    },
+    {
+      "key": "shiguang_js_文才[资]",
+      "name": "文才[资](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/文才[资].js"
+    },
+    {
+      "key": "shiguang_js_文才2[资]",
+      "name": "文才2[资](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/文才2[资].js"
+    },
+    {
+      "key": "shiguang_js_我播",
+      "name": "我播(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/我播.js"
+    },
+    {
+      "key": "shiguang_js_卧龙资源[资]",
+      "name": "卧龙资源[资](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/卧龙资源[资].js"
+    },
+    {
+      "key": "shiguang_js_西瓜影院",
+      "name": "西瓜影院(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/西瓜影院.js"
+    },
+    {
+      "key": "shiguang_js_西屋影视",
+      "name": "西屋影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/西屋影视.js"
+    },
+    {
+      "key": "shiguang_js_蜥蜴影视[优]",
+      "name": "蜥蜴影视[优](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/蜥蜴影视[优].js"
+    },
+    {
+      "key": "shiguang_js_喜马拉雅[听]",
+      "name": "喜马拉雅[听](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/喜马拉雅[听].js"
+    },
+    {
+      "key": "shiguang_js_相声随身听[听]",
+      "name": "相声随身听[听](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/相声随身听[听].js"
+    },
+    {
+      "key": "shiguang_js_小宝影院",
+      "name": "小宝影院(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/小宝影院.js"
+    },
+    {
+      "key": "shiguang_js_新茶杯狐",
+      "name": "新茶杯狐(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/新茶杯狐.js"
+    },
+    {
+      "key": "shiguang_js_新视觉",
+      "name": "新视觉(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/新视觉.js"
+    },
+    {
+      "key": "shiguang_js_星辰[优]",
+      "name": "星辰[优](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/星辰[优].js"
+    },
+    {
+      "key": "shiguang_js_星云影视",
+      "name": "星云影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/星云影视.js"
+    },
+    {
+      "key": "shiguang_js_兄弟影视[优]",
+      "name": "兄弟影视[优](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/兄弟影视[优].js"
+    },
+    {
+      "key": "shiguang_js_丫丫电子书[书]",
+      "name": "丫丫电子书[书](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/丫丫电子书[书].js"
+    },
+    {
+      "key": "shiguang_js_央视大全[官]",
+      "name": "央视大全[官](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/央视大全[官].js"
+    },
+    {
+      "key": "shiguang_js_央视大全[优]",
+      "name": "央视大全[优](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/央视大全[优].js"
+    },
+    {
+      "key": "shiguang_js_央视少儿[漫]",
+      "name": "央视少儿[漫](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/央视少儿[漫].js"
+    },
+    {
+      "key": "shiguang_js_妖狐影视[自动]",
+      "name": "妖狐影视[自动](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/妖狐影视[自动].js"
+    },
+    {
+      "key": "shiguang_js_一个g影视",
+      "name": "一个g影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/一个g影视.js"
+    },
+    {
+      "key": "shiguang_js_怡萱动漫[漫]",
+      "name": "怡萱动漫[漫](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/怡萱动漫[漫].js"
+    },
+    {
+      "key": "shiguang_js_易搜[搜]",
+      "name": "易搜[搜](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/易搜[搜].js"
+    },
+    {
+      "key": "Yinyuetai",
+      "name": "音悦台",
+      "type": 3,
+      "api": "csp_Yinyuetai",
+      "searchable": 1,
+      "changeable": 0,
+      "order_num": 9999
+    },
+    {
+      "key": "shiguang_js_樱花动漫[漫]",
+      "name": "樱花动漫[漫](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/樱花动漫[漫].js"
+    },
+    {
+      "key": "shiguang_js_影视工场",
+      "name": "影视工场(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/影视工场.js"
+    },
+    {
+      "key": "shiguang_js_影搜[搜]",
+      "name": "影搜[搜](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/影搜[搜].js"
+    },
+    {
+      "key": "shiguang_js_悠悠影视",
+      "name": "悠悠影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/悠悠影视.js"
+    },
+    {
+      "key": "shiguang_js_有声绘本网[听]",
+      "name": "有声绘本网[听](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/有声绘本网[听].js"
+    },
+    {
+      "key": "shiguang_js_有声听书网[听]",
+      "name": "有声听书网[听](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/有声听书网[听].js"
+    },
+    {
+      "key": "shiguang_js_宇航影视",
+      "name": "宇航影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/宇航影视.js"
+    },
+    {
+      "key": "shiguang_js_在线之家",
+      "name": "在线之家(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/在线之家.js"
+    },
+    {
+      "key": "shiguang_js_掌心世界",
+      "name": "掌心世界(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/掌心世界.js"
+    },
+    {
+      "key": "shiguang_js_直播转点播[合]",
+      "name": "直播转点播[合](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/直播转点播[合].js?type=url&params=https://api.073877.xyz/tvbox/json/live2cms.json"
+    },
+    {
+      "key": "shiguang_js_中华听书网[听]",
+      "name": "中华听书网[听](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/中华听书网[听].js"
+    },
+    {
+      "key": "shiguang_js_种子音乐[听]",
+      "name": "种子音乐[听](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/种子音乐[听].js"
+    },
+    {
+      "key": "shiguang_js_追剧兔",
+      "name": "追剧兔(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/追剧兔.js"
+    },
+    {
+      "key": "shiguang_js_追影TV",
+      "name": "追影TV(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/追影TV.js"
+    },
+    {
+      "key": "shiguang_js_孜然影视",
+      "name": "孜然影视(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/孜然影视.js"
+    },
+    {
+      "key": "shiguang_js_ASMR[听]",
+      "name": "ASMR[听](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/ASMR[听].js"
+    },
+    {
+      "key": "shiguang_js_bilfun(自动)",
+      "name": "bilfun(自动)(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/bilfun(自动).js"
+    },
+    {
+      "key": "shiguang_js_freeok",
+      "name": "freeok(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/freeok.js"
+    },
+    {
+      "key": "shiguang_js_HBOTV[优]",
+      "name": "HBOTV[优](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/HBOTV[优].js"
+    },
+    {
+      "key": "shiguang_js_HDmoli",
+      "name": "HDmoli(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/HDmoli.js"
+    },
+    {
+      "key": "shiguang_js_i275听书[听]",
+      "name": "i275听书[听](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/i275听书[听].js"
+    },
+    {
+      "key": "shiguang_js_iFun",
+      "name": "iFun(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/iFun.js"
+    },
+    {
+      "key": "Iktv",
+      "name": "KTV",
+      "type": 3,
+      "api": "csp_Iktv",
+      "searchable": 1,
+      "changeable": 0,
+      "order_num": 9999
+    },
+    {
+      "key": "shiguang_js_libvio",
+      "name": "libvio(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/libvio.js"
+    },
+    {
+      "key": "shiguang_js_LIBVIO[优]",
+      "name": "LIBVIO[优](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/LIBVIO[优].js"
+    },
+    {
+      "key": "shiguang_js_MuteFun[漫]",
+      "name": "MuteFun[漫](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/MuteFun[漫].js"
+    },
+    {
+      "key": "shiguang_js_OmoFun[漫]",
+      "name": "OmoFun[漫](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/OmoFun[漫].js"
+    },
+    {
+      "key": "shiguang_js_rarbt(全)[优]",
+      "name": "rarbt(全)[优](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/rarbt(全)[优].js"
+    },
+    {
+      "key": "shiguang_js_rarbt[优]",
+      "name": "rarbt[优](drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/rarbt[优].js"
+    },
+    {
+      "key": "shiguang_js_voflix",
+      "name": "voflix(drpy_t3)",
+      "type": 3,
+      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0,
+      "ext": "https://api.073877.xyz/tvbox/js/voflix.js"
+    }
+  ],
+  "parses": [
+    {
+      "name": "777",
+      "url": "https://jx.777jiexi.com/player/?url=",
+      "type": 0,
+      "ext": {
+        "flag": [
+          "qiyi",
+          "imgo",
+          "爱奇艺",
+          "奇艺",
+          "qq",
+          "qq 预告及花絮",
+          "腾讯",
+          "youku",
+          "优酷",
+          "pptv",
+          "PPTV",
+          "letv",
+          "乐视",
+          "leshi",
+          "mgtv",
+          "芒果",
+          "sohu",
+          "xigua",
+          "fun",
+          "风行"
+        ]
+      },
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "8090g",
+      "url": "https://www.8090g.cn/jiexi/?url=",
+      "type": 0,
+      "ext": {
+        "flag": [
+          "qiyi",
+          "imgo",
+          "爱奇艺",
+          "奇艺",
+          "qq",
+          "qq 预告及花絮",
+          "腾讯",
+          "youku",
+          "优酷",
+          "pptv",
+          "PPTV",
+          "letv",
+          "乐视",
+          "leshi",
+          "mgtv",
+          "芒果",
+          "sohu",
+          "xigua",
+          "fun",
+          "风行"
+        ]
+      },
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "ik9",
+      "url": "https://yparse.ik9.cc/index.php?url=",
+      "type": 0,
+      "ext": {
+        "flag": [
+          "qiyi",
+          "imgo",
+          "爱奇艺",
+          "奇艺",
+          "qq",
+          "qq 预告及花絮",
+          "腾讯",
+          "youku",
+          "优酷",
+          "pptv",
+          "PPTV",
+          "letv",
+          "乐视",
+          "leshi",
+          "mgtv",
+          "芒果",
+          "sohu",
+          "xigua",
+          "fun",
+          "风行"
+        ]
+      },
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "杰森",
+      "url": "https://jx.jsonplayer.com/player/?url=",
+      "type": 0,
+      "ext": {
+        "flag": [
+          "qiyi",
+          "imgo",
+          "爱奇艺",
+          "奇艺",
+          "qq",
+          "qq 预告及花絮",
+          "腾讯",
+          "youku",
+          "优酷",
+          "pptv",
+          "PPTV",
+          "letv",
+          "乐视",
+          "leshi",
+          "mgtv",
+          "芒果",
+          "sohu",
+          "xigua",
+          "fun",
+          "风行"
+        ]
+      },
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "阳途",
+      "url": "https://jx.yangtu.top/?url=",
+      "type": 0,
+      "ext": {
+        "flag": [
+          "qiyi",
+          "imgo",
+          "爱奇艺",
+          "奇艺",
+          "qq",
+          "qq 预告及花絮",
+          "腾讯",
+          "youku",
+          "优酷",
+          "pptv",
+          "PPTV",
+          "letv",
+          "乐视",
+          "leshi",
+          "mgtv",
+          "芒果",
+          "sohu",
+          "xigua",
+          "fun",
+          "风行"
+        ]
+      },
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "冰豆",
+      "url": "https://bd.jx.cn/?url=",
+      "type": 0,
+      "ext": {
+        "flag": [
+          "qiyi",
+          "imgo",
+          "爱奇艺",
+          "奇艺",
+          "qq",
+          "qq 预告及花絮",
+          "腾讯",
+          "youku",
+          "优酷",
+          "pptv",
+          "PPTV",
+          "letv",
+          "乐视",
+          "leshi",
+          "mgtv",
+          "芒果",
+          "sohu",
+          "xigua",
+          "fun",
+          "风行"
+        ]
+      },
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "m3u8TV",
+      "url": "https://jx.m3u8.tv/jiexi/?url=",
+      "type": 0,
+      "ext": {
+        "flag": [
+          "qiyi",
+          "imgo",
+          "爱奇艺",
+          "奇艺",
+          "qq",
+          "qq 预告及花絮",
+          "腾讯",
+          "youku",
+          "优酷",
+          "pptv",
+          "PPTV",
+          "letv",
+          "乐视",
+          "leshi",
+          "mgtv",
+          "芒果",
+          "sohu",
+          "xigua",
+          "fun",
+          "风行"
+        ]
+      },
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "听乐",
+      "url": "https://jx.dj6u.com/?url=",
+      "type": 0,
+      "ext": {
+        "flag": [
+          "qiyi",
+          "imgo",
+          "爱奇艺",
+          "奇艺",
+          "qq",
+          "qq 预告及花絮",
+          "腾讯",
+          "youku",
+          "优酷",
+          "pptv",
+          "PPTV",
+          "letv",
+          "乐视",
+          "leshi",
+          "mgtv",
+          "芒果",
+          "sohu",
+          "xigua",
+          "fun",
+          "风行"
+        ]
+      },
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "虾米",
+      "url": "https://jx.xmflv.com/?url=",
+      "type": 0,
+      "ext": {
+        "flag": [
+          "qiyi",
+          "imgo",
+          "爱奇艺",
+          "奇艺",
+          "qq",
+          "qq 预告及花絮",
+          "腾讯",
+          "youku",
+          "优酷",
+          "pptv",
+          "PPTV",
+          "letv",
+          "乐视",
+          "leshi",
+          "mgtv",
+          "芒果",
+          "sohu",
+          "xigua",
+          "fun",
+          "风行"
+        ]
+      },
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "虾米2",
+      "url": "https://jx.xmflv.cc/?url=",
+      "type": 0,
+      "ext": {
+        "flag": [
+          "qiyi",
+          "imgo",
+          "爱奇艺",
+          "奇艺",
+          "qq",
+          "qq 预告及花絮",
+          "腾讯",
+          "youku",
+          "优酷",
+          "pptv",
+          "PPTV",
+          "letv",
+          "乐视",
+          "leshi",
+          "mgtv",
+          "芒果",
+          "sohu",
+          "xigua",
+          "fun",
+          "风行"
+        ]
+      },
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "云析",
+      "url": "https://jx.yparse.com/index.php?url=",
+      "type": 0,
+      "ext": {
+        "flag": [
+          "qiyi",
+          "imgo",
+          "爱奇艺",
+          "奇艺",
+          "qq",
+          "qq 预告及花絮",
+          "腾讯",
+          "youku",
+          "优酷",
+          "pptv",
+          "PPTV",
+          "letv",
+          "乐视",
+          "leshi",
+          "mgtv",
+          "芒果",
+          "sohu",
+          "xigua",
+          "fun",
+          "风行"
+        ]
+      },
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "红狐",
+      "url": "https://player.mrgaocloud.com/player/?url=",
+      "type": 0,
+      "ext": {
+        "flag": [
+          "qiyi",
+          "imgo",
+          "爱奇艺",
+          "奇艺",
+          "qq",
+          "qq 预告及花絮",
+          "腾讯",
+          "youku",
+          "优酷",
+          "pptv",
+          "PPTV",
+          "letv",
+          "乐视",
+          "leshi",
+          "mgtv",
+          "芒果",
+          "sohu",
+          "xigua",
+          "fun",
+          "风行"
+        ]
+      },
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    }
+  ],
+  "flags": [
+    "imgo",
+    "youku",
+    "qq",
+    "qq 预告及花絮",
+    "iqiyi",
+    "qiyi",
+    "fun",
+    "letv",
+    "leshi",
+    "sohu",
+    "tudou",
+    "xigua",
+    "cntv",
+    "1905",
+    "pptv",
+    "mgtv",
+    "wasu",
+    "bilibili",
+    "renrenmi"
+  ],
+  "lives": [
+    {
+      "group": "redirect",
+      "channels": [
+        {
+          "name": "稳定github直播",
+          "urls": [
+            "proxy://do=live&type=txt&ext=https://ghproxy.net/https://raw.githubusercontent.com/hjdhnx/hipy-sniffer/refs/heads/main/static/lives/lives.txt"
+          ]
+        },
+        {
+          "name": "华数2",
+          "urls": [
+            "proxy://do=live&type=txt&ext=http://127.0.0.1:9978/api/v1/file/drpy_dzlive/lives/华数2.m3u"
+          ]
+        },
+        {
+          "name": "杭州华数",
+          "urls": [
+            "proxy://do=live&type=txt&ext=http://127.0.0.1:9978/api/v1/file/drpy_dzlive/lives/杭州华数.m3u"
+          ]
+        },
+        {
+          "name": "云星日记直播",
+          "urls": [
+            "proxy://do=live&type=txt&ext=http://itvbox.cc/云星日记/Ipv4.txt"
+          ]
+        },
+        {
+          "name": "本地嗅探器直播",
+          "urls": [
+            "proxy://do=live&type=txt&ext=http://127.0.0.1:5708/ysp"
+          ]
+        }
+      ]
+    }
+  ],
+  "ads": [
+    "doubleclick.net",
+    "googlesyndication.com",
+    "google-analytics.com",
+    "googletagmanager.com",
+    "hm.baidu.com",
+    "pos.baidu.com",
+    "cpro.baidu.com",
+    "cbjs.baidu.com",
+    "bdstatic.com/bce",
+    "cnzz.com",
+    "umeng.com",
+    "umeng.co",
+    "mmstat.com",
+    "tanx.com",
+    "alimama.com",
+    "pay.qq.com/ad",
+    "adsmind",
+    "adservice",
+    "adserver",
+    "adsrv",
+    "adzone",
+    "adnxs",
+    "adcolony",
+    "applovin",
+    "unityads",
+    "vungle",
+    "chartboost",
+    "inmobi",
+    "mopub",
+    "startapp",
+    "ironsrc",
+    "smaato",
+    "miaozhen.com",
+    "admaster.com.cn",
+    "weimob.com/ad",
+    "gdt.qq.com",
+    "e.qq.com",
+    "pingfore.qq.com"
+  ],
+  "_comment": "拾光影视接口 · TVBox 配置。脚本走本站 /tvbox/ 目录（不依赖 jsDelivr），失效源与成人向源已剔除。"
+}

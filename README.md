@@ -13,21 +13,28 @@
 ├── data/
 │   ├── site.json      # 站名、slogan、上线时间、图床配置、分组与接口条目、页脚
 │   ├── quotes.json    # 一言文案池（123 条，[{text, from}]）
-│   └── tvbox.json     # TVBox 兜底配置（3 条）；完整版构建时生成
+│   └── tvbox.json     # 与 tvbox/config.json 同一份成品配置（由它同步过来）
+├── tvbox/             # TVBox 一体包：配置 + 线路脚本 + drpy2 + 爬虫 jar
+│   ├── config.json    # 成品配置（184 条线路，地址已写成本站绝对地址）
+│   ├── index.html     # 使用说明页（先弹免责声明，同意后才给地址）
+│   ├── js/            # 180 个 drpy 线路脚本
+│   ├── api/           # drpy2.min.js 与公共库（pako / jsencrypt / node-rsa / gbk …）
+│   ├── json/          # 线路用到的 json（live2cms / moli）
+│   └── jar/pg.jar     # 3 条 csp 线路的爬虫 jar（1.85MB）
 ├── functions/api/     # Pages Functions，按文件路径生成路由
 │   ├── wallpaper.js   # /api/wallpaper（302 随机图 / ?format=json）
 │   ├── quote.js       # /api/quote（纯文本 / ?withAuthor=1 / ?format=json）
 │   ├── hits.js        # /api/hits（页脚访问计数，走 KV；没绑 KV 就内存计数）
 │   ├── tvbox.js       # /api/tvbox（配置 / ?format=list / ?mode=repo）
-│   └── joke.js 等      # /api/joke、/api/humor、/api/tvbox-js（旧路径别名已全部删除）
+│   └── joke.js 等      # /api/joke、/api/humor
 ├── index.html         # 首页：三栏玻璃卡
 ├── endpoints.html     # 全部接口：左分类 + 右列表（搜索 + 分类筛选）
 ├── styles/            # tokens · layout · components · endpoints
 ├── js/app.js          # 渲染、复制、Toast、渐隐展开
 ├── logo/              # 拾光 logo 与 favicon（内联 SVG，2.6KB，改配色只动 rect 的 gradient）
-├── build.mjs          # 构建：静态产物 + 图片清单快照 + TVBox 配置生成
+├── build.mjs          # 构建：静态产物 + 图片清单快照 + 拷贝 tvbox/
 ├── scripts/
-│   ├── tvbox-source.mjs    # TVBox 配置取数与路径绝对化
+│   ├── tvbox-source.mjs    # 读 tvbox/config.json（不再联网生成）
 │   ├── preview-server.mjs  # 本地预览（静态 + 真跑函数）
 │   ├── make-preview.mjs    # 打包单文件预览页
 │   └── selftest.mjs        # 接口自测（不开浏览器）
@@ -84,7 +91,7 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 | 加一条接口 | `data/site.json` 的 `groups[].items` 加一项（`name`、`path`、`badge`、`id`） |
 | 接口变多、只让常用的上首页 | 给常用项加 `"pinned": true`，其余自动进「查看全部」 |
 | 加一句一言 | `data/quotes.json` 追加 `{ "text": "...", "from": "作者《出处》" }` |
-| 换 TVBox 线路来源 | 改 `scripts/tvbox-source.mjs` 顶部的源地址，重新构建即可 |
+| 加 / 换 TVBox 线路 | 编辑 `tvbox/config.json`，脚本丢进 `tvbox/js/`，再 `node build.mjs` |
 | 再加一个尺寸目录 | 图床建目录 → `image.dirs` 加 `"tablet": "平板"` → `site.json` 图片组加条目 |
 | 换 logo | 替换 `logo/logo.svg` 与 `logo/favicon.svg`（都是内联 SVG） |
 
@@ -106,9 +113,11 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 | `/api/humor` | 纯文本一句（93 条段子） |
 | `/api/humor?withFrom=1` | `段子 —— 出处` |
 | `/api/humor?format=json` | `{"code":200,"data":"…","from":"…","total":93}` |
-| `/api/tvbox` | TVBox 配置 JSON（内置 221 条 drpy 线路） |
+| `/api/tvbox` | TVBox 配置 JSON（内置 184 条线路，脚本自带） |
 | `/api/tvbox?format=list` | 线路数组 `[{name, api, type}]` |
 | `/api/tvbox?mode=repo` | 备用多仓地址 `{"urls":[…]}` |
+| `/tvbox/` | 使用说明页，先弹免责声明，同意后才显示配置地址 |
+| `/tvbox/config.json` | 同一份配置的静态地址（不经函数，缓存更狠） |
 | `/api/hits` | 站点访问计数 `{"total":123,"today":9,"date":"2026-12-21","persistent":true}` |
 | `/api/hits?hit=1` | 同上，先记一次访问再返回（页脚每次加载调一次） |
 | `/api/hits?plain=1` | 只返回累计次数的纯文本 |
@@ -119,16 +128,14 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 
 ## TVBox 内置线路怎么来的
 
-`/api/tvbox` 下发的配置由 `scripts/tvbox-source.mjs` 在**构建时**生成（`build.mjs` 会调它），仓库里 `data/tvbox.json` 只是一份 3 条的兜底：
+现在是**自带一体包**，不再从上游拉取：`/api/tvbox` 下发的是仓库里 `tvbox/config.json` 的内容，构建时只做一件事——把整个 `tvbox/` 目录拷进 `dist/`。
 
-1. 拉一份公开维护的 TVBox 配置（源地址写在脚本顶部，默认是高天流云的 js 版）；
-2. 只保留 **drpy 类** 线路，也就是 `api` 指向 `drpy2.min.js`、`ext` 指向一份 js 脚本的站点——这类线路自己解析、**不需要 spider jar**，也就不受"jar 下不下来"的影响；
-3. 把 `./lib/...`、`./js/...` 这类相对路径换成 jsDelivr 绝对地址，客户端直接就能取到脚本；
-4. 剔掉几个已知取不到的脚本，输出 221 条线路 + 2 条直播源 + 11 个解析。
+1. 配置里 184 条线路，其中 180 条走 `https://api.073877.xyz/tvbox/api/drpy2.min.js`，`ext` 指向本站 `tvbox/js/` 下的规则脚本；3 条 csp 线路靠 `tvbox/jar/pg.jar`；
+2. 所有路径都是本站绝对地址，客户端不需要再访问 jsDelivr；
+3. 源清单做过一轮体检：失效的、成人向的、网盘搜索类的一律剔除，保留的 184 条里有 176 条实测可用，8 条要运行时才定主机；
+4. 配置带 `notice` 免责声明与 38 条广告域名黑名单（`ads` 字段），客户端支持公告的话开屏就会弹。
 
-构建环境拉不到源时不会失败，直接用手写的那 3 条兜底，站照常起来。
-
-为什么不打包 jar：jsDelivr 会拒 `.jar`（403），其它常见 jar 域名又不通，把 jar 塞进自己仓库既占体积又容易过期；drpy 路线没有这个包袱。
+改线路：直接编辑 `tvbox/config.json`，再 `node build.mjs`。新增脚本就丢进 `tvbox/js/`，配置里按 `https://api.073877.xyz/tvbox/js/xxx.js` 引用。
 
 线路由第三方维护，**会失效**，这是这类接口的常态。失效换一条即可，或把 `/api/tvbox?mode=repo` 填进支持多仓的客户端。
 
