@@ -363,9 +363,14 @@ body {
     display: contents;
   }
 
-  .foot__left > span:first-child {
+  /* 页脚第一行现在是 .foot__row（版权 + 访问计数），手机上计数太长会挤，直接不显示 */
+  .foot__row {
     grid-column: 1;
     grid-row: 1;
+  }
+
+  .foot__hits {
+    display: none;
   }
 
   .foot__left > span:last-child {
