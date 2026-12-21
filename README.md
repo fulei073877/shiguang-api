@@ -117,7 +117,6 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 | `/api/tvbox?format=list` | 线路数组 `[{name, api, type}]` |
 | `/api/tvbox?mode=repo` | 备用多仓地址 `{"urls":[…]}` |
 | `/tvbox/config.json` | 同一份配置的静态地址（不经函数，缓存更狠） |
-| 首页 / 目录页的「TVBox 配置」条目 | 点一下先弹免责声明，同意后自动复制地址（会话内只弹一次） |
 | `/api/hits` | 站点访问计数 `{"total":123,"today":9,"date":"2026-12-21","persistent":true}` |
 | `/api/hits?hit=1` | 同上，先记一次访问再返回（页脚每次加载调一次） |
 | `/api/hits?plain=1` | 只返回累计次数的纯文本 |

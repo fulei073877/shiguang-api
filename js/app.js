@@ -248,73 +248,6 @@ async function copyText(text) {
   }
 }
 
-/* ---------- 免责声明弹窗：影视线路这类接口，点开先确认再用 ---------- */
-const DISCLAIMER_KEY = 'sg_tv_disclaimer_agreed_v1'
-const DISCLAIMER_ITEMS = [
-  ['内容来源', '本接口只做影视资源的索引与聚合，影片、剧集、直播均来自第三方公开网络，本站不存储、不制作、不上传、不传播任何视频文件。'],
-  ['使用范围', '仅供个人学习、技术研究与交流，观看后 24 小时内请自行删除，喜欢的内容请支持正版。'],
-  ['责任承担', '使用本接口产生的一切行为与后果由使用者承担，本站及维护者不承担任何责任。'],
-  ['合规提示', '请勿用于商业用途、二次分发或其他违法用途；所在地区不允许访问此类内容时，请立即停止使用。'],
-  ['侵权处理', '权利人认为索引内容侵权的，请联系维护者，核实后第一时间移除相关站点。'],
-]
-
-let dlgEl = null
-function disclaimerAgreed() {
-  try {
-    return sessionStorage.getItem(DISCLAIMER_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
-// 返回 Promise<boolean>：同意 true，拒绝 false
-function askDisclaimer() {
-  if (disclaimerAgreed()) return Promise.resolve(true)
-  if (!dlgEl) {
-    dlgEl = document.createElement('div')
-    dlgEl.className = 'dlg'
-    dlgEl.hidden = true
-    dlgEl.innerHTML = `
-      <div class="dlg__card" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
-        <h3 id="dlgTitle">免责声明</h3>
-        <div class="dlg__warn">影视线路来自第三方公开网络，请阅读后再使用</div>
-        <div class="dlg__body">
-          ${DISCLAIMER_ITEMS.map(([t, d]) => `<p><strong>${t}。</strong>${d}</p>`).join('')}
-          <p>点击「我已阅读并同意」即表示接受上述全部条款。</p>
-        </div>
-        <div class="dlg__foot">
-          <button class="dlg__btn" type="button" data-dlg="no">不同意</button>
-          <button class="dlg__btn dlg__btn--primary" type="button" data-dlg="yes">我已阅读并同意</button>
-        </div>
-      </div>`
-    document.body.appendChild(dlgEl)
-  }
-  dlgEl.hidden = false
-  return new Promise((resolve) => {
-    const done = (ok) => {
-      dlgEl.hidden = true
-      dlgEl.removeEventListener('click', onClick)
-      document.removeEventListener('keydown', onKey)
-      if (ok) {
-        try {
-          sessionStorage.setItem(DISCLAIMER_KEY, '1')
-        } catch {}
-      }
-      resolve(ok)
-    }
-    const onClick = (e) => {
-      if (e.target === dlgEl) return done(false)
-      const btn = e.target.closest('[data-dlg]')
-      if (btn) done(btn.dataset.dlg === 'yes')
-    }
-    const onKey = (e) => {
-      if (e.key === 'Escape') done(false)
-    }
-    dlgEl.addEventListener('click', onClick)
-    document.addEventListener('keydown', onKey)
-  })
-}
-
 /* ---------- 复制一条 ---------- */
 async function copyItem(item, row) {
   const url = toUrl(item)
@@ -352,11 +285,7 @@ function buildRow(item, group) {
       <code class="ep__path" title="${esc(toUrl(item))}">${esc(displayPath(item))}</code>
     </span>
     <span class="ep__copy" data-copy>${COPY_ICON}</span>`
-  // 标了 confirm: 'disclaimer' 的接口（影视线路）先弹免责声明，同意后才复制
-  row.addEventListener('click', async () => {
-    if (item.confirm === 'disclaimer' && !(await askDisclaimer())) return
-    copyItem(item, row)
-  })
+  row.addEventListener('click', () => copyItem(item, row))
   return row
 }
 
@@ -670,11 +599,7 @@ function buildRow(item, group) {
     '<span class="row__path">' + esc(item.path || '') + '</span>' +
     '<span class="row__badge">' + esc(item.badge || 'GET') + '</span>' +
     '<span class="row__copy" data-copy>' + COPY_ICON + '</span>'
-  // 标了 confirm: 'disclaimer' 的接口（影视线路）先弹免责声明，同意后才复制
-  btn.addEventListener('click', async () => {
-    if (item.confirm === 'disclaimer' && !(await askDisclaimer())) return
-    copyItem(item, btn)
-  })
+  btn.addEventListener('click', () => copyItem(item, btn))
   return btn
 }
 

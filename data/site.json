@@ -155,8 +155,7 @@
           "name": "TVBox 配置",
           "path": "/api/tvbox",
           "badge": "JSON",
-          "pinned": true,
-          "confirm": "disclaimer"
+          "pinned": true
         },
         {
           "id": "moontv-sub",
@@ -175,7 +174,7 @@
       ],
       "tip": {
         "label": "怎么用",
-        "text": "TVBox / 影视仓：设置 → 配置地址，粘贴第一条（点一下会先弹免责声明，同意后自动复制）。线路脚本与爬虫都在本站 /tvbox/ 下，不依赖 jsDelivr；失效源、成人向源、网盘搜索类已剔除。MoonTV / LunaTV v2：管理员设置 → 配置文件 → 配置订阅，填第二条（Base58）；离线配置用第三条。"
+        "text": "TVBox / 影视仓：设置 → 配置地址，粘贴第一条。线路脚本与爬虫都在本站 /tvbox/ 下，不依赖 jsDelivr；失效源、成人向源、网盘搜索类已剔除。MoonTV / LunaTV v2：管理员设置 → 配置文件 → 配置订阅，填第二条（Base58）；离线配置或挂载文件用第三条。"
       }
     },
     {
