@@ -325,6 +325,7 @@ function buildRow(item, group) {
     .filter(Boolean)
     .join(' ')
     .toLowerCase()
+  if (item.sub) btn.dataset.sub = item.sub
   btn.innerHTML =
     '<span class="row__name">' + esc(item.name) + '</span>' +
     '<span class="row__path">' + esc(item.path || '') + '</span>' +
@@ -356,8 +357,7 @@ function renderHome(root, groups) {
     head.innerHTML =
       '<span class="apigroup__icon">' + (ICONS[g.icon] || ICONS.link || ICONS.image) + '</span>' +
       '<span class="apigroup__title">' + esc(g.title) + '</span>' +
-      '<span class="apigroup__desc">' + esc(g.desc || '') + '</span>' +
-      '<span class="apigroup__count">' + items.length + ' 条</span>'
+      '<span class="apigroup__desc">' + esc(g.desc || '') + '</span>'
     box.appendChild(head)
 
     const rows = document.createElement('div')
@@ -376,24 +376,60 @@ function renderHome(root, groups) {
 
   // 横向分类条：全部 + 每个分组，手机可以横向滑动
   const catBar = $('#homeCats')
+  const subBar = $('#homeSubs')
   let active = 'all'
+  let subActive = 'all'
   if (catBar) {
     catBar.innerHTML = ''
-    const addCat = (id, title, icon, count) => {
+    const addCat = (id, title, icon) => {
       const b = document.createElement('button')
       b.type = 'button'
       b.className = 'cat'
       b.dataset.cat = id
-      b.innerHTML = icon + '<span>' + esc(title) + '</span><em class="cat__count">' + count + '</em>'
+      b.innerHTML = icon + '<span>' + esc(title) + '</span>'
       b.addEventListener('click', () => {
+        if (active !== id) subActive = 'all'
         active = id
         paint()
       })
       catBar.appendChild(b)
     }
-    const total = groups.reduce((n, g) => n + (g.items || []).length, 0)
-    addCat('all', '全部', ICON_CAT_ALL, total)
-    groups.forEach((g) => addCat(g.id, g.title, ICONS[g.icon] || ICONS.link, (g.items || []).length))
+    addCat('all', '全部', ICON_CAT_ALL)
+    groups.forEach((g) => addCat(g.id, g.title, ICONS[g.icon] || ICONS.link))
+  }
+
+  // 下级分类：只在选中某个分类、且该分组配了 subs 时出现
+  const groupOf = (id) => groups.find((g) => g.id === id)
+  const paintSubs = () => {
+    if (!subBar) return
+    const g = active === 'all' ? null : groupOf(active)
+    const subs = (g && g.subs) || []
+    if (!subs.length) {
+      subBar.hidden = true
+      subBar.innerHTML = ''
+      subActive = 'all'
+      return
+    }
+    if (subActive !== 'all' && !subs.includes(subActive)) subActive = 'all'
+    subBar.hidden = false
+    subBar.innerHTML = ['all']
+      .concat(subs)
+      .map(
+        (s) =>
+          '<button type="button" class="cat cat--sub' +
+          (s === subActive ? ' is-active' : '') +
+          '" data-sub="' + esc(s) + '"><span>' + esc(s === 'all' ? '全部' : s) + '</span></button>'
+      )
+      .join('')
+  }
+  if (subBar && !subBar.dataset.bound) {
+    subBar.dataset.bound = '1'
+    subBar.addEventListener('click', (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('.cat') : null
+      if (!b || !subBar.contains(b)) return
+      subActive = b.dataset.sub || 'all'
+      paint()
+    })
   }
 
   const input = $('#homeSearch')
@@ -403,14 +439,17 @@ function renderHome(root, groups) {
   tip.hidden = true
   root.appendChild(tip)
 
-  // 一处筛选逻辑：没输入关键词时按分类过滤，一输入就跨分类搜（分类条临时高亮「全部」）
+  // 一处筛选逻辑：没输入关键词时按分类（+下级分类）过滤，一输入就跨分类搜（分类条临时高亮「全部」）
   const paint = () => {
     const kw = input ? input.value.trim().toLowerCase() : ''
+    if (kw) subActive = 'all'
+    paintSubs()
+    const useSub = !kw && subActive !== 'all' ? subActive : ''
     let hits = 0
     sections.forEach((sec) => {
       let shown = 0
       sec.rows.forEach((row) => {
-        const ok = !kw || row.dataset.search.includes(kw)
+        const ok = (!kw || row.dataset.search.includes(kw)) && (!useSub || row.dataset.sub === useSub)
         row.hidden = !ok
         if (ok) shown += 1
       })

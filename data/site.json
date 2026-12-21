@@ -33,11 +33,16 @@
       "icon": "image",
       "title": "图片壁纸",
       "desc": "按设备自动给 PC / 手机壁纸，直出或 JSON",
+      "subs": [
+        "直出",
+        "JSON"
+      ],
       "preview": "/api/wallpaper",
       "items": [
         {
           "id": "wallpaper",
           "name": "随机壁纸 · 自动适配",
+          "sub": "直出",
           "path": "/api/wallpaper",
           "badge": "302",
           "pinned": true
@@ -45,6 +50,7 @@
         {
           "id": "wallpaper-pc",
           "name": "随机壁纸 · PC",
+          "sub": "直出",
           "path": "/api/wallpaper?type=pc",
           "badge": "302",
           "pinned": true
@@ -52,6 +58,7 @@
         {
           "id": "wallpaper-phone",
           "name": "随机壁纸 · 手机",
+          "sub": "直出",
           "path": "/api/wallpaper?type=phone",
           "badge": "302",
           "pinned": true
@@ -59,6 +66,7 @@
         {
           "id": "wallpaper-json",
           "name": "壁纸 JSON",
+          "sub": "JSON",
           "path": "/api/wallpaper?format=json",
           "badge": "JSON",
           "pinned": true
@@ -66,6 +74,7 @@
         {
           "id": "wallpaper-phone-json",
           "name": "手机壁纸 JSON",
+          "sub": "JSON",
           "path": "/api/wallpaper?format=json&type=phone",
           "badge": "JSON",
           "pinned": true
@@ -77,11 +86,17 @@
       "icon": "quote",
       "title": "一言文案",
       "desc": "名言 + 摘录 + 段子合并 2211 条，正文一行、出处贴右换行",
+      "subs": [
+        "一言",
+        "摘录",
+        "段子"
+      ],
       "widget": "quote",
       "items": [
         {
           "id": "quote-text",
           "name": "随机一言（全部内容）",
+          "sub": "一言",
           "path": "/api/quote",
           "badge": "TXT",
           "pinned": true
@@ -89,6 +104,7 @@
         {
           "id": "joke-text",
           "name": "随机摘录",
+          "sub": "摘录",
           "path": "/api/joke",
           "badge": "TXT",
           "pinned": true
@@ -96,6 +112,7 @@
         {
           "id": "humor-text",
           "name": "随机段子",
+          "sub": "段子",
           "path": "/api/humor",
           "badge": "TXT",
           "pinned": true
@@ -103,6 +120,7 @@
         {
           "id": "quote-author",
           "name": "一言 · 只要正文",
+          "sub": "一言",
           "path": "/api/quote?plain=1",
           "badge": "TXT",
           "pinned": true
@@ -110,6 +128,7 @@
         {
           "id": "quote-json",
           "name": "一言 JSON",
+          "sub": "一言",
           "path": "/api/quote?format=json",
           "badge": "JSON",
           "pinned": true
@@ -117,6 +136,7 @@
         {
           "id": "joke-from",
           "name": "摘录 · 只要正文",
+          "sub": "摘录",
           "path": "/api/joke?plain=1",
           "badge": "TXT",
           "pinned": true
@@ -124,6 +144,7 @@
         {
           "id": "joke-json",
           "name": "摘录 JSON",
+          "sub": "摘录",
           "path": "/api/joke?format=json",
           "badge": "JSON",
           "pinned": true
@@ -131,6 +152,7 @@
         {
           "id": "humor-from",
           "name": "段子 · 只要正文",
+          "sub": "段子",
           "path": "/api/humor?plain=1",
           "badge": "TXT",
           "pinned": true
@@ -138,6 +160,7 @@
         {
           "id": "humor-json",
           "name": "段子 JSON",
+          "sub": "段子",
           "path": "/api/humor?format=json",
           "badge": "JSON",
           "pinned": true
@@ -149,10 +172,16 @@
       "icon": "play",
       "title": "影视线路",
       "desc": "TVBox 184 条线路 + 自动更新的直播源 + MoonTV 订阅",
+      "subs": [
+        "TVBox",
+        "直播源",
+        "MoonTV"
+      ],
       "items": [
         {
           "id": "tvbox-config",
           "name": "TVBox 配置",
+          "sub": "TVBox",
           "path": "/api/tvbox",
           "badge": "JSON",
           "pinned": true
@@ -160,6 +189,7 @@
         {
           "id": "iptv-m3u",
           "name": "聚合直播源 · M3U",
+          "sub": "直播源",
           "path": "/api/iptv",
           "badge": "M3U",
           "pinned": true
@@ -167,6 +197,7 @@
         {
           "id": "iptv-txt",
           "name": "聚合直播源 · TXT",
+          "sub": "直播源",
           "path": "/api/iptv?format=txt",
           "badge": "TXT",
           "pinned": true
@@ -174,6 +205,7 @@
         {
           "id": "moontv-sub",
           "name": "MoonTV 订阅",
+          "sub": "MoonTV",
           "path": "/moontv.txt",
           "badge": "TXT",
           "pinned": true
@@ -189,10 +221,16 @@
       "icon": "link",
       "title": "外联接口",
       "desc": "别家免费公开的接口，挑几个稳的收录；地址里的域名就是出处",
+      "subs": [
+        "文案",
+        "图片",
+        "天气"
+      ],
       "items": [
         {
           "id": "ext-hitokoto",
           "name": "一言 · Hitokoto",
+          "sub": "文案",
           "url": "https://v1.hitokoto.cn/?encode=text",
           "badge": "TXT",
           "pinned": true
@@ -200,6 +238,7 @@
         {
           "id": "ext-jinrishici",
           "name": "今日诗词",
+          "sub": "文案",
           "url": "https://v1.jinrishici.com/all.json",
           "badge": "JSON",
           "pinned": true
@@ -207,6 +246,7 @@
         {
           "id": "ext-bing",
           "name": "必应每日一图",
+          "sub": "图片",
           "url": "https://cn.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1&mkt=zh-CN",
           "badge": "JSON",
           "pinned": true
@@ -214,6 +254,7 @@
         {
           "id": "ext-cat",
           "name": "随机猫图",
+          "sub": "图片",
           "url": "https://api.thecatapi.com/v1/images/search",
           "badge": "JSON",
           "pinned": true
@@ -221,6 +262,7 @@
         {
           "id": "ext-dog",
           "name": "随机狗狗图",
+          "sub": "图片",
           "url": "https://dog.ceo/api/breeds/image/random",
           "badge": "JSON",
           "pinned": true
@@ -228,6 +270,7 @@
         {
           "id": "ext-weather",
           "name": "天气 · wttr.in",
+          "sub": "天气",
           "url": "https://wttr.in/Tianjin?format=3",
           "badge": "TXT",
           "pinned": true
