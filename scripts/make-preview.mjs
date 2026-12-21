@@ -52,15 +52,17 @@ const navSearch = `    <div class="nav__search">
 `
 
 let body = read('index.html').split('<body>')[1].split('</body>')[0]
+// 先合并两个 main（此时还没替换 logo / 链接，才能和 home.raw 精确匹配），再统一替换资源
 body = body
+  .replace(home.raw, `${home.tagged}\n\n${api.tagged}`)
   .replace(/<script src="\/js\/app\.js" defer><\/script>/, '')
   .replaceAll('/logo/logo-512.png', logoSrc)
   .replaceAll('/logo/favicon-32.png', favSrc)
   .replaceAll('/logo/logo.svg', logoSrc)
   .replaceAll('/logo/favicon.svg', favSrc)
-  .replace('href="/endpoints.html"', 'href="#/all"')
+  .replaceAll('href="/endpoints.html"', 'href="#/all"')
   .replace('<nav class="nav__links">', `${navSearch}    <nav class="nav__links">`)
-  .replace(home.raw, `${home.tagged}\n\n${api.tagged}`)
+  .replace('<nav class="nav__links">', '<nav class="nav__links"><a href="#/all" id="previewSwitch">全部接口</a>')
 
 // ---- mock：把函数接口换成本地数据，静态托管也能看到真实观感 ----
 const mock = `
@@ -91,7 +93,7 @@ const previewRoute = async () => {
   const api = document.getElementById('mainApi')
   if (home) home.hidden = isAll
   if (api) api.hidden = !isAll
-  const link = document.querySelector('.nav__links a')
+  const link = document.getElementById('previewSwitch')
   if (link) {
     link.textContent = isAll ? '返回首页' : '全部接口'
     link.href = isAll ? '#/' : '#/all'
@@ -104,6 +106,16 @@ const previewRoute = async () => {
   const groupBtn = document.querySelector('.side__item[data-group="' + wantGroup + '"]')
   if (groupBtn) groupBtn.click()
 }
+// 页脚里的「全部接口」是运行时渲染的，改成 hash 路由而不是跳真页面
+document.addEventListener('click', (e) => {
+  const a = e.target && e.target.closest ? e.target.closest('.foot__links a') : null
+  if (!a) return
+  const href = a.getAttribute('href') || ''
+  if (href === '/endpoints.html' || href === '/') {
+    e.preventDefault()
+    location.hash = href === '/' ? '#/' : '#/all'
+  }
+})
 window.addEventListener('hashchange', previewRoute)
 if (location.hash) previewRoute()
 `
@@ -118,6 +130,8 @@ const html = `<!DOCTYPE html>
 <link rel="icon" href="${favSrc}" sizes="32x32">
 <style>
 ${css}
+/* 预览页在同一份文档里切换两个 main，hidden 必须真的隐藏 */
+[hidden] { display: none !important; }
 </style>
 </head>
 <body>

@@ -365,7 +365,7 @@ function buildSkeleton() {
 
 /* ---------- 启动 ---------- */
 async function boot() {
-  const piles = $('#piles')
+  const apilist = $('#apilist')
 
   let site = DEFAULT_SITE
   let failed = false
@@ -413,8 +413,8 @@ async function boot() {
     return
   }
 
-  if (!piles) return
-  renderHome(piles, groups)
+  if (!apilist) return
+  renderHome(apilist, groups)
 
   // 深链：#ep-wallpaper-json → 定位并高亮
   const hash = decodeURIComponent(location.hash.replace('#', ''))
@@ -428,18 +428,23 @@ async function boot() {
   }
 }
 
-/* ---------- 首页：三组接口胶囊，点一下复制 ---------- */
-function buildPile(item) {
+/* ---------- 首页：搜索 + 按分类的全量清单，点一行复制 ---------- */
+function buildRow(item, group) {
   const btn = document.createElement('button')
   btn.type = 'button'
-  btn.className = 'pile'
-  if (item.id) btn.id = `ep-${item.id}`
-  btn.setAttribute('aria-label', `复制 ${item.name || '接口'} 链接`)
+  btn.className = 'row'
+  if (item.id) btn.id = 'ep-' + item.id
+  btn.setAttribute('aria-label', '复制 ' + (item.name || '接口') + ' 链接')
   btn.title = toUrl(item)
-  btn.innerHTML = `
-    <span class="pile__name">${esc(item.name)}</span>
-    <span class="pile__badge">${esc(item.badge || 'GET')}</span>
-    <span class="pile__copy" data-copy>${COPY_ICON}</span>`
+  btn.dataset.search = [item.name, item.path, item.badge, group && group.title]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase()
+  btn.innerHTML =
+    '<span class="row__name">' + esc(item.name) + '</span>' +
+    '<span class="row__path">' + esc(item.path || '') + '</span>' +
+    '<span class="row__badge">' + esc(item.badge || 'GET') + '</span>' +
+    '<span class="row__copy" data-copy>' + COPY_ICON + '</span>'
   btn.addEventListener('click', () => copyItem(item, btn))
   return btn
 }
@@ -454,27 +459,55 @@ function renderHome(root, groups) {
   groups.forEach((g) => {
     const items = g.items || []
     const box = document.createElement('section')
-    box.className = 'piles__group'
-    box.id = `group-${g.id}`
+    box.className = 'apigroup'
+    box.id = 'group-' + g.id
 
-    const label = document.createElement('div')
-    label.className = 'piles__label'
-    label.innerHTML = `<span>${esc(g.title)}</span><em>${items.length}</em>`
-    box.appendChild(label)
+    const head = document.createElement('div')
+    head.className = 'apigroup__head'
+    head.innerHTML =
+      '<span class="apigroup__icon">' + (ICONS[g.icon] || ICONS.link || ICONS.image) + '</span>' +
+      '<span class="apigroup__title">' + esc(g.title) + '</span>' +
+      '<span class="apigroup__desc">' + esc(g.desc || '') + '</span>' +
+      '<span class="apigroup__count">' + items.length + ' 条</span>'
+    box.appendChild(head)
 
-    const list = document.createElement('div')
-    list.className = 'piles__list'
-    items.forEach((it) => list.appendChild(buildPile(it)))
-    box.appendChild(list)
+    const rows = document.createElement('div')
+    rows.className = 'apigroup__rows'
+    items.forEach((it) => rows.appendChild(buildRow(it, g)))
+    box.appendChild(rows)
     root.appendChild(box)
   })
 
-  // 首屏统计：接口数 / 分类数
   const meta = $('#heroMeta')
   if (meta) {
     const total = groups.reduce((n, g) => n + (g.items || []).length, 0)
-    meta.textContent = `${total} 个接口 · ${groups.length} 类 · 全部免费，点一下复制`
+    meta.textContent = total + ' 个接口 · ' + groups.length + ' 类 · 全部免费，点一行复制'
   }
+
+  const input = $('#homeSearch')
+  if (!input) return
+  const sections = Array.from(root.querySelectorAll('.apigroup'))
+  const tip = document.createElement('div')
+  tip.className = 'apilist__tip'
+  tip.textContent = '没有匹配的接口'
+  tip.hidden = true
+  root.appendChild(tip)
+
+  input.addEventListener('input', () => {
+    const kw = input.value.trim().toLowerCase()
+    let hits = 0
+    sections.forEach((sec) => {
+      let shown = 0
+      sec.querySelectorAll('.row').forEach((row) => {
+        const ok = !kw || row.dataset.search.includes(kw)
+        row.hidden = !ok
+        if (ok) shown += 1
+      })
+      sec.hidden = shown === 0
+      hits += shown
+    })
+    tip.hidden = hits > 0
+  })
 }
 
 /* ---------- 全部接口页：左侧分类 + 右侧列表 ---------- */

@@ -29,8 +29,8 @@
       <span id="brandName">拾光接口</span>
     </a>
     <nav class="nav__links">
-      <a href="/endpoints.html">全部接口</a>
       <a href="https://blog.073877.xyz" target="_blank" rel="noopener">博客</a>
+      <a href="https://img.073877.xyz" target="_blank" rel="noopener">图床</a>
     </nav>
   </header>
 
@@ -50,15 +50,19 @@
 
     <div class="banner" id="banner">配置没读出来，当前显示的是内置默认接口</div>
 
-    <!-- 接口胶囊：三组平铺，点一下复制 -->
-    <div class="piles" id="piles">
-      <div class="piles__group" aria-hidden="true">
-        <div class="piles__label"><span>读取中</span></div>
-        <div class="piles__list">
-          <span class="skeleton" style="width:132px;height:40px;border-radius:999px"></span>
-          <span class="skeleton" style="width:150px;height:40px;border-radius:999px"></span>
-          <span class="skeleton" style="width:120px;height:40px;border-radius:999px"></span>
-        </div>
+    <!-- 搜索：边输边筛下面三个分组的接口 -->
+    <div class="searcher">
+      <label class="searcher__box" for="homeSearch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input id="homeSearch" type="search" placeholder="搜索接口名称或路径" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+
+    <!-- 分类清单：一行一条，点一行复制 -->
+    <div class="apilist" id="apilist">
+      <div class="apigroup">
+        <div class="apigroup__head"><span class="apigroup__icon"></span><span class="apigroup__title">读取中…</span></div>
+        <div class="apigroup__rows"><span class="skeleton" style="display:block;height:44px;border-radius:10px;margin:8px"></span></div>
       </div>
     </div>
   </main>
