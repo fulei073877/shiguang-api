@@ -17,6 +17,7 @@
 ├── functions/api/     # Pages Functions，按文件路径生成路由
 │   ├── wallpaper.js   # /api/wallpaper（302 随机图 / ?format=json）
 │   ├── quote.js       # /api/quote（纯文本 / ?withAuthor=1 / ?format=json）
+│   ├── hits.js        # /api/hits（页脚访问计数，走 KV；没绑 KV 就内存计数）
 │   ├── tvbox.js       # /api/tvbox（配置 / ?format=list / ?mode=repo）
 │   └── joke.js 等      # /api/joke、/api/humor、/api/tvbox-js（旧路径别名已全部删除）
 ├── index.html         # 首页：三栏玻璃卡
@@ -108,6 +109,9 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 | `/api/tvbox` | TVBox 配置 JSON（内置 221 条 drpy 线路） |
 | `/api/tvbox?format=list` | 线路数组 `[{name, api, type}]` |
 | `/api/tvbox?mode=repo` | 备用多仓地址 `{"urls":[…]}` |
+| `/api/hits` | 站点访问计数 `{"total":123,"today":9,"date":"2026-12-21","persistent":true}` |
+| `/api/hits?hit=1` | 同上，先记一次访问再返回（页脚每次加载调一次） |
+| `/api/hits?plain=1` | 只返回累计次数的纯文本 |
 
 旧路径别名已全部删除，现在只保留上表这些新路径；访问已下线的旧地址会直接 404。
 

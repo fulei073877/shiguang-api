@@ -178,36 +178,57 @@
       }
     },
     {
-      "id": "tvbox-tools",
-      "icon": "play",
-      "title": "线路工具",
-      "desc": "线路清单、备用多仓、MoonTV 源站实时状态",
+      "id": "external",
+      "icon": "link",
+      "title": "外联接口",
+      "desc": "别家免费公开的接口，挑几个稳的收录；地址里的域名就是出处",
       "items": [
         {
-          "id": "tvbox-list",
-          "name": "线路列表",
-          "path": "/api/tvbox?format=list",
+          "id": "ext-hitokoto",
+          "name": "一言 · Hitokoto",
+          "url": "https://v1.hitokoto.cn/?encode=text",
+          "badge": "TXT",
+          "pinned": true
+        },
+        {
+          "id": "ext-jinrishici",
+          "name": "今日诗词",
+          "url": "https://v1.jinrishici.com/all.json",
           "badge": "JSON",
           "pinned": true
         },
         {
-          "id": "tvbox-repo",
-          "name": "备用多仓地址",
-          "path": "/api/tvbox?mode=repo",
+          "id": "ext-bing",
+          "name": "必应每日一图",
+          "url": "https://cn.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1&mkt=zh-CN",
           "badge": "JSON",
           "pinned": true
         },
         {
-          "id": "moontv-check",
-          "name": "源站状态",
-          "path": "/status.html",
-          "badge": "页面",
+          "id": "ext-cat",
+          "name": "随机猫图",
+          "url": "https://api.thecatapi.com/v1/images/search",
+          "badge": "JSON",
+          "pinned": true
+        },
+        {
+          "id": "ext-dog",
+          "name": "随机狗狗图",
+          "url": "https://dog.ceo/api/breeds/image/random",
+          "badge": "JSON",
+          "pinned": true
+        },
+        {
+          "id": "ext-weather",
+          "name": "天气 · wttr.in",
+          "url": "https://wttr.in/Tianjin?format=3",
+          "badge": "TXT",
           "pinned": true
         }
       ],
       "tip": {
-        "label": "什么时候用",
-        "text": "线路列表看全部 221 条的名字和类型；某条 TVBox 线路失效就换备用多仓；MoonTV 里搜不到片时打开源站状态页，一眼看出是哪个站挂了。"
+        "label": "出处与用法",
+        "text": "这几条都是对方公开提供的服务，本站只做收录、不中转，地址里的域名就是出处（hitokoto.cn / jinrishici.com / bing.com / thecatapi.com / dog.ceo / wttr.in）。点一行复制整条地址，直接粘到浏览器或代码里用；哪天某条挂了，删掉这一条即可。"
       }
     }
   ],

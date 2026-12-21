@@ -19,6 +19,7 @@ const routes = {
   '/api/humor': '../functions/api/humor.js',
   '/api/tvbox': '../functions/api/tvbox.js',
   '/api/tvbox-js': '../functions/api/tvbox-js.js',
+  '/api/hits': '../functions/api/hits.js',
 }
 
 const MIME = {

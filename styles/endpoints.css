@@ -243,8 +243,8 @@ body[data-page="endpoints"] .nav__search {
   background: linear-gradient(135deg, #22c3d6, #5b8bff);
 }
 
-.api-row[data-group="tvbox-tools"] .api-row__icon {
-  background: linear-gradient(135deg, #22c3d6, #5b8bff);
+.api-row[data-group="external"] .api-row__icon {
+  background: linear-gradient(135deg, #34d399, #22c3d6);
 }
 
 .api-row__main {

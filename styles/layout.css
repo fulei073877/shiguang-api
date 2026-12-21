@@ -247,6 +247,23 @@ body {
   gap: 3px;
 }
 
+.foot__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 访问计数：与说明同色，空的时候不占位 */
+.foot__hits {
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.foot__hits:empty {
+  display: none;
+}
+
 .foot__links {
   display: flex;
   gap: 14px;
