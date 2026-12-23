@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-22T23:47:08.191Z",
- "total": 528,
+ "updated": "2026-12-23T23:42:21.989Z",
+ "total": 517,
  "sources": [
   "Guovin",
   "vbskycn",
@@ -10,7 +10,7 @@
  "groups": [
   {
    "name": "央视频道",
-   "count": 75,
+   "count": 72,
    "channels": [
     {
      "name": "CCTV-1",
@@ -279,18 +279,6 @@
     {
      "name": "兵器科技",
      "url": "https://live.264788.xyz/channel/bingqikeji?streamid=6fc55a0966bdad1e1cdf39a4d37dd776&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk"
-    },
-    {
-     "name": "CCTV5",
-     "url": "http://gmxw.7766.org:808/hls/93/index.m3u8"
-    },
-    {
-     "name": "CCTV8",
-     "url": "http://gmxw.7766.org:808/hls/96/index.m3u8"
-    },
-    {
-     "name": "CCTV12",
-     "url": "http://124.165.251.82:85/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0"
     },
     {
      "name": "CCTV13",
@@ -606,7 +594,7 @@
   },
   {
    "name": "地方频道",
-   "count": 85,
+   "count": 77,
    "channels": [
     {
      "name": "万荣综合",
@@ -661,32 +649,12 @@
      "url": "http://tvfile.jjrm.org.cn/nmip-media/channellive/channel106282/playlist.m3u8?zsicd"
     },
     {
-     "name": "安徽导视",
-     "url": "http://dspdhls.appcoo.com:8888/live/dspd/index.m3u8"
-    },
-    {
      "name": "常熟民生",
      "url": "http://3gvod.zjgonline.com.cn:1935/live/_definst_/shehuishenghuo_app/chunklist.m3u8"
     },
     {
      "name": "广州新闻",
      "url": "http://tencentplay.gztv.com/live/xinwen.m3u8?txSecret=d2c2db0b598c02ec1b5623728434d367&txTime=18d57929bd3"
-    },
-    {
-     "name": "延边2",
-     "url": "http://stream5.jlntv.cn/wq/playlist.m3u8"
-    },
-    {
-     "name": "德惠综合",
-     "url": "http://stream11.jlntv.cn/dehuitv/sd/live.m3u8"
-    },
-    {
-     "name": "敦化一套",
-     "url": "http://stream8.jlntv.cn/dhtv/playlist.m3u8"
-    },
-    {
-     "name": "普陀电视台",
-     "url": "https://l.cztvcloud.com/channels/lantian/SXputuo1/720p.m3u8"
     },
     {
      "name": "朝天综合",
@@ -703,10 +671,6 @@
     {
      "name": "汪清综合",
      "url": "http://stream5.jlntv.cn/wq/sd/live.m3u8"
-    },
-    {
-     "name": "津南一套",
-     "url": "http://play.jinnantv.top/live/JNTV1.m3u8?ztianjd"
     },
     {
      "name": "浙江留学",
@@ -741,10 +705,6 @@
      "url": "http://stream5.jlntv.cn/hn/sd/live.m3u8"
     },
     {
-     "name": "邢台生活",
-     "url": "https://jwcdnqx.hebyun.com.cn/live/xtcsshpd/1500k/tzwj_video.m3u8"
-    },
-    {
      "name": "金川乡村",
      "url": "http://live.jinchuanrmt.com:90/live/jcxc.m3u8?zsicd"
     },
@@ -759,10 +719,6 @@
     {
      "name": "长子综合",
      "url": "https://www.wxhcgbds.com:8081/channelTv/WXTV_1.m3u8?zshanxd"
-    },
-    {
-     "name": "长影频道",
-     "url": "http://tpc.x3322.net:9901/tsfile/live/1010_1.m3u8"
     },
     {
      "name": "长白山电视台",
@@ -1207,10 +1163,6 @@
      "url": "https://live.metshop.top/huya/29982675"
     },
     {
-     "name": "周星驰电影",
-     "url": "https://live.metshop.top/huya/11342412"
-    },
-    {
      "name": "大唐双龙传",
      "url": "https://live.metshop.top/huya/29465850"
     },
@@ -1367,10 +1319,6 @@
      "url": "http://live.metshop.top/huya/21059587?cdn=alicdn"
     },
     {
-     "name": "电影贺岁",
-     "url": "http://live.metshop.top/huya/11601971?cdn=alicdn"
-    },
-    {
      "name": "电影高分动作",
      "url": "http://live.metshop.top/huya/11352884?cdn=alicdn"
     },
@@ -1421,10 +1369,6 @@
     {
      "name": "黄渤电影",
      "url": "https://live.metshop.top/huya/11352876"
-    },
-    {
-     "name": "CGTN纪录",
-     "url": "https://0472.org/hls/cgtnd.m3u8"
     },
     {
      "name": "东丰",
@@ -1487,20 +1431,8 @@
      "url": "http://stream5.jlntv.cn/hn/sd/live.m3u8?zjild"
     },
     {
-     "name": "通化县",
-     "url": "http://stream5.jlntv.cn/thx/sd/live.m3u8?zjild"
-    },
-    {
-     "name": "靖宇",
-     "url": "http://stream8.jlntv.cn/jytv/sd/live.m3u8?zjild"
-    },
-    {
      "name": "龙井",
      "url": "http://stream8.jlntv.cn/ljtv/sd/live.m3u8?zjild"
-    },
-    {
-     "name": "AMC音乐",
-     "url": "https://AMChls.wns.live/hls/stream.m3u8"
     },
     {
      "name": "音乐石榴「音乐」",
@@ -1553,6 +1485,30 @@
     {
      "name": "美剧「解说」",
      "url": "https://cdn.ttvb.eu.org/huya/20488841"
+    },
+    {
+     "name": "七龙珠「解说」",
+     "url": "https://cdn.ttvb.eu.org/huya/25650806"
+    },
+    {
+     "name": "止戈电影「解说」",
+     "url": "https://cdn.ttvb.eu.org/huya/19863777"
+    },
+    {
+     "name": "挨饿德•1「其他」",
+     "url": "https://cdn.ttvb.eu.org/huya/20985858"
+    },
+    {
+     "name": "挨饿德•2「其他」",
+     "url": "https://cdn.ttvb.eu.org/huya/17693860"
+    },
+    {
+     "name": "互扇巴掌大赛「其他」",
+     "url": "https://cdn.ttvb.eu.org/huya/20072873"
+    },
+    {
+     "name": "荒野求生「其他」",
+     "url": "https://cdn.ttvb.eu.org/huya/593667"
     }
    ]
   },
