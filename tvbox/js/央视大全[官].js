@@ -32,16 +32,11 @@ var rule = {
     play_parse:true,
     
     lazy: $js.toString(() => {
-    let id = input.split("|")[0];
-    let k4 = input.split("|")[1];
-    let fc = input.split("|")[2];
-if (k4 === '7' && fc!== '体育'){
-        input = 'https://hls09.cntv.myhwcdn.cn/asp/hls/4000/0303000a/3/default/' + id + '/4000.m3u8';
-    } else {
-        input = 'https://hls09.cntv.myhwcdn.cn/asp/hls/850/0303000a/3/default/' + id + '/850.m3u8';
-    }
-//https://vdn.apps.cntv.cn/api/getHttpVideoInfo.do?pid='+input
-}),
+        // input 是剧集 guid，向央视频问真正的 m3u8（hls09.cntv.myhwcdn.cn 已下线，别再拼死链）
+        let pid = String(input).split('|')[0];
+        let info = JSON.parse(request('https://vdn.apps.cntv.cn/api/getHttpVideoInfo.do?pid=' + pid));
+        input = info.hls_url || input;
+    }),
     //海阔
     /*
     lazy: $js.toString(() => { 
@@ -174,7 +169,8 @@ if (k4 === '7' && fc!== '体育'){
                 flag = 'true';
             }
             var page = 1;
-            while(flag===''){
+            // 最多翻 5 页（500 集够用），别让客户端等太久
+            while(flag==='' && page<=5){
                 page = page+1;
                 var burl = 'https://api.cntv.cn/NewVideo/getVideoListByAlbumIdNew?id='+ctid+'&serviceId=tvcctv&p='+page+'&n=100&mode='+modeMap[info[11]]+'&pub=1';
                 var list = JSON.parse(request(burl)).data.list;
@@ -190,20 +186,13 @@ if (k4 === '7' && fc!== '体育'){
             }
         }
         
-        let playFrom = [];
-        let playList = [];
-        playFrom.append('央视频');
-        playUrls.forEach(it => {
-            playList.append(playUrls.map(function(it) {
-                return it.title + "$" + it.guid
-            }).join("#"))
-        });
+        // 组装播放列表：每集 title$guid（原来这里用了数组的 append，JS 里没有这个方法，会直接报错导致详情为空）
+        let playList = playUrls.map(function(it) {
+            return it.title + '$' + it.guid
+        }).join('#');
 
-        // 最后封装所有线路
-        let vod_play_from = playFrom.join('$$$');
-        let vod_play_url = playList.join('$$$');
-        VOD['vod_play_from'] = vod_play_from;
-        VOD['vod_play_url'] = vod_play_url;
+        VOD['vod_play_from'] = '央视频';
+        VOD['vod_play_url'] = playList;
     }),
 
     搜索:'',

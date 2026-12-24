@@ -41,9 +41,8 @@ var rule = {
   */
 //影视
 lazy: $js.toString(() => {
-input=JSON.parse(request('https://vdn.apps.cntv.cn/api/getHttpVideoInfo.do?pid='+input)).hls_url.replaceAll('main','2000')
-.replaceAll('cntv.lxdns','cntv.myalicdn').replaceAll('n.cn','n.com').replaceAll('myhwcdn','myalicdn').replaceAll('kcdnvip','myalicdn').replaceAll('newcntv.qcloudcdn','cntv.myalicdn')
-;
+// 直接用央视频给的 hls_url；myalicdn / myhwcdn 那两个老域名早就连不通了，别再改域名
+input = JSON.parse(request('https://vdn.apps.cntv.cn/api/getHttpVideoInfo.do?pid=' + String(input).split('|')[0])).hls_url;
 }),
 
     limit:6,
@@ -163,7 +162,7 @@ input=JSON.parse(request('https://vdn.apps.cntv.cn/api/getHttpVideoInfo.do?pid='
                 flag = 'true';
             }
             var page = 1;
-            while(flag===''){
+            while(flag==="" && page<=5){
                 page = page+1;
                 var burl = 'https://api.cntv.cn/NewVideo/getVideoListByAlbumIdNew?id='+ctid+'&serviceId=tvcctv&p='+page+'&n=100&mode='+modeMap[info[11]]+'&pub=1';
                 var list = JSON.parse(request(burl)).data.list;
@@ -179,20 +178,12 @@ input=JSON.parse(request('https://vdn.apps.cntv.cn/api/getHttpVideoInfo.do?pid='
             }
         }
         
-        let playFrom = [];
-        let playList = [];
-        playFrom.append('央视频');
-        playUrls.forEach(it => {
-            playList.append(playUrls.map(function(it) {
-                return it.title + "$" + it.guid
-            }).join("#"))
-        });
-
-        // 最后封装所有线路
-        let vod_play_from = playFrom.join('$$$');
-        let vod_play_url = playList.join('$$$');
-        VOD['vod_play_from'] = vod_play_from;
-        VOD['vod_play_url'] = vod_play_url;
+        // 组装播放列表（原实现用了数组的 append，JS 里没有这个方法，会让详情变成空）
+        let playList = playUrls.map(function(it) {
+            return it.title + '$' + it.guid
+        }).join('#');
+        VOD['vod_play_from'] = '央视频';
+        VOD['vod_play_url'] = playList;
     }),
 
     搜索:'',

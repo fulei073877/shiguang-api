@@ -154,7 +154,7 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 
 快照存在时，`scripts/tvbox-source.mjs` 按「官源（`OFFICIAL_ORDER` 里的顺序）→ 采集快照 → 其余 drpy → csp」拼配置，按 `dropKeys` 剔掉死脚本线路，并把**第一条例线的名字改成「拾光影库」**（客户端把首条线路名当标题显示，所以品牌名挂在官源首条上）；快照缺失时回退用 `tvbox/config.json` 里手写的那几条，构建永远不会没线路可用。这次探不到（比如构建机出口 IP 被拒）就沿用上一版快照，够用就不变。
 
-> 为什么官源排前面：采集站会往 m3u8 里插前贴片/暂停广告，官源直接播官方免费流，干净。代价是官源只覆盖「官方免费区」的片（新剧/独播多半要 VIP 或走解析），所以保留 6 条采集站兜底——官源搜不到再去后面找。
+> 广告这件事的实话：**只有央视频（CCTV）是官方流、没有贴片广告**。优酷/腾讯/芒果/360影视 这些「官源」抓的是它们自己的免费片，播放前照样插 15–90 秒贴片，避开不了——除非用户自己有会员 Cookie。采集站广告更多（m3u8 里还插段）。所以线路顺序按广告多少排：央视频系 → 商业平台官源（名字里直接标「贴片广告」）→ 6 条采集站兜底。
 
 对应的工作流：`.github/workflows/tvbox-refresh.yml`（每天 04:10 抓一轮，`data/tvbox-sites.json` 有变化才提交，提交触发 EdgeOne 重建，线上 `/api/tvbox` 自动换新）。手动想立刻刷：`node scripts/fetch-seeds.mjs` + `node scripts/tvbox-lines.mjs` + `node build.mjs`。
 
@@ -171,6 +171,14 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 另外 `drpy2.min.js` 还会 `import cheerio from "assets://js/lib/cheerio.min.js"` 与 `"assets://js/lib/crypto-js.js"`，这两个由客户端（影视仓/CatVod）自带的 assets 提供，不需要我们托管。
 
 线路由第三方维护，**会失效**，这是这类接口的常态。失效换一条即可，或把 `/api/tvbox?mode=repo` 填进支持多仓的客户端。
+
+### 官源脚本的两个坑（2026-12-24 修过）
+
+1. **JS 数组没有 `.append()`**：`央视大全[官]` / `央视大全[优]` 原来的二级解析写了 `playFrom.append(...)`、`playList.append(...)`，一跑就抛异常，用户看到的现象是「详情页只有 1KB / 点开没集数」。已改成 `playUrls.map(...).join('#')`，`vod_play_url` 每项是 `集名$guid`。
+2. **别拼死域名**：`hls09.cntv.myhwcdn.cn`、`hls.cntv.myalicdn.com` 两个老 CDN 已经解析不到，原脚本却把播放地址直接写在 `lazy` 里。现在统一走 `https://vdn.apps.cntv.cn/api/getHttpVideoInfo.do?pid=<guid>` 拿官方 `hls_url`（`hls.cntv.lxdns.com` / `newcntv.qcloudcdn.com`，实测 200）。改完的链路实测：分类列表 → 专辑集数 → `hls_url` → m3u8 全部 200。
+
+以后改官源脚本先按这个顺序自查：列表接口 200 → 能出集数（不是 `errcode:1001 url error` 那 36 字节）→ `hls_url` 能 200 → 播放器能放。
+
 
 ## 直播源怎么来的（`/api/iptv`）
 
