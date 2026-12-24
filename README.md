@@ -137,7 +137,7 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 
 现在是**自带一体包**，不再从上游拉取：`/api/tvbox` 下发的是仓库里 `tvbox/config.json` 的内容，构建时只做一件事——把整个 `tvbox/` 目录拷进 `dist/`。
 
-1. 线路分三层：**采集线路**（`type: 1`，直接吃苹果CMS 的 `/api.php/provide/vod`，不吃 JS 引擎，最稳，**每天自动抓取 + 探活**）＋ **drpy 脚本线路**（`type: 3`，走 `https://api.073877.xyz/tvbox/api/drpy2.min.js`，`ext` 指向本站 `tvbox/js/` 下的规则脚本）＋ **csp 线路**（酷狗 / KTV / 音悦台，走 `tvbox/jar/pg.jar`）；
+1. 线路分四层，顺序就是「广告少 → 兜底」：**官源**（`type: 3`，名字带 `[官]`，直接抓央视频 / 优酷 / 芒果 / 360影视 / 腾讯 / 搜狗 / 虎牙等官方站点的免费内容，不经过采集站，没有插播广告，排最前面）→ **采集线路**（`type: 1`，苹果CMS 的 `/api.php/provide/vod`，只留 6 条兜底，广告主要来自这层）→ **其余 drpy 脚本线路**（`type: 3`，走 `https://api.073877.xyz/tvbox/api/drpy2.min.js`，`ext` 指向本站 `tvbox/js/`）→ **csp 线路**（酷狗 / KTV / 音悦台，走 `tvbox/jar/pg.jar`）；
 2. 所有路径都是本站绝对地址，客户端不需要再访问 jsDelivr；
 3. 源清单做过两轮体检：失效的、成人向的、网盘搜索类的一律剔除；上游整包里有 62 个脚本是「base64 套加密」的死文件（没密钥解不开），对应线路已停用；余下 118 条里 88 条源站首页可达；
 4. 配置带 `notice` 免责声明与 38 条广告域名黑名单（`ads` 字段），客户端支持公告的话开屏就会弹。
@@ -150,9 +150,11 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 
 1. **抓源池**：`scripts/fetch-seeds.mjs` 从公开聚合配置（LunaTV 完整版/精简版/禁18版、动态版 `pz.v88.qzz.io`）里取苹果 CMS 采集接口，加上 `scripts/tvbox-lines.mjs` 顶部的 `PRIORITY` 手工优先清单；同一主机只留一个入口（`vod` / `vod/from/xxx/at/json` 视为同一站）。
 2. **逐个探活**：`?ac=detail&pg=1` 至少返回 10 条片单才算活，再补一刀 `?ac=detail&wd=斗罗大陆` 看能不能搜到；失败重试一次（采集中转经常抽风），两次都不过才判死。
-3. **写快照**：活的按「手工优先 → 搜索命中数 → 片单数」排序，取前 12 条写进 `data/tvbox-sites.json`，**第一条固定叫「拾光影库」**（品牌名，后端是当时探活最好的那一条）。同时给 `tvbox/js` 脚本做域名体检，源站硬死（域名没了 / 连接被拒 / 5xx）的 key 记进 `dropKeys`。
+3. **写快照**：活的按「手工优先 → 搜索命中数 → 片单数」排序，取前 `MAX_CMS`（现在 6）条写进 `data/tvbox-sites.json`，名字用站点本名。同时给 `tvbox/js` 脚本做域名体检，源站硬死（域名没了 / 连接被拒 / 5xx）的 key 记进 `dropKeys`。
 
-快照存在时，`scripts/tvbox-source.mjs` 把快照的采集线路叠到配置最前面、按 `dropKeys` 剔掉死脚本线路、再拼上 csp 线路；快照缺失时回退用 `tvbox/config.json` 里手写的那几条，构建永远不会没线路可用。这次探不到（比如构建机出口 IP 被拒）就沿用上一版快照，够用就不变。
+快照存在时，`scripts/tvbox-source.mjs` 按「官源（`OFFICIAL_ORDER` 里的顺序）→ 采集快照 → 其余 drpy → csp」拼配置，按 `dropKeys` 剔掉死脚本线路，并把**第一条例线的名字改成「拾光影库」**（客户端把首条线路名当标题显示，所以品牌名挂在官源首条上）；快照缺失时回退用 `tvbox/config.json` 里手写的那几条，构建永远不会没线路可用。这次探不到（比如构建机出口 IP 被拒）就沿用上一版快照，够用就不变。
+
+> 为什么官源排前面：采集站会往 m3u8 里插前贴片/暂停广告，官源直接播官方免费流，干净。代价是官源只覆盖「官方免费区」的片（新剧/独播多半要 VIP 或走解析），所以保留 6 条采集站兜底——官源搜不到再去后面找。
 
 对应的工作流：`.github/workflows/tvbox-refresh.yml`（每天 04:10 抓一轮，`data/tvbox-sites.json` 有变化才提交，提交触发 EdgeOne 重建，线上 `/api/tvbox` 自动换新）。手动想立刻刷：`node scripts/fetch-seeds.mjs` + `node scripts/tvbox-lines.mjs` + `node build.mjs`。
 

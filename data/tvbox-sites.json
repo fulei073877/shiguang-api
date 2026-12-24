@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-24T02:10:46.312Z",
+  "updated": "2026-12-24T02:38:54.566Z",
   "total": 42,
-  "alive": 12,
+  "alive": 6,
   "sites": [
     {
       "key": "shiguang_cms_jyzyapi",
-      "name": "拾光影库",
+      "name": "金鹰资源",
       "type": 1,
       "api": "https://jyzyapi.com/provide/vod",
       "searchable": 1,
@@ -62,72 +62,12 @@
       "quickSearch": 1,
       "filterable": 1,
       "order_num": 0
-    },
-    {
-      "key": "shiguang_cms_sdzyapi",
-      "name": "闪电资源",
-      "type": 1,
-      "api": "https://sdzyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "order_num": 0
-    },
-    {
-      "key": "shiguang_cms_zuidapi",
-      "name": "最大资源",
-      "type": 1,
-      "api": "https://api.zuidapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "order_num": 0
-    },
-    {
-      "key": "shiguang_cms_tyyszy",
-      "name": "天涯资源",
-      "type": 1,
-      "api": "https://tyyszy.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "order_num": 0
-    },
-    {
-      "key": "shiguang_cms_360zyzz",
-      "name": "360 资源",
-      "type": 1,
-      "api": "https://360zyzz.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "order_num": 0
-    },
-    {
-      "key": "shiguang_cms_wujinapi2",
-      "name": "无尽影视",
-      "type": 1,
-      "api": "https://api.wujinapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "order_num": 0
-    },
-    {
-      "key": "shiguang_cms_jinyingzy",
-      "name": "金鹰点播",
-      "type": 1,
-      "api": "https://jinyingzy.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "order_num": 0
     }
   ],
   "dropKeys": [],
   "stats": {
     "cmsChecked": 42,
-    "cmsAlive": 12,
+    "cmsAlive": 6,
     "drpyChecked": 113,
     "drpyDropped": 0
   }

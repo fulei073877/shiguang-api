@@ -30,7 +30,8 @@ export const PRIORITY = [
 ]
 
 const BRAND = '拾光影库'
-const MAX_CMS = 12
+// 采集线路只做兜底：官源排在最前面，采集站插广告多，条数压到最少
+const MAX_CMS = 6
 const MIN_ITEMS = 10
 const BLOCK = /🔞|18\+|十八禁|成人|福利|里番|写真|伦理|午夜|杏吧|禁漫|porn|hentai|\bav\b/i
 
@@ -248,8 +249,9 @@ export async function refreshTvboxSites({ quiet = false } = {}) {
 
   const used = new Set()
   const usedNames = new Set()
-  const sites = alive.map((s, i) => {
-    let name = i === 0 ? BRAND : s.name
+  const sites = alive.map((s) => {
+    // 品牌名「拾光影库」留给官源首条（scripts/tvbox-source.mjs 里改名），采集线路就用站点本名
+    let name = cleanName(s.name) || '采集线路'
     if (usedNames.has(name)) {
       let suffix = 2
       while (usedNames.has(name + suffix)) suffix++
