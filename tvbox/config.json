@@ -8,6 +8,96 @@
   "spider": "https://api.073877.xyz/tvbox/jar/pg.jar",
   "sites": [
     {
+      "key": "shiguang_cms_jingying",
+      "name": "拾光影库",
+      "type": 1,
+      "api": "https://jyzyapi.com/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    },
+    {
+      "key": "shiguang_cms_guangsu",
+      "name": "光速资源",
+      "type": 1,
+      "api": "https://api.guangsuapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    },
+    {
+      "key": "shiguang_cms_hongniu",
+      "name": "红牛资源",
+      "type": 1,
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    },
+    {
+      "key": "shiguang_cms_360",
+      "name": "360资源",
+      "type": 1,
+      "api": "https://360zy.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    },
+    {
+      "key": "shiguang_cms_baiduyun",
+      "name": "百度云资源",
+      "type": 1,
+      "api": "https://api.apibdzy.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    },
+    {
+      "key": "shiguang_cms_wujin",
+      "name": "无尽资源",
+      "type": 1,
+      "api": "https://api.wujinapi.me/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    },
+    {
+      "key": "shiguang_cms_shandian",
+      "name": "闪电资源",
+      "type": 1,
+      "api": "https://sdzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    },
+    {
+      "key": "shiguang_cms_zuid",
+      "name": "最大资源",
+      "type": 1,
+      "api": "https://api.zuidapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    },
+    {
+      "key": "shiguang_cms_tianya",
+      "name": "天涯资源",
+      "type": 1,
+      "api": "https://tyyszy.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    },
+    {
       "key": "shiguang_js_多多影音",
       "name": "多多影音",
       "type": 3,
@@ -217,17 +307,6 @@
       "ext": "https://api.073877.xyz/tvbox/js/爱看农民2[优].js"
     },
     {
-      "key": "shiguang_js_爱看影院",
-      "name": "爱看影院",
-      "type": 3,
-      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "order_num": 0,
-      "ext": "https://api.073877.xyz/tvbox/js/爱看影院.js"
-    },
-    {
       "key": "shiguang_js_爱优影视[自动]",
       "name": "爱优影视[自动]",
       "type": 3,
@@ -314,17 +393,6 @@
       "filterable": 1,
       "order_num": 0,
       "ext": "https://api.073877.xyz/tvbox/js/厂长资源.js"
-    },
-    {
-      "key": "shiguang_js_低端",
-      "name": "低端",
-      "type": 3,
-      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "order_num": 0,
-      "ext": "https://api.073877.xyz/tvbox/js/低端.js"
     },
     {
       "key": "shiguang_js_嘀哩嘀哩",
@@ -424,17 +492,6 @@
       "filterable": 1,
       "order_num": 0,
       "ext": "https://api.073877.xyz/tvbox/js/干饭影视.js"
-    },
-    {
-      "key": "shiguang_js_咕咕番[漫]",
-      "name": "咕咕番[漫]",
-      "type": 3,
-      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "order_num": 0,
-      "ext": "https://api.073877.xyz/tvbox/js/咕咕番[漫].js"
     },
     {
       "key": "shiguang_js_冠建影视",
@@ -862,17 +919,6 @@
       "filterable": 1,
       "order_num": 0,
       "ext": "https://api.073877.xyz/tvbox/js/忍者影视.js"
-    },
-    {
-      "key": "shiguang_js_烧火影视[优]",
-      "name": "烧火影视[优]",
-      "type": 3,
-      "api": "https://api.073877.xyz/tvbox/api/drpy2.min.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "order_num": 0,
-      "ext": "https://api.073877.xyz/tvbox/js/烧火影视[优].js"
     },
     {
       "key": "shiguang_js_神仙影视",

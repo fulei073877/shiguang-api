@@ -15,7 +15,7 @@
 │   ├── quotes.json    # 一言文案池（123 条，[{text, from}]）
 │   └── tvbox.json     # 与 tvbox/config.json 同一份成品配置（由它同步过来）
 ├── tvbox/             # TVBox 一体包：配置 + 线路脚本 + drpy2 + 爬虫 jar
-│   ├── config.json    # 成品配置（122 条线路，地址已写成本站绝对地址）
+│   ├── config.json    # 成品配置（127 条线路，地址已写成本站绝对地址）
 │   ├── js/            # drpy 线路脚本（必须明文 JS，见下文「脚本为什么必须明文」）
 │   ├── api/           # drpy2.min.js 与公共库（pako / jsencrypt / node-rsa / gbk …）
 │   ├── json/          # 线路用到的 json（live2cms / moli）
@@ -114,7 +114,7 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 | `/api/humor` | 纯文本一句（93 条段子） |
 | `/api/humor?withFrom=1` | `段子 —— 出处` |
 | `/api/humor?format=json` | `{"code":200,"data":"…","from":"…","total":93}` |
-| `/api/tvbox` | TVBox 配置 JSON（内置 122 条线路，脚本自带） |
+| `/api/tvbox` | TVBox 配置 JSON（内置 127 条线路，脚本自带） |
 | `/api/tvbox?format=list` | 线路数组 `[{name, api, type}]` |
 | `/api/tvbox?mode=repo` | 备用多仓地址 `{"urls":[…]}` |
 | `/tvbox/config.json` | 同一份配置的静态地址（不经函数，缓存更狠） |
@@ -137,7 +137,7 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 
 现在是**自带一体包**，不再从上游拉取：`/api/tvbox` 下发的是仓库里 `tvbox/config.json` 的内容，构建时只做一件事——把整个 `tvbox/` 目录拷进 `dist/`。
 
-1. 配置里 122 条线路，其中 118 条走 `https://api.073877.xyz/tvbox/api/drpy2.min.js`，`ext` 指向本站 `tvbox/js/` 下的规则脚本；3 条 csp 线路靠 `tvbox/jar/pg.jar`；
+1. 配置里 127 条线路：**9 条苹果CMS 采集线路**（`type: 1`，直接吃 `/api.php/provide/vod` 接口，不依赖 JS 引擎，最稳）＋ **114 条 drpy JS 线路**（走 `https://api.073877.xyz/tvbox/api/drpy2.min.js`，`ext` 指向本站 `tvbox/js/` 下的规则脚本）＋ 3 条 csp 线路（靠 `tvbox/jar/pg.jar`）；
 2. 所有路径都是本站绝对地址，客户端不需要再访问 jsDelivr；
 3. 源清单做过两轮体检：失效的、成人向的、网盘搜索类的一律剔除；上游整包里有 62 个脚本是「base64 套加密」的死文件（没密钥解不开），对应线路已停用；余下 118 条里 88 条源站首页可达；
 4. 配置带 `notice` 免责声明与 38 条广告域名黑名单（`ads` 字段），客户端支持公告的话开屏就会弹。
