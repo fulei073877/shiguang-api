@@ -150,6 +150,12 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 
 现在 `tvbox/js/` 下能解的都解成了明文 JS（gzip 的先解压），62 个解不开的已从 `tvbox/config.json` 停用。以后加脚本务必确认是明文：以 `H4sI` 开头、或整份就是一段纯 base64 的 `.js` 都不能用。
 
+### 什么不能动：`tvbox/api/模板.js`
+
+`tvbox/api/` 下的文件不是「没用到的死文件」，而是引擎的硬依赖：`drpy2.min.js` 开头就 `import` 了 `./模板.js`、`./gbk.js`、`./json5.js`、`./jinja.js`、`./pako.min.js`、`./jsencrypt.js`、`./node-rsa.js`。少任何一个，整个 drpy2 引擎加载失败，**所有 JS 线路会同时报错，只剩走 jar 的 csp 线路（酷狗/KTV/音悦台）能用**。2026-12-24 就踩过这个坑：`模板.js` 被当成死文件删掉，结果全部线路失效。
+
+另外 `drpy2.min.js` 还会 `import cheerio from "assets://js/lib/cheerio.min.js"` 与 `"assets://js/lib/crypto-js.js"`，这两个由客户端（影视仓/CatVod）自带的 assets 提供，不需要我们托管。
+
 线路由第三方维护，**会失效**，这是这类接口的常态。失效换一条即可，或把 `/api/tvbox?mode=repo` 填进支持多仓的客户端。
 
 ## 直播源怎么来的（`/api/iptv`）
