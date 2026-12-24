@@ -46,6 +46,12 @@ const LABEL = {
   '虎牙直播[官]': '虎牙直播',
 }
 
+// 官方列表接口被站点自己下线、脚本层修不了的线路，直接不进配置（脚本文件留着，随时能开回来）
+//   腾云驾雾[官] = 腾讯：v.qq.com/x/bu/pagesheet/list 已整站 404，网页改成动态渲染 + POST 签名接口，规则拿不到列表
+//   360影视[官]  = 360：api.web.360kan.com/v1/list 已 404，只剩榜单和搜索
+//   哔哩影视[官] = B站：列表要 Cookie + vmid，普通用户点开就是 404
+const DEAD = new Set(['腾云驾雾[官]', '360影视[官]', '哔哩影视[官]'])
+
 const isCms = (s) => String(s.key || '').startsWith('shiguang_cms_')
 // 只有名字带 [官] 的才是官方站点源；[优] 里混着采集站，只有白名单里的央视分支算官源
 const isOfficial = (s) => /\[官\]/.test(String(s.name || '')) || OFFICIAL_ORDER.includes(String(s.name || ''))
@@ -67,7 +73,7 @@ export async function buildTvboxConfig() {
   const drop = new Set(Array.isArray(snap?.dropKeys) ? snap.dropKeys : [])
 
   const cms = (autoCms || cfg.sites.filter(isCms)).map((s) => ({ ...s }))
-  const rest = cfg.sites.filter((s) => !isCms(s) && !drop.has(s.key))
+  const rest = cfg.sites.filter((s) => !isCms(s) && !drop.has(s.key) && !DEAD.has(String(s.name)))
 
   // 官源：按 OFFICIAL_ORDER 排，未列进清单的 [官] 线路跟在后面
   const official = rest.filter(isOfficial).sort((a, b) => officialRank(a) - officialRank(b))
