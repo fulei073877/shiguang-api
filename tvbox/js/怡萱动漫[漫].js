@@ -1,1 +1,36 @@
-dmFyIHJ1bGUgPSB7CiAgICB0aXRsZTogJ+aAoeiQseWKqOa8q1vmvKtdJywKICAgIGhvc3Q6ICdodHRwczovL3d3dy55eGRtLnR2JywKICAgIC8vIHVybDonL2NhdGVnb3J5Lmh0bWw/Y2hhbm5lbD0xNyZ6aG9uZ2xlaT1meWNsYXNzJm9yZGVyYnk9cHViZGF0ZSZ0b3RhbHJlc3VsdD0yOTk5JnBhZ2Vubz1meXBhZ2UnLAogICAgdXJsOiAnL2NhdGVnb3J5Lmh0bWw/Y2hhbm5lbD0xNyZ6aG9uZ2xlaT1meWNsYXNzZnlmaWx0ZXImcGFnZW5vPWZ5cGFnZScsCiAgICBmaWx0ZXJhYmxlOiAxLC8v5piv5ZCm5ZCv55So5YiG57G7562b6YCJLAogICAgZmlsdGVyX3VybDogJyZ7e2ZsLmJ5fX0me3tmbC55ZWFyfX0me3tmbC5hcmVhfX0me3tmbC5zdGF9fSZ7e2ZsLmNsYXNzfX0nLAogICAgZmlsdGVyOiAnSDRzSUFBQUFBQUFBQSsyVlQyOFNRUmpHdjh1ZU9iRFlmemJoNENmd1lub3hQU3gwRDFxc3loOGphVWhRUWdPazBpMHF0R0dMWW9KZ0MxVUxxWGJKMGkrek13dmZ3bDFtbUgxbnZIQm5qdnQ3bnJ6enZ1OWs5amxVbnV3bzIwOFBsWDA5cTJ3cnFiU21oSlFEN1lYdWZVenZtOGo2N24yLzBSSVpmZTQ2OERBcTltYUZubys5RHlVWEluUjYzNXJhdHZOM1FBV3ZVanFUaWdaNFlVUi9idEQxc1R2K3lCc0R2REJpOHhMWEJ2alRoRGNHT0xmclcwbmpXbElIblNQekZ6cTJsdXdjTnpyWTdGUHExNGxTc2pCNDNhT21EUTJVc0FyOXJqdXBjaFVJZ1IxbWRTMEpPcndiT1dON3lRNGo0Y2dEeXZ3cTBmazNFQ09DR0lHaUtvZ3FGTU9DR0FhaStwQVh2VzhnYmduaUZoUTNCWEVUaWh1Q3VBSEZkVUZjaCtLYUlLNUJVZGlRQ2pla0NodFM0WVpVWVVNcTNKQXFiRWdOTm9TYkk5ejRJY3FvL0lHNzluaENTNlhBdlplN3VGQmM4dDdSVVcxMnZqamgrZXZFMnlnbEM0TmJHRXpiZVdpZ2hCbEt2K2x4ekVBSUc4Sm91ZjFUYUtDRTlXQlUwZlVWMXdNaHJNTFhObW9PdUFxRUJPL1l3cVV6emtBSU8rSnVqQXREN2doQzJCVGRVNDl3VXhEQ0RGY3RYT0gzUUFnem5FK1FVZUlNaExEZlY5NE9udkRjUUFtYjRuM2ZyZk9MSW9STndXNldUVUVJcTFBNmM2d3lWNEVRWm5objRIeWRNeEFTL0dNTlZPbHhUUkxDZXFqMEhOdmtlaUFrV0ZSbit2T0NYOVNjc0FyVkkzUnl3MVVnaEZVd3Z6aVd4VlVnaEZYb0RIRytpd3h1VndGa3d3N2JzNHR2N3VkTGJsNEc0Uk9LWllQM2c2czFaSjM4OTM1dzQzYldHTkZTTDVON2VqS1dqYjdLeFBhMHRBNWZDODB6WUlvbm5zWDMvZU4yUS80Vkl0Tnl5eVdaaURJUlpTTEtSSlNKS0JOeHBSUHg4YzRqbVlVeUMyVVd5aXlVV1NpemNLV3pFQlZ2blhGZHhxR01ReG1ITWc1bEhNbzRYT0U0elAwRERWb2RwRGtjQUFBPScsCiAgICBmaWx0ZXJfZGVmOiB7CiAgICAgICAgVFY6IHtieTogJ29yZGVyYnk9cHViZGF0ZSd9LAogICAgICAgIOWJp+WcuueJiDoge2J5OiAnb3JkZXJieT1wdWJkYXRlJ30sCiAgICAgICAgT1ZBOiB7Ynk6ICdvcmRlcmJ5PXB1YmRhdGUnfSwKICAgICAgICDlhbbku5Y6IHtieTogJ29yZGVyYnk9cHViZGF0ZSd9CiAgICB9LAogICAgc2VhcmNoVXJsOiAnL3NlYXJjaC5odG1sP2tleXdvcmQ9KiomUGFnZU5vPWZ5cGFnZScsCiAgICBzZWFyY2hhYmxlOiAyLC8v5piv5ZCm5ZCv55So5YWo5bGA5pCc57SiLAogICAgaGVhZGVyczogey8v572R56uZ55qE6K+35rGC5aS0LOWujOaVtOaUr+aMgeaJgOacieeahCzluLjluKZ1YeWSjGNvb2tpZXMKICAgICAgICAnVXNlci1BZ2VudCc6ICdQQ19VQScsCiAgICB9LAogICAgY2xhc3NfbmFtZTogJ1RWJuWJp+WcuueJiCZPVkEm5YW25LuWJywKICAgIGNsYXNzX3VybDogJ1RWJuWJp+WcuueJiCZPVkEm5YW25LuWJywKICAgIHBsYXlfcGFyc2U6IHRydWUsCiAgICBsYXp5OiAnJywKICAgIGxpbWl0OiA2LAogICAg5o6o6I2QOiAnLmRobmV3LmFkaiBsaTsqOyo7KjsqJywKICAgIOS4gOe6pzogJy5kaG5ldyBsaTthJiZ0aXRsZTtpbWcmJnNyYztwOmVxKC0xKSYmVGV4dDthJiZocmVmJywKICAgIOS6jOe6pzogewogICAgICAgICJ0aXRsZSI6ICJoMSYmVGV4dDsuZGh4eCBwOmVxKDQpJiZUZXh0IiwKICAgICAgICAiaW1nIjogIi5hbmltZS1pbWcmJmltZyYmc3JjIiwKICAgICAgICAiZGVzYyI6ICIuaW5mbzEtbGVmdCBsaTplcSgxKSYmVGV4dDsuZGh4eCBwOmVxKDMpJiZUZXh0Oy5kaHh4IHA6ZXEoMikmJlRleHQ7LmluZm8xLWxlZnQgbGk6ZXEoMCkmJlRleHQ7LmluZm8xLWxlZnQgbGk6ZXEoMikmJlRleHQiLAogICAgICAgICJjb250ZW50IjogIi5pbmZvMi0tc3Ryb25nJiZUZXh0IiwKICAgICAgICAidGFicyI6ICIub2wtc2VsZWN0IGxpIiwKICAgICAgICAibGlzdHMiOiAiLm9sLWNvbnRlbnQ6ZXEoI2lkKSBsaSIKICAgIH0sCiAgICDmkJzntKI6ICcqOyo7KjtwOmVxKDMpJiZUZXh0OyonLAp9
+var rule = {
+    title: '怡萱动漫[漫]',
+    host: 'https://www.yxdm.tv',
+    // url:'/category.html?channel=17&zhonglei=fyclass&orderby=pubdate&totalresult=2999&pageno=fypage',
+    url: '/category.html?channel=17&zhonglei=fyclassfyfilter&pageno=fypage',
+    filterable: 1,//是否启用分类筛选,
+    filter_url: '&{{fl.by}}&{{fl.year}}&{{fl.area}}&{{fl.sta}}&{{fl.class}}',
+    filter: 'H4sIAAAAAAAAA+2VT28SQRjGv8ueObDYfzbh4CfwYnoxPSx0D1qsyh8jaUhQQgOk0i0qtGGLYoJgC1ULqXbJ0i+zMwvfwl1mmH1nvHBnjvt7nrzzvu9k9jlUnuwo208PlX09q2wrqbSmhJQD7YXufUzvm8j67n2/0RIZfe468DAq9maFno+9DyUXInR635ratvN3QAWvUjqTigZ4YUR/btD1sTv+yBsDvDBi8xLXBvjThDcGOLfrW0njWlIHnSPzFzq2luwcNzrY7FPq14lSsjB43aOmDQ2UsAr9rjupchUIgR1mdS0JOrwbOWN7yQ4j4cgDyvwq0fk3ECOCGIGiKogqFMOCGAai+pAXvW8gbgniFhQ3BXETihuCuAHFdUFch+KaIK5BUdiQCjekChtS4YZUYUMq3JAqbEgNNoSbI9z4Icqo/IG79nhCS6XAvZe7uFBc8t7RUW12vjjh+evE2yglC4NbGEzbeWighBlKv+lxzEAIG8Jouf1TaKCE9WBU0fUV1wMhrMLXNmoOuAqEBO/YwqUzzkAIO+JujAtD7ghC2BTdU49wUxDCDFctXOH3QAgznE+QUeIMhLDfV94OnvDcQAmb4n3frfOLIoRNwW6WTUEIq1A6c6wyV4EQZnhn4HydMxAS/GMNVOlxTRLCeqj0HNvkeiAkWFRn+vOCX9ScsArVI3Ryw1UghFUwvziWxVUghFXoDHG+iwxuVwFkww7bs4tv7udLbl4G4ROKZYP3g6s1ZJ38935w43bWGNFSL5N7ejKWjb7KxPa0tA5fC80zYIonnsX3/eN2Q/4VItNyyyWZiDIRZSLKRJSJKBNxpRPx8c4jmYUyC2UWyiyUWSizcKWzEBVvnXFdxqGMQxmHMg5lHMo4XOE4zP0DDVodpDkcAAA=',
+    filter_def: {
+        TV: {by: 'orderby=pubdate'},
+        剧场版: {by: 'orderby=pubdate'},
+        OVA: {by: 'orderby=pubdate'},
+        其他: {by: 'orderby=pubdate'}
+    },
+    searchUrl: '/search.html?keyword=**&PageNo=fypage',
+    searchable: 2,//是否启用全局搜索,
+    headers: {//网站的请求头,完整支持所有的,常带ua和cookies
+        'User-Agent': 'PC_UA',
+    },
+    class_name: 'TV&剧场版&OVA&其他',
+    class_url: 'TV&剧场版&OVA&其他',
+    play_parse: true,
+    lazy: '',
+    limit: 6,
+    推荐: '.dhnew.adj li;*;*;*;*',
+    一级: '.dhnew li;a&&title;img&&src;p:eq(-1)&&Text;a&&href',
+    二级: {
+        "title": "h1&&Text;.dhxx p:eq(4)&&Text",
+        "img": ".anime-img&&img&&src",
+        "desc": ".info1-left li:eq(1)&&Text;.dhxx p:eq(3)&&Text;.dhxx p:eq(2)&&Text;.info1-left li:eq(0)&&Text;.info1-left li:eq(2)&&Text",
+        "content": ".info2--strong&&Text",
+        "tabs": ".ol-select li",
+        "lists": ".ol-content:eq(#id) li"
+    },
+    搜索: '*;*;*;p:eq(3)&&Text;*',
+}

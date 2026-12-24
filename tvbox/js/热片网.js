@@ -1,1 +1,40 @@
-H4sIAHYbdWcC/4VUTW/TMBi+8yuiDqVNVaftxjh0KmjaFSGkMXFgULmO23o4cebYbTM2CQkJhPgaEkfEgQNDAgSTdoCN/Zt13c/AdtytW1dwpMZ9/Lyfz+t0IXe4pNipO4+vOGoNdw8GH1/WnPzgcPdk51m+VC5nu83B9rej3583j/98Hb4/2Bz8fHvyY8+YCCIoVhbDp9+HL54PD9/lSwbvsEQouCNEnNTK5V6v53McExj5CFmK5FQxyq0UUZgkIIZt3Er1r98RIbWkBEOOOisZtcsCkAGgF4Bi8Z82sKkTm82gdUnQo2WD15yKTRHDAPOkZovXK7+IEI4FuAWjtlRe8yrqRgcs3baeDWclwRwstnEk9PGdpcbKoj3eKtmehJhJVf58pWJjmRIbMeSJbpakfgS7TciBejmU3CfBw3pO7XMPFqDr3sV9od8djlsLCK2WC37xpmeKra6OF4qgwA3cR1QG2q1FYwrTUSjBJc5QCjfSmnN1LfEFWxacRO1CwXPqN8aqJ1EsxekwjJb1VC2dQ414xuA8vqb6mQ8YkqHqj78uMU+XMcVIMF7IzaQy0tk5pMVhiHOej1gkFPEeiQLW86fZ+YG2Ul0PWZNQDPQ/bUyVqAVvTJutTAYvQ8rlgEkzBWdtOH7z5eT1tsrRVz6USKDJ+loBI1CxnkOMgiQEc0qJ4uixAY5+PRnu72hTZQO6JMAMUJII15XUdSnRkpnroDcBFBAwTtokgnTBj5jAF4T1E9k09AwfBdl/ZYKcaTC6YZ0qADi0TtQEkajFdNgaXi/MeuecGDHDtk41SzMmyHUTkVI8xghwgrJhHHdVrXiXx7g2Bb8+BZ+bgs9P5mqnQOcbYAEJTYCFAKR0gi5gMzFczmI1NhFQMyO1a1D1dJQxqtbHTCTp+npqRnpp9gwJLtKV54ZQwZRFkwXpRGRt/n9C9mGzOl9y2IgVTvpnN9Z+N463Pwz3Pil4xlbvuqf90B0EIYnMRE5RX51M9C/ALSipOE106y/3m99J9QUAAA==
+var rule = {
+    类型: '影视',//影视|听书|漫画|小说
+    title: '热片网',
+    host: 'https://www.repian.cc',
+    url: '/fyclass-pagefypage.html',
+    searchUrl: '/vod-search-wd-**-pagefypage.html',
+    searchable: 2,
+    quickSearch: 0,
+    headers: {
+        'Accept-Language': 'zh-CN',
+        'User-Agent': 'PC_UA',
+    },
+    timeout: 5000,
+    class_parse: 'ul.navbar-nav li[id^="nav"];a&&Text;a&&href;cc\/(.*?)-page1\.html',
+    cate_exclude: '',
+    play_parse: true,
+    lazy: $js.toString(() => {
+        input = {
+            parse: 1,
+            url: input,
+            js: 'document.querySelector("#yunplay iframe").contentWindow.document.querySelector(".dplayer-mobile-play").click()',
+        }
+    }),
+    //double: true,
+    推荐: '.layout-box li[class*="col-sm-3"];*;*;*;*;*',
+    一级: '.box-video-list&&ul&&li;a&&title;a&&data-original;.note&&Text;a&&href;.subtitle&&Text',
+    二级: {
+        title: 'h1--em&&Text;ul.info&&li:eq(2)&&Text',
+        img: '.video-pic&&style',
+        desc: 'ul.info&&li:eq(10)&&Text;ul.info&&li:eq(4)&&Text;ul.info&&li:eq(6)&&Text;ul.info&&li:eq(3)&&Text;ul.info&&li:eq(5)&&Text',
+        content: '.details-content-all&&Text',
+        tabs: '.dropdown-menu:eq(-1)&&li',
+        lists: 'div.playlist&&ul:eq(#id)&&li',
+        tab_text: 'body&&Text',
+        list_text: 'body&&Text',
+        list_url: 'a&&href',
+        list_url_prefix: '',
+    },
+    搜索: '#content&&.details-info-min;*;*;ul.info&&li:eq(2)&&Text;*;.details-content-default&&Text',
+}

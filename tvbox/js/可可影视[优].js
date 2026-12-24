@@ -1,1 +1,55 @@
-dmFyIHJ1bGUgPSB7CiAgICB0aXRsZTogJ+WPr+WPr+W9seinhlvkvJhdJywKICAgIGhvc3Q6ICdodHRwczovL3d3dy5rZWtlOC5hcHAnLAogICAgLy9ob3N0OiAnaHR0cHM6Ly93d3cua2t5czAxLmNvbScsCiAgICB1cmw6ICcvc2hvdy9meWNsYXNzLS0tLS0yLWZ5cGFnZS5odG1sJywKICAgIC8vdXJsOiAnL3Nob3cvZnljbGFzcy1meWZpbHRlci1meXBhZ2UuaHRtbCcsCiAgICBzZWFyY2hVcmw6ICcvc2VhcmNoP2s9KiomcGFnZT1meXBhZ2UnLAogICAgc2VhcmNoYWJsZTogMiwKICAgIHF1aWNrU2VhcmNoOiAwLAogICAgZmlsdGVyYWJsZTogMSwKICAgIGhlYWRlcnM6IHsKICAgICAgICAnVXNlci1BZ2VudCc6ICdNT0JJTEVfVUEnLAogICAgfSwKICAgIGNsYXNzX3BhcnNlOiAnI25hdi1zd2lwZXImJi5uYXYtc3dpcGVyLXNsaWRlO2EmJlRleHQ7YSYmaHJlZjsvKFxcdyspLmh0bWwnLAogICAgY2F0ZV9leGNsdWRlOiAnTmV0ZmxpeHzku4rml6Xmm7TmlrB85LiT6aKY5YiX6KGofOaOkuihjOamnCcsCiAgICB0YWJfZXhjbHVkZTon5Y+v5Y+v5b2x6KeG5o+Q5L6bJywKICAgIHRhYl9vcmRlcjogWyfotoXmuIUnLCAn6JOd5YWJJywgJ+aegemAn+iTneWFiSddLAogICAgdGFiX3JlbW92ZTpbJzRLKOmrmOWzsOS4jeWNoSknXSwKICAgIHBsYXlfcGFyc2U6IHRydWUsCgkgICAgbGF6eTogJGpzLnRvU3RyaW5nKCgpID0+IHsKICAgICAgICBpbnB1dCA9IHsKICAgICAgICAgICAgcGFyc2U6IDEsCiAgICAgICAgICAgIHVybDogaW5wdXQsCiAgICAgICAgICAgIGpzOiAnZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiI215LXZpZGVvIHZpZGVvIikuY2xpY2soKScsCiAgICAgICAgfQogICAgfSksCiAgICBsaW1pdDogMjAsCiAgICDmjqjojZA6ICcuc2VjdGlvbi1ib3g6ZXEoMikmJi5tb2R1bGUtYm94LWlubmVyJiYubW9kdWxlLWl0ZW07KjsqOyo7KicsCiAgICBkb3VibGU6IGZhbHNlLAogICAg5LiA57qnOiAnLm1vZHVsZS1ib3gtaW5uZXImJi5tb2R1bGUtaXRlbTsudi1pdGVtLXRpdGxlJiZUZXh0O2ltZzpsYXN0LW9mLXR5cGUmJmRhdGEtb3JpZ2luYWw7LnYtaXRlbS1ib3R0b20mJnNwYW4mJlRleHQ7YSYmaHJlZicsCiAgICDkuoznuqc6IHsKICAgICAgICB0aXRsZTogJy5kZXRhaWwtcGljJiZpbWcmJmFsdDsuZGV0YWlsLXRhZ3MmJmEmJlRleHQnLAogICAgICAgIGltZzogJy5kZXRhaWwtcGljJiZpbWcmJmRhdGEtb3JpZ2luYWwnLAogICAgICAgIGRlc2M6ICcuZGV0YWlsLWluZm8tcm93LW1haW46ZXEoLTIpJiZUZXh0Oy5kZXRhaWwtdGFncyYmYSYmVGV4dDsuZGV0YWlsLXRhZ3MmJmE6ZXEoMSkmJlRleHQ7LmRldGFpbC1pbmZvLXJvdy1tYWluOmVxKDEpJiZUZXh0Oy5kZXRhaWwtaW5mby1yb3ctbWFpbiYmVGV4dCcsCiAgICAgICAgY29udGVudDogJy5kZXRhaWwtZGVzYyYmVGV4dCcsCiAgICAgICAgdGFiczogJy5zb3VyY2UtaXRlbS1sYWJlbCcsCiAgICAgICAgLy90YWJzOiAnYm9keSYmLnNvdXJjZS1pdGVtLWxhYmVsW2lkXScsCiAgICAgICAgbGlzdHM6ICcuZXBpc29kZS1saXN0OmVxKCNpZCkgYScsCiAgICB9LAogICAg5pCc57SiOiAnLnNlYXJjaC1yZXN1bHQtbGlzdCYmYTsudGl0bGU6ZXEoMSkmJlRleHQ7Kjsuc2VhcmNoLXJlc3VsdC1pdGVtLWhlYWRlciYmVGV4dDthJiZocmVmOy5kZXNjJiZUZXh0JywKICAgIOmihOWkhOeQhjogJGpzLnRvU3RyaW5nKCgpID0+IHsKICAgICAgICBsZXQgaHRtbCA9IHJlcXVlc3QocnVsZS5ob3N0KTsKICAgICAgICBsZXQgc2NyaXB0cyA9IHBkZmEoaHRtbCwgJ3NjcmlwdCcpOwogICAgICAgIGxldCBpbWdfc2NyaXB0ID0gc2NyaXB0cy5maW5kKGl0ID0+IHBkZmgoaXQsICdzY3JpcHQmJnNyYycpLmluY2x1ZGVzKCdyZHVsLmpzJykpOwogICAgICAgIGlmIChpbWdfc2NyaXB0KSB7CiAgICAgICAgICAgIGxldCBpbWdfdXJsID0gaW1nX3NjcmlwdC5tYXRjaCgvc3JjPSIoLio/KSIvKVsxXTsKICAgICAgICAgICAgLy9jb25zb2xlLmxvZyhpbWdfdXJsKTsKICAgICAgICAgICAgbGV0IGltZ19odG1sID0gcmVxdWVzdChpbWdfdXJsKTsKICAgICAgICAgICAgbGV0IGltZ19ob3N0ID0gaW1nX2h0bWwubWF0Y2goLycoLio/KScvKVsxXTsKICAgICAgICAgICAgbG9nKGltZ19ob3N0KTsKICAgICAgICAgICAgcnVsZS7lm77niYfmm7/mjaIgPSBydWxlLmhvc3QgKyAnPT4nICsgaW1nX2hvc3Q7CiAgICAgICAgfQogICAgfSksCiAgICAKfQ==
+var rule = {
+    title: '可可影视[优]',
+    host: 'https://www.keke8.app',
+    //host: 'https://www.kkys01.com',
+    url: '/show/fyclass-----2-fypage.html',
+    //url: '/show/fyclass-fyfilter-fypage.html',
+    searchUrl: '/search?k=**&page=fypage',
+    searchable: 2,
+    quickSearch: 0,
+    filterable: 1,
+    headers: {
+        'User-Agent': 'MOBILE_UA',
+    },
+    class_parse: '#nav-swiper&&.nav-swiper-slide;a&&Text;a&&href;/(\\w+).html',
+    cate_exclude: 'Netflix|今日更新|专题列表|排行榜',
+    tab_exclude:'可可影视提供',
+    tab_order: ['超清', '蓝光', '极速蓝光'],
+    tab_remove:['4K(高峰不卡)'],
+    play_parse: true,
+	    lazy: $js.toString(() => {
+        input = {
+            parse: 1,
+            url: input,
+            js: 'document.querySelector("#my-video video").click()',
+        }
+    }),
+    limit: 20,
+    推荐: '.section-box:eq(2)&&.module-box-inner&&.module-item;*;*;*;*',
+    double: false,
+    一级: '.module-box-inner&&.module-item;.v-item-title&&Text;img:last-of-type&&data-original;.v-item-bottom&&span&&Text;a&&href',
+    二级: {
+        title: '.detail-pic&&img&&alt;.detail-tags&&a&&Text',
+        img: '.detail-pic&&img&&data-original',
+        desc: '.detail-info-row-main:eq(-2)&&Text;.detail-tags&&a&&Text;.detail-tags&&a:eq(1)&&Text;.detail-info-row-main:eq(1)&&Text;.detail-info-row-main&&Text',
+        content: '.detail-desc&&Text',
+        tabs: '.source-item-label',
+        //tabs: 'body&&.source-item-label[id]',
+        lists: '.episode-list:eq(#id) a',
+    },
+    搜索: '.search-result-list&&a;.title:eq(1)&&Text;*;.search-result-item-header&&Text;a&&href;.desc&&Text',
+    预处理: $js.toString(() => {
+        let html = request(rule.host);
+        let scripts = pdfa(html, 'script');
+        let img_script = scripts.find(it => pdfh(it, 'script&&src').includes('rdul.js'));
+        if (img_script) {
+            let img_url = img_script.match(/src="(.*?)"/)[1];
+            //console.log(img_url);
+            let img_html = request(img_url);
+            let img_host = img_html.match(/'(.*?)'/)[1];
+            log(img_host);
+            rule.图片替换 = rule.host + '=>' + img_host;
+        }
+    }),
+    
+}

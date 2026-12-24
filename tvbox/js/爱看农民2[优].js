@@ -1,1 +1,73 @@
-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
+var rule = {
+    author: '小可乐/240527/第一版',
+    title: '爱看农民2[优]',
+    host: 'https://m.emsdn.cn',
+    hostJs: $js.toString(() => {
+        print(HOST);
+        let html = request(HOST, {headers: {"User-Agent": PC_UA}});
+        let src = jsp.pdfh(html, "body&&a:eq(0)&&href") || jsp.pdfh(html, "body&&a:eq(0)&&Text");
+        if (src && src.length > 5) {
+            print(src);
+            if (!src.startsWith('http')) {
+                src = 'https://' + src
+            }
+            print("抓到主页:" + src);
+            HOST = src
+        }
+    }),
+    headers: {'User-Agent': 'IOS_UA'},
+    编码: 'utf-8',
+    timeout: 5000,
+
+    homeUrl: '/',
+    url: '/vod-list-id-fyfilter.html',
+    filter_url: '{{fl.cateId}}-pg-fypage-order--by-{{fl.by or "time"}}-class-0-year-{{fl.year}}-letter-{{fl.letter}}-area-{{fl.area}}-lang-',
+    searchUrl: '/index.php?m=vod-search&wd=**',
+    searchable: 1,
+    quickSearch: 1,
+    filterable: 1,
+    class_name: '电影&剧集&综艺&动漫&短剧',
+    class_url: '1&2&3&4&26',
+    filter_def: {
+        1: {cateId: '1'},
+        2: {cateId: '2'},
+        3: {cateId: '3'},
+        4: {cateId: '4'},
+        26: {cateId: '26'}
+    },
+    play_parse: true,
+    lazy: $js.toString(() => {
+        let init_js = `Object.defineProperties(navigator, {platform: {get: () => 'iPhone'}});`;
+        input = {
+            parse: 1,
+            url: input,
+            js: `try{location.href = document.querySelectorAll("iframe")[1].src;}catch(err) {}document.querySelector(".line").click()`,
+            parse_extra: '&init_script=' + encodeURIComponent(base64Encode(init_js)),
+        }
+    }),
+
+    limit: 12,
+    double: false,
+    推荐: '*',
+    一级: '.picTxt li;.sTit&&Text;img&&data-src;.emHot&&Text;a&&href',
+    二级: {
+        "title": "td--.sDes&&Text;.type-title&&Text",
+        "img": ".posterPic&&img&&src",
+        "desc": ".sDes:eq(0)&&Text;.detail-con&&em:eq(0)&&Text;;.sDes:eq(2)&&Text;.sDes:eq(1)&&Text",
+        "content": ".detail-con&&p&&Text",
+        "tabs": ".boxConWidth&&span",
+        "tab_text": "body&&Text",
+        "lists": ".dramaNumList:eq(#id)&&a",
+        "list_text": "body&&Text",
+        "list_url": "a&&href"
+    },
+    二级访问前: $js.toString(() => {
+        if (/-play-/.test(MY_URL)) {
+            MY_URL = MY_URL.replace(/play-id-(\d+).*?\.html/, 'detail-id-$1.html');
+            //log(MY_URL);
+        }
+    }),
+    搜索: '#data_list li;*;*;.sStyle&&Text;*',
+
+    filter: 'H4sIAAAAAAAAA+1YzW5SQRjd8xh3zWIGyl/fwGdousBKYqPWhKIJISQqxRbQosaCrdSfxFtoRHtJTWNvbXkZZihv4dDOzPnowjTpwi5md885zMx35s4934RSxOPe/EKk5D3IFb15bylbyN2550W9leyjnMLjwYn41FD4afbhE0UslLwVRYtqb1LpTWkFuFeOarreG512xrV1rSSgtDqi1oWStMp4YyArVSgpKN234vgEStoq8vkb+awFJYN1at2Z2TjDoI0Po7BGJNQtK3X5YodIKE/46zNFcFXfYjlqNyybz2WxXaITiFfhv7cLU3/rTrZfalYDo032tuXvA61pYMc1A3l8ZsZdArtnZ5vi46nWNLBzft6HpoHdgbYvO32taWC1wwDjNLBaKxD1L2L3q5Ettqvu9+Wuf+4PR+GOWZtS1tXrQIR7xtUlMNp5Y4AKNEB1W7S6LaqpUmRjqLbWTGuxndkfjps/xrVtM7nF5hej4dr4tC1b5mUA21WqR+JnxSxxCWbOSDGXzeOMyPbRpP3rmmckxmJzmrt4JHwcfJzyMfAxynPwnPIMPCM8z1ieZyifBp+mfAp8ivJJ8EnKJ8AnKA+/nPrl8MupXw6/nPrl8MupXw6/nPpl8MuoXwa/jPpl8MuoXwa/jPpl8MuoXwa/jPpl8MuoXwa/jPpl8MuoXwa/DH55JmP8XjwSPg0+TfkU+CsZeLdITvfmOxE2r3m68SkoUFhWE9ivLgxl8F4r95cLq/hiD9bEhknN1aXH+dy0mMhiNOLFbtrJsJ8qRUZhV3UTYxqSiuJp6B4GRooTP/40VzEKL1T2u9M4hpRwfcT1EddHXB9xfeS29ZE47SMumF0wu2B2weyC+f8H89xNL/jYf1HvyT/fyX08fUUif/lk3FXddQTXEVxHcB3htnWEWNLd1V0yu2R2yeyS+RYlc6T8F3Lw1MtZHgAA'
+}

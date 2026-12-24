@@ -15,8 +15,8 @@
 │   ├── quotes.json    # 一言文案池（123 条，[{text, from}]）
 │   └── tvbox.json     # 与 tvbox/config.json 同一份成品配置（由它同步过来）
 ├── tvbox/             # TVBox 一体包：配置 + 线路脚本 + drpy2 + 爬虫 jar
-│   ├── config.json    # 成品配置（184 条线路，地址已写成本站绝对地址）
-│   ├── js/            # 180 个 drpy 线路脚本
+│   ├── config.json    # 成品配置（122 条线路，地址已写成本站绝对地址）
+│   ├── js/            # drpy 线路脚本（必须明文 JS，见下文「脚本为什么必须明文」）
 │   ├── api/           # drpy2.min.js 与公共库（pako / jsencrypt / node-rsa / gbk …）
 │   ├── json/          # 线路用到的 json（live2cms / moli）
 │   └── jar/pg.jar     # 3 条 csp 线路的爬虫 jar（1.85MB）
@@ -114,7 +114,7 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 | `/api/humor` | 纯文本一句（93 条段子） |
 | `/api/humor?withFrom=1` | `段子 —— 出处` |
 | `/api/humor?format=json` | `{"code":200,"data":"…","from":"…","total":93}` |
-| `/api/tvbox` | TVBox 配置 JSON（内置 184 条线路，脚本自带） |
+| `/api/tvbox` | TVBox 配置 JSON（内置 122 条线路，脚本自带） |
 | `/api/tvbox?format=list` | 线路数组 `[{name, api, type}]` |
 | `/api/tvbox?mode=repo` | 备用多仓地址 `{"urls":[…]}` |
 | `/tvbox/config.json` | 同一份配置的静态地址（不经函数，缓存更狠） |
@@ -137,12 +137,18 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 
 现在是**自带一体包**，不再从上游拉取：`/api/tvbox` 下发的是仓库里 `tvbox/config.json` 的内容，构建时只做一件事——把整个 `tvbox/` 目录拷进 `dist/`。
 
-1. 配置里 184 条线路，其中 180 条走 `https://api.073877.xyz/tvbox/api/drpy2.min.js`，`ext` 指向本站 `tvbox/js/` 下的规则脚本；3 条 csp 线路靠 `tvbox/jar/pg.jar`；
+1. 配置里 122 条线路，其中 118 条走 `https://api.073877.xyz/tvbox/api/drpy2.min.js`，`ext` 指向本站 `tvbox/js/` 下的规则脚本；3 条 csp 线路靠 `tvbox/jar/pg.jar`；
 2. 所有路径都是本站绝对地址，客户端不需要再访问 jsDelivr；
-3. 源清单做过一轮体检：失效的、成人向的、网盘搜索类的一律剔除，保留的 184 条里有 176 条实测可用，8 条要运行时才定主机；
+3. 源清单做过两轮体检：失效的、成人向的、网盘搜索类的一律剔除；上游整包里有 62 个脚本是「base64 套加密」的死文件（没密钥解不开），对应线路已停用；余下 118 条里 88 条源站首页可达；
 4. 配置带 `notice` 免责声明与 38 条广告域名黑名单（`ads` 字段），客户端支持公告的话开屏就会弹。
 
 改线路：直接编辑 `tvbox/config.json`，再 `node build.mjs`。新增脚本就丢进 `tvbox/js/`，配置里按 `https://api.073877.xyz/tvbox/js/xxx.js` 引用。
+
+### 脚本为什么必须明文
+
+上游整包里的 180 个脚本全被压成了 base64 文本：67 个是 base64(gzip(js))，51 个是 base64(js)，另 62 个是 base64(加密密文)、没有密钥无法还原。TVBox 的 drpy 引擎拿到 base64 字符串只会抛语法错误，于是**只有走 pg.jar 的 csp 线路（酷狗、KTV、音悦台）能用，其余 180 条全部打不开**。
+
+现在 `tvbox/js/` 下能解的都解成了明文 JS（gzip 的先解压），62 个解不开的已从 `tvbox/config.json` 停用。以后加脚本务必确认是明文：以 `H4sI` 开头、或整份就是一段纯 base64 的 `.js` 都不能用。
 
 线路由第三方维护，**会失效**，这是这类接口的常态。失效换一条即可，或把 `/api/tvbox?mode=repo` 填进支持多仓的客户端。
 

@@ -193,7 +193,7 @@ await cp(path.join(ROOT, 'logo'), path.join(OUT, 'logo'), { recursive: true })
 await cp(DATA_DIR, path.join(OUT, 'data'), { recursive: true })
 
 // TVBox：整份自带，构建只做拷贝，不再联网生成
-// tvbox/config.json 是成品配置（184 条线路），tvbox/js、api、jar 是它引用的脚本与爬虫
+// tvbox/config.json 是成品配置（122 条线路），tvbox/js、api、jar 是它引用的脚本与爬虫
 await cp(path.join(ROOT, 'tvbox'), path.join(OUT, 'tvbox'), { recursive: true })
 try {
   const cfg = await buildTvboxConfig()

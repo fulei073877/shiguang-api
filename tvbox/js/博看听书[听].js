@@ -1,1 +1,52 @@
-dmFyIHJ1bGUgPSB7CiAgICDnsbvlnos6ICflkKzkuaYnLAogICAgdGl0bGU6ICfljZrnnIvlkKzkuaYnLAogICAgaG9zdDogJ2h0dHBzOi8vYXBpLmJvb2thbi5jb20uY24nLAogICAgaG9tZVVybDogJy92b2ljZS9ib29rL2xpc3Q/aW5zdGFuY2VfaWQ9MjUzMDQmcGFnZT0xJmNhdGVnb3J5X2lkPTEzMDUmbnVtPTI0JywKICAgIHVybDogJy92b2ljZS9ib29rL2xpc3Q/aW5zdGFuY2VfaWQ9MjUzMDQmcGFnZT1meXBhZ2UmY2F0ZWdvcnlfaWQ9ZnljbGFzcyZudW09MjQnLAogICAgZGV0YWlsVXJsOiAnL3ZvaWNlL2FsYnVtL3VuaXRzP2FsYnVtX2lkPWZ5aWQmcGFnZT0xJm51bT0yMDAmb3JkZXI9MScsCiAgICBzZWFyY2hVcmw6ICdodHRwczovL2VzLmJvb2thbi5jb20uY24vYXBpL3YzL3ZvaWNlL2Jvb2s/aW5zdGFuY2VJZD0yNTMwNCZrZXl3b3JkPSoqJnBhZ2VOdW09ZnlwYWdlJmxpbWl0TnVtPTIwJywKICAgIHNlYXJjaGFibGU6IDIsCiAgICBxdWlja1NlYXJjaDogMCwKICAgIGNsYXNzX25hbWU6ICflsJHlubTor7vniakm5YS/56ul5paH5a2mJuWbveWtpue7j+WFuCbmlofoibrlsJHlubQm6IKy5YS/5b+D57uPJuW/g+eQhuWTsuWtpibpnZLmmKXlirHlv5cm5Y6G5Y+y5bCP6K+0JuaVheS6i+S8mibpn7PkuZDmiI/liacm55u45aOw6K+E5LmmJywKICAgIGNsYXNzX3VybDogJzEzMDUmMTMwNCYxMzIwJjEzMDYmMTMwOSYxMzEwJjEzMDcmMTMxMiYxMzAzJjEzMTcmMTMxOScsCiAgICBoZWFkZXJzOiB7J1VzZXItQWdlbnQnOiAnTU9CSUxFX1VBJ30sCiAgICDmjqjojZA6ICcqJywKICAgIOS4gOe6pzogJ2pzb246ZGF0YS5saXN0O25hbWU7Y292ZXI7ZXh0cmEuYXV0aG9yO2lkJywKICAgIOS6jOe6pzogYGpzOgogICAgICAgIGxldCBkID0gW107CiAgICAgICAgVk9EID0gewogICAgICAgICAgICB2b2RfdXJsOiBpbnB1dCwKICAgICAgICAgICAgdm9kX25hbWU6ICIiLAogICAgICAgICAgICB2b2RfYWN0b3I6ICIiLAogICAgICAgICAgICB2b2RfeWVhcjogIiIsCiAgICAgICAgICAgIHZvZF9kaXJlY3RvcjogIiIKICAgICAgICB9OwogICAgICAgIGxldCBwbGF5bGlzdHMgPSBbXTsKICAgICAgICBsZXQgZGF0YSA9IEpTT04ucGFyc2UocmVxdWVzdChpbnB1dCkpLmRhdGE7CiAgICAgICAgVk9ELnZvZF9uYW1lID0gZGF0YS5saXN0WzBdLmlkOwogICAgICAgIFZPRC52b2RfYWN0b3IgPSAi4pa277iP5Yib5bu65LqOIiArIGRhdGEubGlzdFswXS5jcmVhdGVkX2F0OwogICAgICAgIFZPRC52b2RfeWVhciA9IGRhdGEubGlzdFswXS5jcmVhdGVkX2F0LnNwbGl0KCItIilbMF07CiAgICAgICAgVk9ELnZvZF9kaXJlY3RvciA9ICLilrbvuI/mm7TmlrDkuo4iICsgZGF0YS5saXN0WzBdLnVwZGF0ZWRfYXQ7CiAgICAgICAgbGV0IHRvdGFsID0gZGF0YS50b3RhbDsKICAgICAgICBwbGF5bGlzdHMgPSBkYXRhLmxpc3Q7CiAgICAgICAgaWYgKHRvdGFsID4gMjAwKSB7CiAgICAgICAgICAgIGZvciAobGV0IGkgPSAyOyBpIDwgdG90YWwgLyAyMDAgKyAxOyBpKyspIHsKICAgICAgICAgICAgICAgIGxldCBsaXN0VXJsID0gaW5wdXQuc3BsaXQoIiYiKVswXSArICImcGFnZT0iICsgaSArICImbnVtPTIwMCZvcmRlcj0xIjsKICAgICAgICAgICAgICAgIGxldCBkYXRhID0gSlNPTi5wYXJzZShyZXF1ZXN0KGxpc3RVcmwpKS5kYXRhOwogICAgICAgICAgICAgICAgcGxheWxpc3RzID0gcGxheWxpc3RzLmNvbmNhdChkYXRhLmxpc3QpCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgcGxheWxpc3RzLmZvckVhY2goZnVuY3Rpb24oaXQpIHsKICAgICAgICAgICAgZC5wdXNoKHsKICAgICAgICAgICAgICAgIHRpdGxlOiBpdC50aXRsZSwKICAgICAgICAgICAgICAgIHVybDogaXQuZmlsZQogICAgICAgICAgICB9KQogICAgICAgIH0pOwogICAgICAgIFZPRC52b2RfcGxheV9mcm9tID0gImJvb2thbiI7CiAgICAgICAgVk9ELnZvZF9wbGF5X3VybCA9IGQubWFwKGZ1bmN0aW9uKGl0KSB7CiAgICAgICAgICAgIHJldHVybiBpdC50aXRsZSArICIkIiArIGl0LnVybAogICAgICAgIH0pLmpvaW4oIiMiKTsKICAgIGAsCiAgICDmkJzntKI6ICcqJywKfQ==
+var rule = {
+    类型: '听书',
+    title: '博看听书',
+    host: 'https://api.bookan.com.cn',
+    homeUrl: '/voice/book/list?instance_id=25304&page=1&category_id=1305&num=24',
+    url: '/voice/book/list?instance_id=25304&page=fypage&category_id=fyclass&num=24',
+    detailUrl: '/voice/album/units?album_id=fyid&page=1&num=200&order=1',
+    searchUrl: 'https://es.bookan.com.cn/api/v3/voice/book?instanceId=25304&keyword=**&pageNum=fypage&limitNum=20',
+    searchable: 2,
+    quickSearch: 0,
+    class_name: '少年读物&儿童文学&国学经典&文艺少年&育儿心经&心理哲学&青春励志&历史小说&故事会&音乐戏剧&相声评书',
+    class_url: '1305&1304&1320&1306&1309&1310&1307&1312&1303&1317&1319',
+    headers: {'User-Agent': 'MOBILE_UA'},
+    推荐: '*',
+    一级: 'json:data.list;name;cover;extra.author;id',
+    二级: `js:
+        let d = [];
+        VOD = {
+            vod_url: input,
+            vod_name: "",
+            vod_actor: "",
+            vod_year: "",
+            vod_director: ""
+        };
+        let playlists = [];
+        let data = JSON.parse(request(input)).data;
+        VOD.vod_name = data.list[0].id;
+        VOD.vod_actor = "▶️创建于" + data.list[0].created_at;
+        VOD.vod_year = data.list[0].created_at.split("-")[0];
+        VOD.vod_director = "▶️更新于" + data.list[0].updated_at;
+        let total = data.total;
+        playlists = data.list;
+        if (total > 200) {
+            for (let i = 2; i < total / 200 + 1; i++) {
+                let listUrl = input.split("&")[0] + "&page=" + i + "&num=200&order=1";
+                let data = JSON.parse(request(listUrl)).data;
+                playlists = playlists.concat(data.list)
+            }
+        }
+        playlists.forEach(function(it) {
+            d.push({
+                title: it.title,
+                url: it.file
+            })
+        });
+        VOD.vod_play_from = "bookan";
+        VOD.vod_play_url = d.map(function(it) {
+            return it.title + "$" + it.url
+        }).join("#");
+    `,
+    搜索: '*',
+}

@@ -1,1 +1,30 @@
-dmFyIHJ1bGUgPSB7CiAgICB0aXRsZTogJ+enjeWtkOmfs+S5kFvlkKxdJywKICAgIGhvc3Q6ICdodHRwczovL3d3dy56ejEyMy5jb20nLAogICAgaG9tZVVybDogJy9saXN0L21zem0uaHRtP3BhZ2U9MScsCiAgICB1cmw6ICcvZnljbGFzcy5odG0/cGFnZT1meXBhZ2UnLAogICAgc2VhcmNoYWJsZTogMiwKICAgIHF1aWNrU2VhcmNoOiAwLAogICAgaGVhZGVyczogewogICAgICAgICdVc2VyLUFnZW50JzogJ01PQklMRV9VQScsCiAgICAgICAgJ3JlZmVyZXInOiAnaHR0cHM6Ly93d3cuenoxMjMuY29tLycsCiAgICB9LAogICAgY2xhc3NfcGFyc2U6ICcuYXNpZGUtbWVudS1saXN0LmNoYW5uZWwmJltocmVmKj1saXN0XTthJiZUZXh0O2EmJmhyZWY7LihsaXN0LiopLmh0bScsCiAgICBwbGF5X3BhcnNlOiB0cnVlLAogICAgbGF6eTogJGpzLnRvU3RyaW5nKCgpID0+IHsKICAgICAgICBpbnB1dCA9IGlucHV0LnJlcGxhY2UoL3BsYXlcLyhcdyspXC5odG0vLCAnYWpheC8/YWN0PXNvbmdpbmZvJmlkPSQxJmxhbmc9Jyk7CiAgICAgICAgbG9nKGlucHV0KTsKICAgICAgICBsZXQgbXAzID0gSlNPTi5wYXJzZShyZXF1ZXN0KGlucHV0KSkuZGF0YS5tcDM7CiAgICAgICAgaW5wdXQgPSB7cGFyc2U6IDAsIHVybDogbXAzLCBoZWFkZXI6IHJ1bGUuaGVhZGVyc307CiAgICB9KSwKICAgIGxpbWl0OiA2LAogICAgLy8gIOWbvueJh+adpea6kDonQFJlZmVyZXI9aHR0cHM6Ly93d3cuenoxMjMuY29tLycsCiAgICDmjqjojZA6ICIqIiwKICAgIOS4gOe6pzogJy5tb2JpbGUtbGlzdCYmLm1vYmlsZS1saXN0LWl0ZW07LnNvbmduYW1lJiZUZXh0Oy5sYXp5bG9hZCYmZGF0YS1zcmM7LmF1dGhvcm5hbWUmJlRleHQ7YSYmaHJlZicsCiAgICDkuoznuqc6ICcqJywKICAgIC8vIHNlYXJjaFVybDonL3NlYXJjaC8/a2V5PSoqJnBhZ2U9ZnlwYWdlJywKICAgIC8vIOaQnOe0ojonKicsCiAgICBzZWFyY2hVcmw6ICcvYWpheC8/YWN0PXNlYXJjaCZrZXk9KiombGFuZz0nLAogICAgZGV0YWlsVXJsOiAnL3BsYXkvZnlpZC5odG1sJywKICAgIOaQnOe0ojogJ2pzb246ZGF0YTttbmFtZTtwaWM7c25hbWU7aWQnLAp9
+var rule = {
+    title: '种子音乐[听]',
+    host: 'https://www.zz123.com',
+    homeUrl: '/list/mszm.htm?page=1',
+    url: '/fyclass.htm?page=fypage',
+    searchable: 2,
+    quickSearch: 0,
+    headers: {
+        'User-Agent': 'MOBILE_UA',
+        'referer': 'https://www.zz123.com/',
+    },
+    class_parse: '.aside-menu-list.channel&&[href*=list];a&&Text;a&&href;.(list.*).htm',
+    play_parse: true,
+    lazy: $js.toString(() => {
+        input = input.replace(/play\/(\w+)\.htm/, 'ajax/?act=songinfo&id=$1&lang=');
+        log(input);
+        let mp3 = JSON.parse(request(input)).data.mp3;
+        input = {parse: 0, url: mp3, header: rule.headers};
+    }),
+    limit: 6,
+    //  图片来源:'@Referer=https://www.zz123.com/',
+    推荐: "*",
+    一级: '.mobile-list&&.mobile-list-item;.songname&&Text;.lazyload&&data-src;.authorname&&Text;a&&href',
+    二级: '*',
+    // searchUrl:'/search/?key=**&page=fypage',
+    // 搜索:'*',
+    searchUrl: '/ajax/?act=search&key=**&lang=',
+    detailUrl: '/play/fyid.html',
+    搜索: 'json:data;mname;pic;sname;id',
+}

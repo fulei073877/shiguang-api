@@ -1,1 +1,29 @@
-dmFyIHJ1bGUgPSB7CiAgICDmqKHmnb86ICfoh6rliqgnLAogICAg5qih5p2/5L+u5pS5OiAkanMudG9TdHJpbmcoKCkgPT4gewogICAgICAgIE9iamVjdC5hc3NpZ24obXViYW4u6Ieq5YqoLuS6jOe6pywgewogICAgICAgICAgICB0YWJfdGV4dDogJ2Rpdi0tc21hbGwmJlRleHQnLAogICAgICAgIH0pOwogICAgfSksCiAgICB0aXRsZTogJ+WJp+WciOWciFvoh6rliqhdJywKICAgIGhvc3Q6ICdodHRwczovL3d3dy5qcXF6eC5jYy8nLAogICAgdXJsOiAnL3ZvZHNob3cvaWQvZnljbGFzcy9wYWdlL2Z5cGFnZS5odG1sJywKICAgIHNlYXJjaFVybDogJy92b2RzZWFyY2gqKi9wYWdlL2Z5cGFnZS5odG1sJywKICAgIGNsYXNzX3BhcnNlOiAnLm5hdmJhci1pdGVtcyBsaTpndCgxKTpsdCg4KTthJiZUZXh0O2EmJmhyZWY7LiovKC4qPylcLmh0bWwnLAogICAgY2F0ZV9leGNsdWRlOiAn5LuK5pel5pu05pawfOeDreamnCcsCiAgICBwYXJzZV91cmw6ICdodHRwczovLzEzNy4yMjAuMTgzLjEwMi9qeC93ZWJjbG91ZC5waHA/dmlkPScsCiAgICBsYXp5OiAkanMudG9TdHJpbmcoKCkgPT4gewogICAgICAgIGxldCBrY29kZSA9IEpTT04ucGFyc2UocmVxdWVzdChpbnB1dCkubWF0Y2goL3ZhciBwbGF5ZXJfLio/PSguKj8pPC8pWzFdKTsKICAgICAgICBsZXQga3VybCA9IGtjb2RlLnVybDsKICAgICAgICAvLyBsb2coa3VybCk7CiAgICAgICAgaW5wdXQgPSBydWxlLnBhcnNlX3VybCArIGt1cmw7CiAgICAgICAgbGV0IGluaXRfanMgPSBgT2JqZWN0LmRlZmluZVByb3BlcnRpZXMobmF2aWdhdG9yLCB7cGxhdGZvcm06IHtnZXQ6ICgpID0+ICdpUGhvbmUnfX0pO09iamVjdC5kZWZpbmVQcm9wZXJ0eSh3aW5kb3csICdzZWxmJywge2dldDogKCk9PiB7cmV0dXJuIHt9O319KTtPYmplY3QuZGVmaW5lUHJvcGVydHkoZ2xvYmFsVGhpcywgJ3NlbGYnLCB7Z2V0OiAoKT0+IHtyZXR1cm4ge307fX0pO2A7CiAgICAgICAgaW5wdXQgPSB7CiAgICAgICAgICAgIHBhcnNlOiAxLAogICAgICAgICAgICB1cmw6IGlucHV0LAogICAgICAgICAgICAvLyBqczogYHRyeXtsb2NhdGlvbi5ocmVmID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgiaWZyYW1lIilbMl0uc3JjO31jYXRjaChlcnIpIHt9ZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiI3N0YXJ0IikuY2xpY2soKWAsCiAgICAgICAgICAgIGpzOiBgZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiI3N0YXJ0IikuY2xpY2soKWAsCiAgICAgICAgICAgIHBhcnNlX2V4dHJhOiAnJmluaXRfc2NyaXB0PScgKyBlbmNvZGVVUklDb21wb25lbnQoYmFzZTY0RW5jb2RlKGluaXRfanMpKSwKICAgICAgICB9CiAgICB9KSwKfQ==
+var rule = {
+    模板: '自动',
+    模板修改: $js.toString(() => {
+        Object.assign(muban.自动.二级, {
+            tab_text: 'div--small&&Text',
+        });
+    }),
+    title: '剧圈圈[自动]',
+    host: 'https://www.jqqzx.cc/',
+    url: '/vodshow/id/fyclass/page/fypage.html',
+    searchUrl: '/vodsearch**/page/fypage.html',
+    class_parse: '.navbar-items li:gt(1):lt(8);a&&Text;a&&href;.*/(.*?)\.html',
+    cate_exclude: '今日更新|热榜',
+    parse_url: 'https://137.220.183.102/jx/webcloud.php?vid=',
+    lazy: $js.toString(() => {
+        let kcode = JSON.parse(request(input).match(/var player_.*?=(.*?)</)[1]);
+        let kurl = kcode.url;
+        // log(kurl);
+        input = rule.parse_url + kurl;
+        let init_js = `Object.defineProperties(navigator, {platform: {get: () => 'iPhone'}});Object.defineProperty(window, 'self', {get: ()=> {return {};}});Object.defineProperty(globalThis, 'self', {get: ()=> {return {};}});`;
+        input = {
+            parse: 1,
+            url: input,
+            // js: `try{location.href = document.querySelectorAll("iframe")[2].src;}catch(err) {}document.querySelector("#start").click()`,
+            js: `document.querySelector("#start").click()`,
+            parse_extra: '&init_script=' + encodeURIComponent(base64Encode(init_js)),
+        }
+    }),
+}

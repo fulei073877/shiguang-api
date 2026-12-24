@@ -1,1 +1,81 @@
-dmFyIHJ1bGUgPSB7CiAgICB0aXRsZTogJ+m6u+mbgOinhumikVvkvJhdJywKICAgIGhvc3Q6ICdodHRwczovL3d3dy5tcXR2LmNjJywKICAgIHBhcnNlX3VybDogJ2h0dHBzOi8vcGxheWVyLm1xdHYuY2MvZnVuLz91cmw9JywKICAgIHVybDogJy9saWJzL1ZvZExpc3QuYXBpLnBocD90eXBlPWZ5Y2xhc3MmcmFuaz1yYW5raG90JmNhdD0meWVhcj0mYXJlYT0mcGFnZT1meXBhZ2UnLAogICAgc2VhcmNoVXJsOiAnL2xpYnMvVm9kTGlzdC5hcGkucGhwP3NlYXJjaD0qKicsCiAgICAvL2RldGFpbFVybDonL2xpYnMvVm9kSW5mby5hcGkucGhwP2N0aWQ9ZnlpZCcsCiAgICBzZWFyY2hhYmxlOiAyLAogICAgcXVpY2tTZWFyY2g6IDAsCiAgICBmaWx0ZXJhYmxlOiAxLAogICAgZmlsdGVyOiAnJywKICAgIGZpbHRlcl91cmw6ICcnLAogICAgZmlsdGVyX2RlZjoge30sCiAgICBoZWFkZXJzOiB7CiAgICAgICAgJ1VzZXItQWdlbnQnOiAnTU9CSUxFX1VBJywKICAgIH0sCiAgICB0aW1lb3V0OiA1MDAwLAogICAgY2xhc3NfbmFtZTogJ+eUteW9sSbnlLXop4bliacm57u86Im6JuWKqOa8qycsCiAgICBjbGFzc191cmw6ICdtb3ZpZSZ0diZ2YSZjdCcsCiAgICBjYXRlX2V4Y2x1ZGU6ICcnLAogICAgcGxheV9wYXJzZTogdHJ1ZSwKICAgIGlzX3ZpZGVvOiAnb2JqL3RvcycsCiAgICBsYXp5OiAkanMudG9TdHJpbmcoKCkgPT4gewogICAgICAgIGlucHV0ID0gewogICAgICAgICAgICBwYXJzZTogMSwKICAgICAgICAgICAgdXJsOiBydWxlLnBhcnNlX3VybCArIGlucHV0LAogICAgICAgICAgICBqczogIiQoJy5wbGF5ZXItYnRuJykuY2xpY2soKSIsCiAgICAgICAgICAgIHBhcnNlX2V4dHJhOiAnJmlzX3BjPTEmY3VzdG9tX3JlZ2V4PScgKyBydWxlLmlzX3ZpZGVvCiAgICAgICAgfTsKICAgIH0pLAogICAgZG91YmxlOiB0cnVlLAogICAg5o6o6I2QOiAnJywKICAgIOmihOWkhOeQhjogJGpzLnRvU3RyaW5nKCgpID0+IHsKICAgICAgICBsZXQgeHJlcXVlc3QgPSByZXF1ZXN0OwogICAgICAgIChmdW5jdGlvbigpIHsKICAgICAgICAgICAgcmVxdWVzdCA9IGZ1bmN0aW9uKHVybCwgb2JqKSB7CiAgICAgICAgICAgICAgICBmdW5jdGlvbiBzZXRDb29raWUoKSB7CiAgICAgICAgICAgICAgICAgICAgbGV0IHsKICAgICAgICAgICAgICAgICAgICAgICAgY29va2llCiAgICAgICAgICAgICAgICAgICAgfSA9IHJlcUNvb2tpZShIT1NUKTsKICAgICAgICAgICAgICAgICAgICBydWxlLmhlYWRlcnNbImNvb2tpZSJdID0gY29va2llOwogICAgICAgICAgICAgICAgICAgIHJldHVybiBydWxlLmhlYWRlcnM7CiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICBsZXQgcmVzdWx0ID0geHJlcXVlc3QodXJsLCBvYmopOwogICAgICAgICAgICAgICAgaWYgKHJlc3VsdCA9PSAiIikgewogICAgICAgICAgICAgICAgICAgIHJlc3VsdCA9IHhyZXF1ZXN0KHVybCwgewogICAgICAgICAgICAgICAgICAgICAgICBoZWFkZXJzOiBzZXRDb29raWUoKQogICAgICAgICAgICAgICAgICAgIH0pOwogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgcmV0dXJuIHJlc3VsdDsKICAgICAgICAgICAgfQogICAgICAgIH0pKCkKICAgIH0pLAogICAg5LiA57qnOiAnanNvbjpkYXRhO3RpdGxlO2ltZztyZW1hcms7dXJsO2Rlc2MnLAogICAg5LqM57qnOiAkanMudG9TdHJpbmcoKCkgPT4gewogICAgICAgIFZPRCA9IHt9OwogICAgICAgIGxvZyhpbnB1dCk7CiAgICAgICAgbGV0IGN0aWQgPSBpbnB1dC5tYXRjaCgvLipcLyhcZCspLylbMV07CiAgICAgICAgLy8gbG9nKGN0aWQpOwoKICAgICAgICBsZXQgZGV0YWlsVXJsID0gJ2h0dHBzOi8vd3d3Lm1xdHYuY2MvbGlicy9Wb2RJbmZvLmFwaS5waHA/Y3RpZD0nICsgY3RpZDsKICAgICAgICBsb2coJ2RldGFpbFVybDonICsgZGV0YWlsVXJsKTsKICAgICAgICBsZXQgaHRtbCA9IHJlcXVlc3QoZGV0YWlsVXJsKTsKICAgICAgICBsZXQganNvbiA9IEpTT04ucGFyc2UoaHRtbCk7CiAgICAgICAgLy8gbG9nKGpzb24pOwogICAgICAgIFZPRC52b2RfbmFtZSA9IGpzb24uZGF0YS50aXRsZTsKICAgICAgICBWT0Qudm9kX2lkID0gaW5wdXQ7CiAgICAgICAgVk9ELnZvZF9waWMgPSBqc29uLmRhdGEuaW1nOwogICAgICAgIFZPRC52b2RfeWVhciA9IGpzb24uZGF0YS55ZWFyOwogICAgICAgIFZPRC52b2RfYXJlYSA9IGpzb24uZGF0YS5hcmVhOwogICAgICAgIFZPRC52b2RfcmVtYXJrcyA9IGpzb24uZGF0YS5yZW1hcms7CiAgICAgICAgVk9ELnZvZF9wbGF5X2Zyb20gPSBqc29uLmRhdGEucGxheWluZm8ubWFwKGl0ID0+IGl0LmNuc2l0ZSkuam9pbignJCQkJyk7CiAgICAgICAgbGV0IHBsYXlVcmxzID0gW107CiAgICAgICAganNvbi5kYXRhLnBsYXlpbmZvLmZvckVhY2goKGl0KSA9PiB7CiAgICAgICAgICAgIGxldCBwbGlzdCA9IGl0LnBsYXllci5tYXAoaXQgPT4gaXQubm8gKyAnJCcgKyBpdC51cmwpLmpvaW4oJyMnKTsKICAgICAgICAgICAgcGxheVVybHMucHVzaChwbGlzdCk7CiAgICAgICAgfSk7CiAgICAgICAgVk9ELnZvZF9wbGF5X3VybCA9IHBsYXlVcmxzLmpvaW4oJyQkJCcpOwogICAgfSksCiAgICDmkJzntKI6ICdqc29uOmRhdGEudm9kX2FsbFswXS5zaG93O3RpdGxlO2ltZztyZW1hcms7dXJsO2Rlc2MnLAp9Cg==
+var rule = {
+    title: '麻雀视频[优]',
+    host: 'https://www.mqtv.cc',
+    parse_url: 'https://player.mqtv.cc/fun/?url=',
+    url: '/libs/VodList.api.php?type=fyclass&rank=rankhot&cat=&year=&area=&page=fypage',
+    searchUrl: '/libs/VodList.api.php?search=**',
+    //detailUrl:'/libs/VodInfo.api.php?ctid=fyid',
+    searchable: 2,
+    quickSearch: 0,
+    filterable: 1,
+    filter: '',
+    filter_url: '',
+    filter_def: {},
+    headers: {
+        'User-Agent': 'MOBILE_UA',
+    },
+    timeout: 5000,
+    class_name: '电影&电视剧&综艺&动漫',
+    class_url: 'movie&tv&va&ct',
+    cate_exclude: '',
+    play_parse: true,
+    is_video: 'obj/tos',
+    lazy: $js.toString(() => {
+        input = {
+            parse: 1,
+            url: rule.parse_url + input,
+            js: "$('.player-btn').click()",
+            parse_extra: '&is_pc=1&custom_regex=' + rule.is_video
+        };
+    }),
+    double: true,
+    推荐: '',
+    预处理: $js.toString(() => {
+        let xrequest = request;
+        (function() {
+            request = function(url, obj) {
+                function setCookie() {
+                    let {
+                        cookie
+                    } = reqCookie(HOST);
+                    rule.headers["cookie"] = cookie;
+                    return rule.headers;
+                }
+                let result = xrequest(url, obj);
+                if (result == "") {
+                    result = xrequest(url, {
+                        headers: setCookie()
+                    });
+                }
+                return result;
+            }
+        })()
+    }),
+    一级: 'json:data;title;img;remark;url;desc',
+    二级: $js.toString(() => {
+        VOD = {};
+        log(input);
+        let ctid = input.match(/.*\/(\d+)/)[1];
+        // log(ctid);
+
+        let detailUrl = 'https://www.mqtv.cc/libs/VodInfo.api.php?ctid=' + ctid;
+        log('detailUrl:' + detailUrl);
+        let html = request(detailUrl);
+        let json = JSON.parse(html);
+        // log(json);
+        VOD.vod_name = json.data.title;
+        VOD.vod_id = input;
+        VOD.vod_pic = json.data.img;
+        VOD.vod_year = json.data.year;
+        VOD.vod_area = json.data.area;
+        VOD.vod_remarks = json.data.remark;
+        VOD.vod_play_from = json.data.playinfo.map(it => it.cnsite).join('$$$');
+        let playUrls = [];
+        json.data.playinfo.forEach((it) => {
+            let plist = it.player.map(it => it.no + '$' + it.url).join('#');
+            playUrls.push(plist);
+        });
+        VOD.vod_play_url = playUrls.join('$$$');
+    }),
+    搜索: 'json:data.vod_all[0].show;title;img;remark;url;desc',
+}

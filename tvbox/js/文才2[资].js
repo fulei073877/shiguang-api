@@ -1,1 +1,57 @@
-dmFyIHJ1bGUgPSB7CiAgIOaooeadvzogJ+mHh+mbhjEnLAogICB0aXRsZTogJ+aWh+aJjTJb6LWEXScsCiAgIGhvc3Q6ICdodHRwczovL2FwaS56ZXFhaHQuY29tJywKICAgaG9tZVRpZDogJzc1JywKICAgdXJsOiAnL2luZGV4LnBocC9hamF4L2RhdGE/bWlkPTEmdGlkPWZ5ZmlsdGVyJnBhZ2U9ZnlwYWdlJmxpbWl0PTIwJywKICAgc2VhcmNoVXJsOiAnL2luZGV4LnBocC9hamF4L3N1Z2dlc3Q/bWlkPTEmd2Q9KiombGltaXQ9MTAwJywKICAgZGV0YWlsVXJsOiAnaHR0cHM6Ly93d3cuY2Zrajg2LmNvbS9kZXRhaWwvZnlpZCcsCiAgIGZpbHRlcl91cmw6ICd7e2ZsLuWIhuexu319JywKICAgZmlsdGVyOiAnSDRzSUFBQUFBQUFBQTdXU3dVNkRRQkNHN3o0RjJUT0hGaWhVWDhWNDZJR1QycHNtcG1saVM2akFRYTB4cUxXSnB3YXFUV292UnFIdDA4Q3V2SVdGVkliWjdyV0VBL0Q5dXp2Zk1KMERhWHVST2ptU2pqc1NPVFd2Tms4a2RRWnNFUk5aSXUzV3VWbDhjUU5xMmZtWHk5YlpoYm1OdHd0a2g1a1ZGaWgvSlZKWGxrcm1qemNyUzZZb21IcGhzaG9EVlJGbHdURDlpVXVxMWpCMUZ2OEZGV3QxUkdsL3h2d2hVQU9mTzdtcDd0emtLS2dXNTJKS2UvZjAyZ2VLejJYZW5LM2VnVFo0WC9aWU1jSysxUEpvZndSVXc5UjVUaUlYakxpZEJ3L1p5eFRXMW5GVnZYVTJXb012cHFuOWxjUmdwT1ZWbld4dUdjWkQyZGQ0dks2U0tLaE9TSjJ6bmdWc2ZZc0NXSngrejlPN1R4VGdKdUZwa3IxTnF3RmRFZWlqUUhPM0ErcGVPOERpNWE4YlFRR0hBa2N1WTlRRW1ueEdFVFNUejZpQ2J2QVpiYmNoMm41SHdndnA4Z01LYUlqK0taZlJSWlBEWll5dFNPSFIvUVAvc2NXTEFRVUFBQT09JywKICAgZmlsdGVyX2RlZjogewogICAgIDE6IHsg5YiG57G7OiAnMScgfSwyOiB7IOWIhuexuzogJzInIH0sMzogeyDliIbnsbs6ICczJyB9LDQ6IHsg5YiG57G7OiAnNCcgfQogICAgfSwKICAgaGVhZGVyczogewogICAgICAnVXNlci1BZ2VudCc6ICdQQ19VQScsCiAgICAgICdSZWZlcmVyJzogJ2h0dHBzOi8vd3d3LmNma2o4Ni5jb20vJwogICB9LAogICDmkJzntKI6ICdqc29uOmxpc3Q7bmFtZTtwaWM7O2lkJywKICAg5Zu+54mH5pu/5o2iOiAnaHR0cHM6Ly9hcGkuemVxYWh0LmNvbT0+aHR0cHM6Ly9vYnMuZ2R1YW1vZS5jb20nLAogICDkuoznuqc6IHsKICAgICAgdGl0bGU6ICcudGl0bGUmJlRleHQ7JywKICAgICAgaW1nOiAnJywKICAgICAgZGVzYzogJzs7OzsnLAogICAgICBjb250ZW50OiAnLndyYXBwZXJfbW9yZV90ZXh0JiZUZXh0JywKICAgICAgdGFiczogJy5wbGF5ZXJfbmFtZScsCiAgICAgIGxpc3RzOiAnLmxpc3RpdGVtIGEnLAogICB9LAogICBsYXp5OiAkanMudG9TdHJpbmcoKCkgPT4gewogICAgICBsZXQgdXJsX2lkID0gaW5wdXQuc3BsaXQoJy8nKVs1XTsKICAgICAgbGV0IGppc2h1X2lkID0gaW5wdXQuc3BsaXQoJy8nKVs3XTsKICAgICAgbGV0IHQgPSBuZXcgRGF0ZSgpLmdldFRpbWUoKTsKICAgICAgZXZhbChnZXRDcnlwdG9KUyk7CiAgICAgIGxldCBzaWdua2V5ID0gJ2lkPScgKyB1cmxfaWQgKyAnJm5pZD0nICsgamlzaHVfaWQgKyAnJmtleT1jYjgwODUyOWJhZTZiNmJlNDVlY2ZhYjI5YTQ4ODliYyZ0PScgKyB0OwogICAgICBsZXQga2V5ID0gQ3J5cHRvSlMuU0hBMShDcnlwdG9KUy5NRDUoc2lnbmtleSkudG9TdHJpbmcoKSkudG9TdHJpbmcoKTsKICAgICAgbGV0IGpzb25fZGF0YSA9IEpTT04ucGFyc2UocmVxdWVzdCgnaHR0cHM6Ly93d3cuY2Zrajg2LmNvbS9hcGkvbXctbW92aWUvYW5vbnltb3VzL3ZpZGVvL2VwaXNvZGUvdXJsP2lkPScgKyB1cmxfaWQgKyAnJm5pZD0nICsgamlzaHVfaWQsIHsKICAgICAgICAgaGVhZGVyczogewogICAgICAgICAgICAnVXNlci1BZ2VudCc6IFBDX1VBLAogICAgICAgICAgICAnZGV2aWNlaWQnOiAnNThhODBjNTItMTM4Yy00OGZkLThlZGItMTM4ZmQ3NGQxMmM4JywKICAgICAgICAgICAgJ3NpZ24nOiBrZXksCiAgICAgICAgICAgICd0JzogdAogICAgICAgICB9CiAgICAgIH0pKTsKICAgICAgbGV0IHVybCA9IGpzb25fZGF0YS5kYXRhOwogICAgICBsb2codXJsKTsKICAgICAgaWYgKHVybCkgewogICAgICAgICBpbnB1dCA9IHsKICAgICAgICAgICAgcGFyc2U6IDAsCiAgICAgICAgICAgIHVybDogdXJsLAogICAgICAgICAgICBoZWFkZXI6IHJ1bGUuaGVhZGVycwogICAgICAgICB9OwogICAgICB9CgogICB9KSwKICAgY2xhc3NfbmFtZTogJ+eUteW9sSbnlLXop4Ym57u86Im6JuWKqOa8qycsCiAgIGNsYXNzX3VybDogJzEmMiYzJjQnLAogICBjbGFzc19wYXJzZTogJycKfQ==
+var rule = {
+   模板: '采集1',
+   title: '文才2[资]',
+   host: 'https://api.zeqaht.com',
+   homeTid: '75',
+   url: '/index.php/ajax/data?mid=1&tid=fyfilter&page=fypage&limit=20',
+   searchUrl: '/index.php/ajax/suggest?mid=1&wd=**&limit=100',
+   detailUrl: 'https://www.cfkj86.com/detail/fyid',
+   filter_url: '{{fl.分类}}',
+   filter: 'H4sIAAAAAAAAA7WSwU6DQBCG7z4F2TOHFihUX8V46IGT2psmpmliS6jAQa0xqLWJpwaqTWovRqHt08CuvIWFVIbZ7rWEA/D9uzvfMJ0DaXuROjmSjjsSOTWvNk8kdQZsERNZIu3WuVl8cQNq2fmXy9bZhbmNtwtkh5kVFih/JVJXlkrmjzcrS6YomHphshoDVRFlwTD9iUuq1jB1Fv8FFWt1RGl/xvwhUAOfO7mp7tzkKKgW52JKe/f02geKz2XenK3egTZ4X/ZYMcK+1PJofwRUw9R5TiIXjLidBw/ZyxTW1nFVvXU2WoMvpqn9lcRgpOVVnWxuGcZD2dd4vK6SKKhOSJ2zngVsfYsCWJx+z9O7TxTgJuFpkr1NqwFdEeijQHO3A+peO8Di5a8bQQGHAkcuY9QEmnxGETSTz6iCbvAZbbch2n5Hwgvp8gMKaIj+KZfRRZPDZYytSOHR/QP/scWLAQUAAA==',
+   filter_def: {
+     1: { 分类: '1' },2: { 分类: '2' },3: { 分类: '3' },4: { 分类: '4' }
+    },
+   headers: {
+      'User-Agent': 'PC_UA',
+      'Referer': 'https://www.cfkj86.com/'
+   },
+   搜索: 'json:list;name;pic;;id',
+   图片替换: 'https://api.zeqaht.com=>https://obs.gduamoe.com',
+   二级: {
+      title: '.title&&Text;',
+      img: '',
+      desc: ';;;;',
+      content: '.wrapper_more_text&&Text',
+      tabs: '.player_name',
+      lists: '.listitem a',
+   },
+   lazy: $js.toString(() => {
+      let url_id = input.split('/')[5];
+      let jishu_id = input.split('/')[7];
+      let t = new Date().getTime();
+      eval(getCryptoJS);
+      let signkey = 'id=' + url_id + '&nid=' + jishu_id + '&key=cb808529bae6b6be45ecfab29a4889bc&t=' + t;
+      let key = CryptoJS.SHA1(CryptoJS.MD5(signkey).toString()).toString();
+      let json_data = JSON.parse(request('https://www.cfkj86.com/api/mw-movie/anonymous/video/episode/url?id=' + url_id + '&nid=' + jishu_id, {
+         headers: {
+            'User-Agent': PC_UA,
+            'deviceid': '58a80c52-138c-48fd-8edb-138fd74d12c8',
+            'sign': key,
+            't': t
+         }
+      }));
+      let url = json_data.data;
+      log(url);
+      if (url) {
+         input = {
+            parse: 0,
+            url: url,
+            header: rule.headers
+         };
+      }
+
+   }),
+   class_name: '电影&电视&综艺&动漫',
+   class_url: '1&2&3&4',
+   class_parse: ''
+}

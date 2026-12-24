@@ -1,1 +1,28 @@
-H4sIAHYbdWcC/5VTz2vUQBS++1cECrubYCbbBT0kLKWCB6HiQfccZjOTZOjkR2dedjeVghcFQaUnD+LJS70KHqTgf9Nu+2c4k5l1U6sUJ4eZee973/fem5cFFo5oOHWmzst7jlrAgNPQGa4/fbx8/fby57frszfD+50rryQoTw5QyzAIlsslmvPJ7hit2uPAYhrBFSRIBSuCtE04ltJP2xpnFOVQcIuSFIsknxmsuaA6r/c0bmrgA2NeVoJMPc/eoK3p9AYHnutsJ8Z01LDk8HlnD52xsaWMAxUGZk05xYQKGdqK9RrOJBX+fkZLGKqcnj579OTgcTzbt1onZuvKiWsspO4QKtqG+YYsjgtaNg5nKGeE0NKXRZjBaOyGHEYP3AgPBi/oCvSeC5pGyAtGyNtz+02pOW435CAaaqwcH7dKzGI4K5h6g4fmtv7w9fr9qfI23CSzqAhnElDCVRNStoo4izzzWQJSNV0rtgIXP15dnZ/9rsdSKCWdbDcN+kAwYL8SLGMl5hGqWeKDKuhmWVbj4vxdx7ht72aojERSlaAaHceEAmbcQZ3bUv0dUju2g1ZCL1Zktykhb4q5g3TXeIXJH4n3ogmViQr/t15Ij0YT966sNGr3DpTvyxqX/4fcKPcytmhdszykkOS3EIDnUrtLvPC7syIau+opexj9uB1IQj8DPXzapUN2GOkF2dlfn36++v5FBe6YH+/ADsl2vE5+AVK3PNlMBAAA
+var rule = {
+    title: '暖光影视',
+    host: 'https://www.bl210.xyz/',
+    url: '/frim/fyclass-fypage.html',
+    searchUrl: '/search.php?page=fypage&searchword=**&searchtype=',
+    searchable: 2,
+    quickSearch: 0,
+    filterable: 0,
+    headers: {
+        'User-Agent': 'MOBILE_UA',
+    },
+    class_parse: '.myui-header__menu li.hidden-sm:gt(0):lt(5);a&&Text;a&&href;.*/(.*?).html',
+    play_parse: true,
+    lazy: '',
+    limit: 6,
+    推荐: 'ul.myui-vodlist.clearfix;li;*;*;*;*',
+    double: true,
+    一级: '.myui-vodlist li;a&&title;a&&data-original;.pic-text&&Text;a&&href',
+    二级: {
+        title: '.myui-content__detail .title&&Text;.myui-content__detail p a&&Text',
+        img: '.myui-content__thumb .lazyload&&data-original',
+        desc: ';.myui-content__detail p a:eq(2)&&Text;.myui-content__detail p a:eq(1)&&Text;.myui-content__detail p--span:eq(1)&&Text;.myui-content__detail p--span:eq(2)&&Text',
+        content: '.sketch&&Text',
+        tabs: '.nav-tabs:eq(0) li',
+        lists: '.stui-content__playlist:eq(#id) li',
+    },
+    搜索: '#searchList li;*;*;*;*',
+}

@@ -1,1 +1,11 @@
-H4sIAHUbdWcC/3VQu07DMBTd8xWe2qTUNqyJ+AYW2CpVN7ETB9lxZDtJK8TaiV9AgqmsrEGInyGFz8AJkZi4w32ec3R0r9JbnjkC1pZFFaomhYqoXW00+ewfvvrjGt0FyIeDdOv4zsVoycoWY6tAysXi2q+W6+A+SoIWDDKN5Ohyppxenk+PH54w6XnUpFM6yf1uODwNb/3w/vp9PMwnoe0oL5yrbUxp13WkhopB0YBhJNNqxjVGehhtNbNCdzTfZ9Lbx3Pk+xoK7hs6wy0Hk4mbP9I009UK4385k+K2BmNHr6SCNgWDS8eVRbKMCxdeRLH0+TxK4PcLYxWG5wkNNxt2Fo1f+QGTYVCXXQEAAA==
+Object.assign(muban.mxpro.二级, {
+    tab_text: 'div--small&&Text',
+});
+var rule = {
+    模板: 'mxpro',
+    title: '冠建影视',
+    host: 'https://www.pandaguard.com',
+    url: '/vodshow/fyclass--------fypage---/',
+    searchUrl: '/vodsearch/**----------fypage---/',
+    class_parse: '.navbar-items li:gt(1):lt(10);a&&Text;a&&href;/(\\d+)',
+}

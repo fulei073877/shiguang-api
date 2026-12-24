@@ -1,1 +1,14 @@
-H4sIAHYbdWcC/ytLLFIoKs1JVbBVqOZSAIJnKxY+m7vfSkH9Rfuqp10r1HXAoiWZJTmpVgpKz6dsfbp34/Pu6UoQ8Yz84hKgcEZJSUGxlb5+eXm5XkplSn66XllmAVRJaVEOUIV+WX5KSWVBqn5aZXJOYnGxblplQWJ6qj5UUXFqYlFyRihcKYSvr6WlCwcQDUAGqp7EJJDDjCBChaWZydnBYHErBQOoE1MTU1KLiq2g/gMBpdDi1CJdx/TUvBIloIUBzvGhjkpg2VqYd3NT80uBPjM1MIAaA3Z1fEFiUTEoHPQycnTzEsvU1HIyrXJKNMw0rRPV1EJSK0pAdEZRapq1npa+hp6WvSbItbUAbwxRMGYBAAA=
+var rule = {
+    模板: '自动',
+    title: "电影狗",
+    host: "https://www.dydog.vip",
+    url: "/vodtype/fyclass-fypage/",
+    searchUrl: "/vodsearch/**----------fypage---/",
+    searchable: 2,
+    quickSearch: 0,
+    headers: {
+        "User-Agent": "PC_UA"
+    },
+    timeout: 5000,
+    class_parse: ".hl-nav&&li:lt(6);a&&Text;a&&href;.*/(.*?)/",
+}

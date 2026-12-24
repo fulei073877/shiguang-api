@@ -1,1 +1,41 @@
-dmFyIHJ1bGUgPSB7CiAgICB0aXRsZTogJ0hEbW9saScsCiAgICBob3N0OiAnaHR0cHM6Ly93d3cuaGRtb2xpLnBybycsCiAgICB1cmw6ICcvc2VhcmNoLnBocD9wYWdlPWZ5cGFnZSZzZWFyY2h0eXBlPTUmdGlkPWZ5ZmlsdGVyJywKICAgIHNlYXJjaFVybDogJy9zZWFyY2gucGhwP3BhZ2U9ZnlwYWdlJnNlYXJjaHdvcmQ9Kiomc2VhcmNodHlwZT0nLAogICAgc2VhcmNoYWJsZTogMiwKICAgIHF1aWNrU2VhcmNoOiAwLAogICAgImZpbHRlcmFibGUiOiAxLAogICAgImZpbHRlciI6ICJINHNJQUFBQUFBQUFBKzJYM1c0U1FSVEgzMld2aVdWMytXekNrNWhlckdFVFVUNGlVbVBUTk5GaUtWQkRhYVBnQjlHckJ0cTB0dGlHQ0loOW1aM2Q4aGJ1TW1kbnprd204Y0o2WS9ieS8vK2RHV2JPbmpNbmJHdTZ0djV3VzN0cWIybnJtamVla3k4SFdrd3JXeVViNnhkV2NkTmVCWllGMnhmYVRveTZwRDF5RmdOd2s4ejJtbU8zdmdkMml0dkRJektkZzUxbXR2dTY2NzdxZ1ozaGR2T0RNMnVCbmVVLzJSdVExaEJzUGM0M241MlJ4WHV2dFI4aW5TOXBEZmx4ZElNdmFWOTZpelB3elRpK2xmY3VQS2ZweDI4RWhLYUw3UVhwNG5zTDZSSitVbjJsSjg5eW9KV0pDRERWeW12NEdMUXk2VDRHelZaL201RFpCVnBOTmIvem1OejJFYWFhSFczMzNPc2RvYU5ScmF5RDFlcVZadmhrbjMvNEFGUE5jT040K2ZFVVlhb1o3alRJNFhlRXFXWkhxN2ZkM1Uvb2FGU0hlUG4xMnBsMk9RYXRyTWtnYTFRclN5VEFWSWY0N3Jiclg1VmowTXBhRFU1T3RWQlBneXZ5ZG9icUtkUlNQVEZiYUwrOTBiSStrbDN2VjRkOFhvQnJWVzByQnc1UHlha1VBQTY3MXNGWUNnQ0g1YngvNGc3T2NRQTRMT0Q2U3RvQm5EREErWEVoQllERDd6Wng1ajBjQUk2UXZlbU5NMStnN0lWYXloNnovNXc5STI0a3dOdXlyV3B1cFJFMEpXaGlhRWpRd0ZDWG9JNWhYSUp4QlBXc0NQVXNoaGtKWmpCTVN6Q05ZVXFDS1F5VEVreGlLR1ZJeHhuU3BRenBQRU9sU3RYR2NLWHg5M1E3eDJSMnlMOG4wK0wzNUxid3V2WW55LzROdUpWcTNxN21hZ1YvRzFiVmwyOUlzeUh3ZkdYemtWVU9qckFSMDR6N21vcEJ1L0VSbFJUNmp2c3AzRTNJTjRVMlpMNlpVUGNPeW4zUVlpemU0RVhpelgvZXRjTEh3OHlxVzh6TVJITXVtblBSbkl2bVhEVG4vdTg1bDhCLy8vNnFMNFgyV0NzVkM4OXJhNFZ5M242Wk1CNDhycFdLNmlJWEFrMElqRVpQTkhyKzFlaUpIcy9vOGJ5ZngzUG5OMGRreThjOEV3QUEiLAogICJmaWx0ZXJfdXJsIjogInt7Zmwu57G75Z6LfX0me3tmbC7liafmg4V9fSZ7e2ZsLuWcsOWMun19Jnt7Zmwu5bm05Lu9fX0me3tmbC7mjpLluo99fSIsCiAgImZpbHRlcl9kZWYiOiB7CiAgICAiMSI6IHsKICAgICAgIuexu+WeiyI6ICIxIgogICAgfSwKICAgICIyIjogewogICAgICAi57G75Z6LIjogIjIiCiAgICB9LAogICAgIjQxIjogewogICAgICAi57G75Z6LIjogIjQxIgogICAgfQogIH0sCiAgICBoZWFkZXJzOiB7CiAgICAgICAgJ1VzZXItQWdlbnQnOiAnTU9CSUxFX1VBJywKICAgIH0sCiAgICBjbGFzc19wYXJzZTogJy5teXVpLWhlYWRlcl9fbWVudSBsaTthJiZUZXh0O2EmJmhyZWY7aW5kZXgoXFxkKylcLmh0bWwnLAogICAgcGxheV9wYXJzZTogdHJ1ZSwKICAgIGxhenk6ICcnLAogICAgbGltaXQ6IDYsCiAgICDmjqjojZA6ICd1bC5teXVpLXZvZGxpc3QuY2xlYXJmaXg7bGk7YSYmdGl0bGU7YSYmZGF0YS1vcmlnaW5hbDsucGljLXRleHQmJlRleHQ7YSYmaHJlZicsCiAgICBkb3VibGU6IHRydWUsCiAgICDkuIDnuqc6ICcubXl1aS12b2RsaXN0IGxpO2EmJnRpdGxlO2EmJmRhdGEtb3JpZ2luYWw7LnBpYy10ZXh0JiZUZXh0O2EmJmhyZWYnLAogICAg5LqM57qnOiB7CiAgICAgICAgdGl0bGU6ICcubXl1aS1jb250ZW50X19kZXRhaWwgLnRpdGxlJiZUZXh0Oy5teXVpLWNvbnRlbnRfX2RldGFpbCBwOmVxKC0yKSYmVGV4dCcsCiAgICAgICAgaW1nOiAnLm15dWktY29udGVudF9fdGh1bWIgLmxhenlsb2FkJiZkYXRhLW9yaWdpbmFsJywKICAgICAgICBkZXNjOiAnLm15dWktY29udGVudF9fZGV0YWlsIHA6ZXEoMCkmJlRleHQ7Lm15dWktY29udGVudF9fZGV0YWlsIHA6ZXEoMSkmJlRleHQ7Lm15dWktY29udGVudF9fZGV0YWlsIHA6ZXEoMikmJlRleHQnLAogICAgICAgIGNvbnRlbnQ6ICcuY29udGVudCYmVGV4dCcsCiAgICAgICAgdGFiczogJy5uYXYtdGFiczplcSgwKSBsaScsCiAgICAgICAgbGlzdHM6ICcubXl1aS1jb250ZW50X19saXN0OmVxKCNpZCkgbGknLAogICAgfSwKICAgIOaQnOe0ojogJyNzZWFyY2hMaXN0IGxpO2EmJnRpdGxlOy5sYXp5bG9hZCYmZGF0YS1vcmlnaW5hbDsucGljLXRleHQudGV4dC1yaWdodCYmVGV4dDthJiZocmVmOy5kZXRhaWwmJnA6ZXEoMykmJlRleHQnLAp9
+var rule = {
+    title: 'HDmoli',
+    host: 'https://www.hdmoli.pro',
+    url: '/search.php?page=fypage&searchtype=5&tid=fyfilter',
+    searchUrl: '/search.php?page=fypage&searchword=**&searchtype=',
+    searchable: 2,
+    quickSearch: 0,
+    "filterable": 1,
+    "filter": "H4sIAAAAAAAAA+2X3W4SQRTH32WviWV3+WzCk5herGETUT4iUmPTNNFiKVBDaaPgB9GrBtq0ttiGCIh9mZ3d8hbuMmdnzkwm8cJ6Y/by//+dGWbOnjMnbGu6tv5wW3tqb2nrmjeeky8HWkwrWyUb6xdWcdNeBZYF2xfaToy6pD1yFgNwk8z2mmO3vgd2itvDIzKdg51mtvu6677qgZ3hdvODM2uBneU/2RuQ1hBsPc43n52RxXuvtR8inS9pDflxdIMvaV96izPwzTi+lfcuPKfpx28EhKaL7QXp4nsL6RJ+Un2lJ89yoJWJCDDVymv4GLQy6T4GzVZ/m5DZBVpNNb/zmNz2EaaaHW333OsdoaNRrayD1eqVZvhkn3/4AFPNcON4+fEUYaoZ7jTI4XeEqWZHq7fd3U/oaFSHePn12pl2OQatrMkga1QrSyTAVIf47rbrX5Vj0MpaDU5OtVBPgyvydobqKdRSPTFbaL+90bI+kl3vV4d8XoBrVW0rBw5PyakUAA671sFYCgCH5bx/4g7OcQA4LOD6StoBnDDA+XEhBYDD7zZx5j0cAI6QvemNM1+g7IVayh6z/5w9I24kwNuyrWpupRE0JWhiaEjQwFCXoI5hXIJxBPWsCPUshhkJZjBMSzCNYUqCKQyTEkxiKGVIxxnSpQzpPEOlStXGcKXx93Q7x2R2yL8n0+L35LbwuvYny/4NuJVq3q7magV/G1bVl29IsyHwfGXzkVUOjrAR04z7mopBu/ERlRT6jvsp3E3IN4U2ZL6ZUPcOyn3QYize4EXizX/etcLHw8yqW8zMRHMumnPRnIvmXDTn/u85l8B///6qL4X2WCsVC89ra4Vy3n6ZMB48rpWK6iIXAk0IjEZPNHr+1eiJHs/o8byfx3PnN0dky8c8EwAA",
+  "filter_url": "{{fl.类型}}&{{fl.剧情}}&{{fl.地区}}&{{fl.年份}}&{{fl.排序}}",
+  "filter_def": {
+    "1": {
+      "类型": "1"
+    },
+    "2": {
+      "类型": "2"
+    },
+    "41": {
+      "类型": "41"
+    }
+  },
+    headers: {
+        'User-Agent': 'MOBILE_UA',
+    },
+    class_parse: '.myui-header__menu li;a&&Text;a&&href;index(\\d+)\.html',
+    play_parse: true,
+    lazy: '',
+    limit: 6,
+    推荐: 'ul.myui-vodlist.clearfix;li;a&&title;a&&data-original;.pic-text&&Text;a&&href',
+    double: true,
+    一级: '.myui-vodlist li;a&&title;a&&data-original;.pic-text&&Text;a&&href',
+    二级: {
+        title: '.myui-content__detail .title&&Text;.myui-content__detail p:eq(-2)&&Text',
+        img: '.myui-content__thumb .lazyload&&data-original',
+        desc: '.myui-content__detail p:eq(0)&&Text;.myui-content__detail p:eq(1)&&Text;.myui-content__detail p:eq(2)&&Text',
+        content: '.content&&Text',
+        tabs: '.nav-tabs:eq(0) li',
+        lists: '.myui-content__list:eq(#id) li',
+    },
+    搜索: '#searchList li;a&&title;.lazyload&&data-original;.pic-text.text-right&&Text;a&&href;.detail&&p:eq(3)&&Text',
+}

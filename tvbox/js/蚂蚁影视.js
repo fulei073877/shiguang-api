@@ -1,1 +1,31 @@
-H4sIAHYbdWcC/81U3W7TMBS+5ymiIrmA5gYQ4qLVhABxgQTiAnZduYnbmCZxSJx2Y0IqCAZFBQYaf2MSEoJ1MFiZNEQpFF5mTrq3wHaykVEQQuICS23sc77vnOPz4wbyNT+0sTapze7RxGKE2bio5UeL10aLV/lwfdSdy08olUUDJjQWY15Q1PVms1k4Um8YZsEwUoSuC5CDp3y7+CsYdVJcKABaXq/OGDYKAp24Jp4uV2c8VMPlZBUs5tgpOsDIN6yphKOwBc/yjgWTDWrCRAmbJjxwAHowMTLORhV5q8MTuh496fH5ZT7fixdW+I0Vvt6K5pfijRcJ+lJIjPp5RSlqB3+Gf1vdaj3PwqvEZthPjI+hb83F65/jd8+2Wu00gRiZ2A+K2qyux8P78erTePH6qPcxWr/GX25M8LVO9HAjWuhFnatRuxUttYV6gvf7vL8cIv6gY1BaJzhQtuTKTwXYh8dr2GV5kZuz506cPnOqPHU8vXlakdxJRcsVtVySCxdjc5LWcwp0JcGqQpRd5MjaxwsfROGB+Iji83YXxJ+/jNoDwG+vRF9WQTx4w4cP4/ZNwJ8NNwddsLX8NOr3AL/3Pvr0FWw9fy3kIHr8Klp6C6K33fjrXRB9+MhfPspnnSVN4NAGYA1QDV1gIJ9R6oKLxA49glxQC6mB3IshmBanWk38xJ4h0lRCS5xDKjY+qWApoKGDiVIIhNik3jwbzZQ95AfiaswPcSK10eUZ4T7F2MQhorePJqfo7srozrzQFhxqiuGAhGEnKG2fPDEHIu9SWEIAqIkpEacGgIkYgtQnNeIiu5RlQ5cyDMAFPM0kx/JxNXVt0lC1jwpN1ivxzudu8LVPaT/d63DRImuLm8M7irPZb8WDbibAfxvS5qCjzM/utFFOWZQtZB1KKTum3CqFDNWgTdx6EV/ad3h/gsj96MKcCEWSC3YASQANZFjYLMgSqD+bIvOnSLNkEweGYmc9GtRlou8B2CWV95IxwO0gSv8lSXLGFD84f2vu0J/NZfOZKsZSSlzmi6PBCHV/z2aoEmSp4pzMB6zQaRnNwUw028qsAZsEbJcFKZDEvcTMUOXYKtV2KBra9WIlz3BmBsTzYSpn2SYvjWmhauU0yX8zIgUVUYW5kO5My5U93wG3JsBzQQcAAA==
+var rule = {
+    title: '蚂蚁影视',
+    host: 'https://www.4kvcd.cc',
+    // homeUrl:'https://www.4kvcd.com',
+    url: '/fyclass/index_fypage_______.html',
+    searchUrl: '/index.php?s=vod-search-wd-**-p-fypage.html',
+    searchable: 2,//是否启用全局搜索,
+    quickSearch: 0,//是否启用快速搜索,
+    filterable: 0,//是否启用分类筛选,
+    headers: {//网站的请求头,完整支持所有的,常带ua和cookies
+        'User-Agent': 'MOBILE_UA',
+        // "Cookie": "searchneed=ok"
+    },
+    class_name: '电影&电视剧&综艺&动漫&纪录片&国产&香港&台湾&韩国&日本&欧美&海外',
+    class_url: 'mov&tv&fun&cartoon&jilupian&guocanju&xianggangju&taiwanju&hanguoju&ribenju&oumeiju&haiwaiju',
+    play_parse: true,
+    lazy: '',
+    limit: 6,
+    推荐: '.module-items;.module-poster-item;a&&title;img&&data-original;.module-item-note&&Text;a&&href',
+    double: true, // 推荐内容是否双层定位
+    一级: '.module-poster-item;a&&title;img&&data-original;.module-item-note&&Text;a&&href',
+    二级: {
+        "title": "h1&&Text;.module-info-tag-link:eq(2)&&Text",
+        "img": ".ls-is-cached.lazy.lazyload&&data-original",
+        "desc": ".module-info-content&&.module-info-item:eq(-2)&&Text;.module-info-content&&.module-info-item:eq(-2)&&Text;.module-info-content&&.module-info-item:eq(-2)&&Text;.module-info-content&&.module-info-item:eq(2)&&.module-info-item-content&&Text;.module-info-content&&.module-info-item:eq(1)&&.module-info-item-content&&Text",
+        "content": ".module-info-introduction-content&&Text",
+        "tabs": ".module-tab-items-box:eq(0)&&.module-tab-item",
+        "lists": ".module-list:eq(#id)&&.module-play-list-content a"
+    },
+    搜索: '.module-card-item.module-item;.module-card-item-title&&Text;img&&data-original;.module-item-note&&Text;a.play-btn-o&&href',
+}

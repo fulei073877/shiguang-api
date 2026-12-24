@@ -1,1 +1,68 @@
-dmFyIHJ1bGUgPSB7CiAgICDnsbvlnos6ICflsI/or7QnLC8v5b2x6KeGfOWQrOS5pnzmvKvnlLt85bCP6K+0CiAgICB0aXRsZTogJ+S4q+S4q+eUteWtkOS5plvkuaZdJywKICAgIGhvc3Q6ICdodHRwOi8vd3d3LnNodXl5OC5jYy8nLAogICAgdXJsOiAnL2Z5Y2xhc3MvbGlzdF91cGRhdGVfZnlwYWdlLmh0bWwnLAogICAgc2VhcmNoVXJsOiAnL2FsbC8ja2V5PSoqJywKICAgIHNlYXJjaGFibGU6IDIsCiAgICBxdWlja1NlYXJjaDogMCwKICAgIGZpbHRlcmFibGU6IDEsCiAgICBmaWx0ZXI6ICcnLAogICAgZmlsdGVyX3VybDogJycsCiAgICBmaWx0ZXJfZGVmOiB7fSwKICAgIGhlYWRlcnM6IHsKICAgICAgICAnVXNlci1BZ2VudCc6ICdNT0JJTEVfVUEnLAogICAgfSwKICAgIHRpbWVvdXQ6IDUwMDAsCiAgICBoaWtlckxpc3RDb2w6ICJ0ZXh0XzEiLAogICAgaGlrZXJDbGFzc0xpc3RDb2w6ICJ0ZXh0XzEiLAogICAgY2xhc3NfcGFyc2U6ICcjbmF2IGE7YSYmVGV4dDthJiZocmVmOy4qLyguKj8pLycsCiAgICBjYXRlX2V4Y2x1ZGU6ICflhajpg6jlsI/or7QnLAogICAgcGxheV9wYXJzZTogdHJ1ZSwKICAgIGxhenk6ICRqcy50b1N0cmluZygoKSA9PiB7CiAgICAgICAgbGV0IGh0bWwgPSByZXF1ZXN0KGlucHV0KTsKICAgICAgICBsZXQgdGl0bGUgPSBwZGZoKGh0bWwsICdoMSYmVGV4dCcpOwogICAgICAgIGxldCBjb250ZW50ID0gcGRmaChodG1sLCAnI2NvbnRlbnQtLS5yZWFkYnV0dG9uJiZIdG1sJykucmVwbGFjZSgvXG4vZywgIiIpLnNwbGl0KCI8YnI+IikuZmlsdGVyKHYgPT4gdikuc2xpY2UoMCkuam9pbigiXG4iKS5yZXBsYWNlKC8mbmJzcDsvZywgJyAnKS5zcGxpdCgnPGRpdicpWzBdOwogICAgICAgIGxldCByZXQgPSBKU09OLnN0cmluZ2lmeSh7CiAgICAgICAgICAgIHRpdGxlLAogICAgICAgICAgICBjb250ZW50CiAgICAgICAgfSk7CiAgICAgICAgaW5wdXQgPSB7cGFyc2U6IDAsIHVybDogJ25vdmVsOi8vJyArIHJldCwganM6ICcnfTsKICAgIH0pLAogICAgZG91YmxlOiBmYWxzZSwKICAgIOaOqOiNkDogJyonLAogICAg5LiA57qnOiAnLmxpc3Rjb25sJiZ1bCYmbGk7YSYmVGV4dDs7c3BhbjplcSgtMSkmJlRleHQ7YSYmaHJlZjthOmVxKDEpJiZUZXh0JywKICAgIOS6jOe6pzogewogICAgICAgIOmHjeWumuWQkTogJGpzLnRvU3RyaW5nKCgpID0+IHsKICAgICAgICAgICAgbG9nKCfmiafooYzph43lrprlkJE6JyArIE1ZX1VSTCk7CiAgICAgICAgICAgIC8vIGxldCBodG1sID0gcmVxdWVzdChNWV9VUkwpOwogICAgICAgICAgICBNWV9VUkwgPSBwZChodG1sLCAnYS5kaXJhbGlua3MmJmhyZWYnLCBNWV9VUkwpOwogICAgICAgICAgICBsb2coJ+S6jOe6p+mHjeWumuWQkeWIsDonICsgTVlfVVJMKTsKICAgICAgICAgICAgaHRtbCA9IHJlcXVlc3QoTVlfVVJMKTsKICAgICAgICB9KSwKICAgICAgICB0aXRsZTogJ2gxJiZUZXh0JywKICAgICAgICBpbWc6ICdpbWcmJnNyYycsCiAgICAgICAgZGVzYzogJy5sYXN0cmVjb3JkJiZUZXh0JywKICAgICAgICBjb250ZW50OiAnLnJfY29ucyYmVGV4dCcsCiAgICAgICAgdGFiczogJy5kaXJ0aXRvbmUmJmgyJywKICAgICAgICBsaXN0czogJ3VsJiZsaScsCiAgICAgICAgdGFiX3RleHQ6ICdib2R5JiZUZXh0JywKICAgICAgICBsaXN0X3RleHQ6ICdib2R5JiZUZXh0JywKICAgICAgICBsaXN0X3VybDogJ2EmJmhyZWYnLAogICAgICAgIGxpc3RfdXJsX3ByZWZpeDogJycsCiAgICB9LAogICAg5pCc57SiOiAkanMudG9TdHJpbmcoKCkgPT4gewogICAgICAgIGxldCBodG1sID0gcmVxdWVzdChpbnB1dC5zcGxpdCgnIycpWzBdKTsKICAgICAgICBsZXQgbGlzID0gcGRmYShodG1sLCAnLmF1Ym9vazImJmg0JykuZmlsdGVyKGl0ID0+IGl0LmluY2x1ZGVzKEtFWSkpOwogICAgICAgIGxldCBkID0gW107CiAgICAgICAgbGlzLmZvckVhY2goaXQgPT4gewogICAgICAgICAgICBkLnB1c2goewogICAgICAgICAgICAgICAgdGl0bGU6IHBkZmgoaXQsICdhJiZUZXh0JyksCiAgICAgICAgICAgICAgICBkZXNjOiBwZGZoKGl0LCAnaDQtLWEmJlRleHQnKSwKICAgICAgICAgICAgICAgIGltZzogIiIsCiAgICAgICAgICAgICAgICB1cmw6IHBkKGl0LCAnYSYmaHJlZicsIE1ZX1VSTCksCiAgICAgICAgICAgIH0pCiAgICAgICAgfSk7CiAgICAgICAgc2V0UmVzdWx0KGQpOwogICAgfSksCn0=
+var rule = {
+    类型: '小说',//影视|听书|漫画|小说
+    title: '丫丫电子书[书]',
+    host: 'http://www.shuyy8.cc/',
+    url: '/fyclass/list_update_fypage.html',
+    searchUrl: '/all/#key=**',
+    searchable: 2,
+    quickSearch: 0,
+    filterable: 1,
+    filter: '',
+    filter_url: '',
+    filter_def: {},
+    headers: {
+        'User-Agent': 'MOBILE_UA',
+    },
+    timeout: 5000,
+    hikerListCol: "text_1",
+    hikerClassListCol: "text_1",
+    class_parse: '#nav a;a&&Text;a&&href;.*/(.*?)/',
+    cate_exclude: '全部小说',
+    play_parse: true,
+    lazy: $js.toString(() => {
+        let html = request(input);
+        let title = pdfh(html, 'h1&&Text');
+        let content = pdfh(html, '#content--.readbutton&&Html').replace(/\n/g, "").split("<br>").filter(v => v).slice(0).join("\n").replace(/&nbsp;/g, ' ').split('<div')[0];
+        let ret = JSON.stringify({
+            title,
+            content
+        });
+        input = {parse: 0, url: 'novel://' + ret, js: ''};
+    }),
+    double: false,
+    推荐: '*',
+    一级: '.listconl&&ul&&li;a&&Text;;span:eq(-1)&&Text;a&&href;a:eq(1)&&Text',
+    二级: {
+        重定向: $js.toString(() => {
+            log('执行重定向:' + MY_URL);
+            // let html = request(MY_URL);
+            MY_URL = pd(html, 'a.diralinks&&href', MY_URL);
+            log('二级重定向到:' + MY_URL);
+            html = request(MY_URL);
+        }),
+        title: 'h1&&Text',
+        img: 'img&&src',
+        desc: '.lastrecord&&Text',
+        content: '.r_cons&&Text',
+        tabs: '.dirtitone&&h2',
+        lists: 'ul&&li',
+        tab_text: 'body&&Text',
+        list_text: 'body&&Text',
+        list_url: 'a&&href',
+        list_url_prefix: '',
+    },
+    搜索: $js.toString(() => {
+        let html = request(input.split('#')[0]);
+        let lis = pdfa(html, '.aubook2&&h4').filter(it => it.includes(KEY));
+        let d = [];
+        lis.forEach(it => {
+            d.push({
+                title: pdfh(it, 'a&&Text'),
+                desc: pdfh(it, 'h4--a&&Text'),
+                img: "",
+                url: pd(it, 'a&&href', MY_URL),
+            })
+        });
+        setResult(d);
+    }),
+}

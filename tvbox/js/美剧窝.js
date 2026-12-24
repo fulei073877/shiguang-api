@@ -1,1 +1,29 @@
-dmFyIHJ1bGU9ewogICAgICAgICAgICB0aXRsZTogJ+e+juWJp+eqnScsCiAgICAgICAgICAgIGhvc3Q6ICdodHRwczovL3d3dy5tandvLm5ldC8nLAogICAgICAgICAgICB1cmw6ICdodHRwczovL3d3dy5tandvLm5ldC90eXBlL2Z5Y2xhc3MtZnlwYWdlLycsCiAgICAgICAgICAgIHNlYXJjaFVybDogJ2h0dHBzOi8vd3d3Lm1qd28ubmV0L3NlYXJjaC8qKi0tL3BhZ2UvZnlwYWdlLycsCiAgICAgICAgICAgIHNlYXJjaGFibGU6IDIsLy/mmK/lkKblkK/nlKjlhajlsYDmkJzntKIsCiAgICAgICAgICAgIHF1aWNrU2VhcmNoOiAwLC8v5piv5ZCm5ZCv55So5b+r6YCf5pCc57SiLAogICAgICAgICAgICBmaWx0ZXJhYmxlOiAwLC8v5piv5ZCm5ZCv55So5YiG57G7562b6YCJLAogICAgICAgICAgICBoZWFkZXJzOiB7Ly/nvZHnq5nnmoTor7fmsYLlpLQs5a6M5pW05pSv5oyB5omA5pyJ55qELOW4uOW4pnVh5ZKMY29va2llcwogICAgICAgICAgICAgICAgJ1VzZXItQWdlbnQnOiAnTU9CSUxFX1VBJywgLy8gIkNvb2tpZSI6ICJzZWFyY2huZWVkPW9rIgogICAgICAgICAgICB9LAogICAgICAgICAgICBjbGFzc19wYXJzZTogJy5uYXYtbGlzdCBsaTthJiZUZXh0O2EmJmhyZWY7LiovKC4qPykvJywKICBjYXRlX2V4Y2x1ZGU6ICfmmI7mmJ985rC45LmFfOabtOaWsCcsICAgICAgIAogICAgICAgICAgICAgICBwbGF5X3BhcnNlOiB0cnVlLAogICAgICAgICAgICBsYXp5OiAnJywKICAgICAgICAgICAgbGltaXQ6IDYsCiAgICAgICAgICAgIOaOqOiNkDogJ3VsLm15dWktdm9kbGlzdC5jbGVhcmZpeDtsaTthJiZ0aXRsZTthJiZkYXRhLW9yaWdpbmFsOy5waWMtdGV4dCYmVGV4dDthJiZocmVmJywKICAgICAgICAgICAgZG91YmxlOiB0cnVlLCAvLyDmjqjojZDlhoXlrrnmmK/lkKblj4zlsYLlrprkvY0KICAgICAgICAgICAg5LiA57qnOiAnLm15dWktdm9kbGlzdCBsaTthJiZ0aXRsZTthJiZkYXRhLW9yaWdpbmFsOy5waWMtdGV4dCYmVGV4dDthJiZocmVmJywKICAgICAgICAgICAg5LqM57qnOiB7CiAgICAgICAgICAgICAgICAidGl0bGUiOiAiLm15dWktY29udGVudF9fZGV0YWlsIC50aXRsZSYmVGV4dDsubXl1aS1jb250ZW50X19kZXRhaWwgcDplcSgtMikmJlRleHQiLAogICAgICAgICAgICAgICAgImltZyI6ICIubXl1aS1jb250ZW50X190aHVtYiAubGF6eWxvYWQmJmRhdGEtb3JpZ2luYWwiLAogICAgICAgICAgICAgICAgImRlc2MiOiAiLm15dWktY29udGVudF9fZGV0YWlsIHA6ZXEoMCkmJlRleHQ7Lm15dWktY29udGVudF9fZGV0YWlsIHA6ZXEoMSkmJlRleHQ7Lm15dWktY29udGVudF9fZGV0YWlsIHA6ZXEoMikmJlRleHQiLAogICAgICAgICAgICAgICAgImNvbnRlbnQiOiAiLmNvbnRlbnQmJlRleHQiLAogICAgICAgICAgICAgICAgInRhYnMiOiAiLm15dWktcGFuZWxfX2hlYWQuYWN0aXZlLmJvdHRvbS1saW5lIGgzIiwKICAgICAgICAgICAgICAgICJsaXN0cyI6ICIubXl1aS1jb250ZW50X19saXN0OmVxKCNpZCkgYSIKICAgICAgICAgICAgfSwKICAgICAgICAgICAg5pCc57SiOiAnI3NlYXJjaExpc3QgbGk7YSYmdGl0bGU7Lmxhenlsb2FkJiZkYXRhLW9yaWdpbmFsOy5waWMtdGV4dCYmVGV4dDthJiZocmVmOy5kZXRhaWwmJnA6ZXEoMSkgcCYmVGV4dCcsCiAgICAgICAgfQ==
+var rule={
+            title: '美剧窝',
+            host: 'https://www.mjwo.net/',
+            url: 'https://www.mjwo.net/type/fyclass-fypage/',
+            searchUrl: 'https://www.mjwo.net/search/**--/page/fypage/',
+            searchable: 2,//是否启用全局搜索,
+            quickSearch: 0,//是否启用快速搜索,
+            filterable: 0,//是否启用分类筛选,
+            headers: {//网站的请求头,完整支持所有的,常带ua和cookies
+                'User-Agent': 'MOBILE_UA', // "Cookie": "searchneed=ok"
+            },
+            class_parse: '.nav-list li;a&&Text;a&&href;.*/(.*?)/',
+  cate_exclude: '明星|永久|更新',       
+               play_parse: true,
+            lazy: '',
+            limit: 6,
+            推荐: 'ul.myui-vodlist.clearfix;li;a&&title;a&&data-original;.pic-text&&Text;a&&href',
+            double: true, // 推荐内容是否双层定位
+            一级: '.myui-vodlist li;a&&title;a&&data-original;.pic-text&&Text;a&&href',
+            二级: {
+                "title": ".myui-content__detail .title&&Text;.myui-content__detail p:eq(-2)&&Text",
+                "img": ".myui-content__thumb .lazyload&&data-original",
+                "desc": ".myui-content__detail p:eq(0)&&Text;.myui-content__detail p:eq(1)&&Text;.myui-content__detail p:eq(2)&&Text",
+                "content": ".content&&Text",
+                "tabs": ".myui-panel__head.active.bottom-line h3",
+                "lists": ".myui-content__list:eq(#id) a"
+            },
+            搜索: '#searchList li;a&&title;.lazyload&&data-original;.pic-text&&Text;a&&href;.detail&&p:eq(1) p&&Text',
+        }

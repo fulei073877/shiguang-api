@@ -1,1 +1,60 @@
-dmFyIHJ1bGUgPSB7CiAgICB0aXRsZTogJ09tb0Z1blvmvKtdJywKICAgIGhvc3Q6ICdodHRwOi8vb21vZnVuMS54eXonLAogICAgaG9zdEpzOiAkanMudG9TdHJpbmcoKCkgPT4gewogICAgICAgIHByaW50KEhPU1QpOwogICAgICAgIGxldCBodG1sID0gcmVxdWVzdChIT1NULCB7aGVhZGVyczogeyJVc2VyLUFnZW50IjogUENfVUF9fSk7CiAgICAgICAgbGV0IHNyYyA9IGpzcC5wZGZoKGh0bWwsICIuY29udGVudC10b3AmJnVsJiZhJiZocmVmIik7CiAgICAgICAgcHJpbnQoc3JjKTsKICAgICAgICBIT1NUID0gc3JjOwogICAgfSksCiAgICB1cmw6ICIvdm9kL3Nob3dmeWZpbHRlci9wYWdlL2Z5cGFnZS5odG1sIiwKICAgIC8vIHNlYXJjaFVybDogIi92b2Qvc2VhcmNoL3BhZ2UvZnlwYWdlL3dkLyoqLmh0bWwiLAogICAgc2VhcmNoYWJsZTogMiwKICAgIHF1aWNrU2VhcmNoOiAwLAogICAgZmlsdGVyYWJsZTogMSwKICAgIGZpbHRlcjogIkg0c0lBQUFBQUFBQUErMmEyVTRqUnhTRzM4WFhSRzZ6RG5NMys3N3ZFODJGTTdFU0ZFSWtJSkhRQ0Frd05qYWJBVEY0Q0diTEFBYUN3U3doWU1md01xNXEreTNTN2lxZnFuT01wbzBnbzlHa0wvdjdmMm81WGRYK3ErbDNIcC9uNHJmdlBEOEZ1andYUGVaMmxzME5lV284YmY2ZkEvcjFiLzdXWHdPMnNjM0NMTFJhREs2V3NIWGg4M1RYU0R5NG1zOGx6T2lBVkJxVk1wVmcwYVJTbWtBeEk5czhHRkxLQmFVa3g5bGhWaW5Ob1BEZU1kNHpwUlNmb1RxS0psRnpQalU2SHZtUXowUTFxZGJUL2FZa2lxbUx2MVJUaCt0UFRKM01UOUszcmY2T0RxOUVlSjdJSVJHZUZYSkloT3VMZXhFSTF3ejNJaEF1RUc1RElGd25QQTZCeW81Q2FvVU5yeU9IUkRDT3dTMHpoeDBTYVhNeEo3TjBMaVVFanVVQk9oZUpZS1NwbGZ6UkFoNnBRTkJHZUtJNHZZYmJFQWphbUZ1M1pvZmJFS2o2KzhMN05zeXBjZXdRQ0J6QlFkNzNPM1lJQkJYTHhsam9BRmRNb0xLak9EdkJQeXdqaDBUUXk5UkFJWnJCdlFnRTlUamFOQ2YvWXJsdFhCS2c0SXN0RlQ2U1ZTSVFPRWJETExhREhRTEJLamtlcys0b1hpVUNxYnVUNExQajVPN1lDQno5eCthZmVNNFNRZDF5NDJZMmNjS2trSUEyZWlMTmhqUGFSaTlmVjdYUmw1TEY2YkNrWG45N3dPOFZ5TnZ5dmJwVEs5UDhZQXVaQk5KTkxKYm1oMGU0SlJ2cEp2Tm9sTTNra0VrZzNjUjMzMU9UUUxxcE1MUk5UUUtobHVMTFBMR0JXN0lSbXQzOEdtMUpJRFM3bzcrcFNTQTg4SFRsd05PMHBaRTB5NnpnbG15RVd1cVBXYmVCUmRad1kyV0tDckY4Yk1aU1puUWExNkpNVWRlREMzem8yR29DOTE2bXlCcmF6MmVuc005R3RrbGJmWVd0VkdHMVI2MCt1SzVxOWMza0xIKzVsMVovMnc5ZWliVGJUQjBTd1pMYVdhSU9pZUFHeDNOc0pFNU5pbW9Mb2NJa2tMYWVxRU1pYmUxV09BVFNWbExGbkFYU2FzODJnOWdoRU5yMmgzdjViRTdiOXVYcmFncGZhL2d1bER2b0N2amJ2VGJRMUNhcU51bHFJMVViZGJXQnFnMjZXay9WZWwydG8ycWRydFpTdFZaWGZWVDE2YXBCVlFPWE14WG5XeU5hT2N2WHBKeUE5WEplZ3BzVjZPd010SHN2Z1hLWktKZEJ1VUtVSzZCY0pjcFZVSzRSNVJvbzE0bHlIWlFiUkxrQnlrMmkzQVRsRmxGdWdYS2JLTGRCdVVPVU82RGNKY3BkVU80UjVSNG85NGx5SDVRSFJIa0F5a09pUEFUbEVWRWVnZktZS0k5QmVVS1VKNkE4SmNwVFVKNFI1UmtvejRueUhKUVhSSGtCeWt1aXZBVGxGVkZlZ2ZLYUtLOUJNYjVwSmxxSjZGdUFqMDZ3VEV4dEFiakdXNERIOTR2eFBTV1dXdnl1eTl2Wll2MVJ1Yk44SnNQVGt4V2VIMXM2TzlTamZhdWZSY0lWbm82M3Y3UUhTdU42VStPcFBlTlJUajBlckorVmZDYXB6alRhYzhYS01WWlEwU1QxUUxJZTdxVW9vQ1QxSk9NYnlWSnlVVkxqT1o2K0hOT3E4NWxHUkduV3U4K0NNZVJEUXZYblBiYTV6eklwN0JEb1ZHY2toL09lOHhuSitiem5uT1NkenliNXcwV2E1Q1ZTSjZBUW45N0NkMEFnR01mN01EMkpTYVJsZlZwMWlVNk1ZYklOZ2M3dkJCQU9XWDZjOUd4MDZveDhmc2VFcW5KN2xXZUpLaUo1ZFdlSnFiU1ZsTm5zSW02c1ROM3dmUGJ3N0FiZnp4VjhRVFdhaVdvMDZ5cXRsYUhYeXFEVk1QUnFHTFFhaGw0TmcxYkRBbTRjZCtPNEc4ZS80RGhlcDhYeE13WGNZay9VVFBiZ1dDcVFIcS82NXl2aWxZVmd2SnZIaFhRRU9TU0NOaVpTZkJDL2JKVkkvU1NGK0FFT2doS3BuN1hkL09FWUhxbEFXZ3dwZnNRamxRZ2NtWFcyT1ljZEFzRTRabllxWG5RTEJHMU16dk05OG84UWdkUXg1b0JIWXZuTUJIMUpqUVNvM3Q0ZlZ1VEYxUk1JMnR2dUsvUU80NVlFK3J6UlV4elBjT2l5RVFtTVZ0cWdnZEZDeUdRZjJiREpSbTRzYzJQWlZ4VExhSzBNdlZadWFITkRteHZhUFArZjBGWi9YcUhOT1pJNWY2MWhCbE9GUlJ6OEpJSmVSbGZOc1REdVJTQndqTTJaRytUckJJRlVybkQ2U3FJd05sc1l4ZTlQSllKZUZoYlpESDdmS1JIMDR2ZzJreWN5RmQ5aUNBVGpjUHltd1BsTkwwdGJKZDdENHhCSWR5enZWamdzQlBkbDZTai9ELzZlUXlKb1kzU2VSV1p3R3dLcDlickRVamdxU3dTOXpBenlhUnh6SlZJMTNXYkhjVkpURzJsaDVEOS9JMnIvcndESFVodWQraFhscHhQblNUTnkzeGE2c2RTTnBXNHNkV09wRzB1LzZsamFvTWRTZDRPNkc5VGRvRi9TQnUzK0Z4cEFiemhJTVFBQSIsCiAgICBmaWx0ZXJfdXJsOiAie3tmbC7lnLDljLp9fXt7Zmwu5o6S5bqPfX17e2ZsLuWJp+aDhX19L2lkL3t7Zmwu57G75Z6LfX17e2ZsLuivreiogH19e3tmbC7lrZfmr419fXt7Zmwu5bm05Lu9fX0iLAogICAgZmlsdGVyX2RlZjogewogICAgICAgIDE6IHsKICAgICAgICAgICAg57G75Z6LOiAiMSIKICAgICAgICB9LAogICAgICAgIDI6IHsKICAgICAgICAgICAg57G75Z6LOiAiMiIKICAgICAgICB9LAogICAgICAgIDM6IHsKICAgICAgICAgICAg57G75Z6LOiAiMyIKICAgICAgICB9LAogICAgICAgIDQ6IHsKICAgICAgICAgICAg57G75Z6LOiAiNCIKICAgICAgICB9LAogICAgICAgIDU6IHsKICAgICAgICAgICAg57G75Z6LOiAiNSIKICAgICAgICB9CiAgICB9LAogICAgaGVhZGVyczogewogICAgICAgICJVc2VyLUFnZW50IjogIk1PQklMRV9VQSIKICAgIH0sCiAgICB0aW1lb3V0OiA1MDAwLAogICAgY2xhc3NfcGFyc2U6ICJ1bC5uYXZiYXItaXRlbXMmJmE7YSYmVGV4dDthJiZocmVmOyhcXGQrPykiLAogICAgY2F0ZV9leGNsdWRlOiAi5Yqo5ryr6LWE6K6vIiwKICAgIHBsYXlfcGFyc2U6IHRydWUsCiAgICBsYXp5OiBganM6ICAgICAgICB2YXIgaHRtbCA9IEpTT04ucGFyc2UocmVxdWVzdChpbnB1dCkubWF0Y2goL3IgcGxheWVyXy4qPz0oLio/KTwvKVsxXSk7ICAgICAgICB2YXIgdXJsID0gaHRtbC51cmw7ICAgICAgICBpZiAoaHRtbC5lbmNyeXB0ID09ICcxJykgeyAgICAgICAgICAgIHVybCA9IHVuZXNjYXBlKHVybCkgICAgICAgIH0gZWxzZSBpZiAoaHRtbC5lbmNyeXB0ID09ICcyJykgeyAgICAgICAgICAgIHVybCA9IHVuZXNjYXBlKGJhc2U2NERlY29kZSh1cmwpKSAgICAgICAgfSAgICAgICAgaWYgKC9cXC5tM3U4fFxcLm1wNC8udGVzdCh1cmwpKSB7ICAgICAgICAgICAgaW5wdXQgPSB7ICAgICAgICAgICAgICAgIGp4OiAwLCAgICAgICAgICAgICAgICB1cmw6IHVybCwgICAgICAgICAgICAgICAgcGFyc2U6IDAgICAgICAgICAgICB9ICAgICAgICB9IGVsc2UgeyAgICAgICAgICAgIGlucHV0ICAgICAgICB9ICAgIGAsCiAgICBkb3VibGU6IGZhbHNlLAogICAg5o6o6I2QOiAnYm9keSYmLm1vZHVsZS1wb3N0ZXItaXRlbTthJiZ0aXRsZTsubGF6eWxvYWQmJmRhdGEtb3JpZ2luYWw7Lm1vZHVsZS1pdGVtLW5vdGUmJlRleHQ7YSYmaHJlZicsCiAgICDkuIDnuqc6ICdib2R5JiYubW9kdWxlLXBvc3Rlci1pdGVtO2EmJnRpdGxlOy5sYXp5bG9hZCYmZGF0YS1vcmlnaW5hbDsubW9kdWxlLWl0ZW0tbm90ZSYmVGV4dDthJiZocmVmJywKICAgIOS6jOe6pzogewogICAgICAgICJ0aXRsZSI6ICJoMSYmVGV4dCIsCiAgICAgICAgImltZyI6ICIubW9kdWxlLWl0ZW0tcGljJiZpbWcmJmRhdGEtb3JpZ2luYWwiLAogICAgICAgICJkZXNjIjogIi5tb2R1bGUtaW5mby1pdGVtOmVxKDQpJiZUZXh0Oy5tb2R1bGUtaW5mby1pdGVtOmVxKDIpJiZUZXh0Oy5tb2R1bGUtaW5mby1pdGVtOmVxKDEpJiZUZXh0O2xpLmNvbC14cy0xMi0tc3BhbjplcSgwKSYmVGV4dDs7IiwKICAgICAgICAiY29udGVudCI6ICIuc2hvdy1kZXNjJiZUZXh0IiwKICAgICAgICAidGFicyI6ICJib2R5JiYubW9kdWxlLXRhYi1pdGVtIiwKICAgICAgICAibGlzdHMiOiAiI3BhbmVsMSYmYSIsCiAgICAgICAgdGFiX3RleHQ6ICJib2R5JiZUZXh0IiwKICAgICAgICBsaXN0X3RleHQ6ICJib2R5JiZUZXh0IiwKICAgICAgICBsaXN0X3VybDogImEmJmhyZWYiCiAgICB9LAogICAgc2VhcmNoVXJsOiAnL3ZvZC9zZWFyY2gvcGFnZS9meXBhZ2Uvd2QvKiouaHRtbCcsCiAgICAvL2RldGFpbFVybDonL3ZvZC9kZXRhaWwvaWQvZnlpZC5odG1sJywgLy/pnZ7lv4Xloass5LqM57qn6K+m5oOF5ou85o6l6ZO+5o6lCiAgICDmkJzntKI6ICdib2R5JiYubW9kdWxlLWNhcmQtaXRlbTsubW9kdWxlLWNhcmQtaXRlbS10aXRsZSYmVGV4dDsubGF6eWxvYWQmJmRhdGEtb3JpZ2luYWw7Lm1vZHVsZS1pdGVtLW5vdGUmJlRleHQ7YSYmaHJlZicsCn0=
+var rule = {
+    title: 'OmoFun[漫]',
+    host: 'http://omofun1.xyz',
+    hostJs: $js.toString(() => {
+        print(HOST);
+        let html = request(HOST, {headers: {"User-Agent": PC_UA}});
+        let src = jsp.pdfh(html, ".content-top&&ul&&a&&href");
+        print(src);
+        HOST = src;
+    }),
+    url: "/vod/showfyfilter/page/fypage.html",
+    // searchUrl: "/vod/search/page/fypage/wd/**.html",
+    searchable: 2,
+    quickSearch: 0,
+    filterable: 1,
+    filter: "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",
+    filter_url: "{{fl.地区}}{{fl.排序}}{{fl.剧情}}/id/{{fl.类型}}{{fl.语言}}{{fl.字母}}{{fl.年份}}",
+    filter_def: {
+        1: {
+            类型: "1"
+        },
+        2: {
+            类型: "2"
+        },
+        3: {
+            类型: "3"
+        },
+        4: {
+            类型: "4"
+        },
+        5: {
+            类型: "5"
+        }
+    },
+    headers: {
+        "User-Agent": "MOBILE_UA"
+    },
+    timeout: 5000,
+    class_parse: "ul.navbar-items&&a;a&&Text;a&&href;(\\d+?)",
+    cate_exclude: "动漫资讯",
+    play_parse: true,
+    lazy: `js:        var html = JSON.parse(request(input).match(/r player_.*?=(.*?)</)[1]);        var url = html.url;        if (html.encrypt == '1') {            url = unescape(url)        } else if (html.encrypt == '2') {            url = unescape(base64Decode(url))        }        if (/\\.m3u8|\\.mp4/.test(url)) {            input = {                jx: 0,                url: url,                parse: 0            }        } else {            input        }    `,
+    double: false,
+    推荐: 'body&&.module-poster-item;a&&title;.lazyload&&data-original;.module-item-note&&Text;a&&href',
+    一级: 'body&&.module-poster-item;a&&title;.lazyload&&data-original;.module-item-note&&Text;a&&href',
+    二级: {
+        "title": "h1&&Text",
+        "img": ".module-item-pic&&img&&data-original",
+        "desc": ".module-info-item:eq(4)&&Text;.module-info-item:eq(2)&&Text;.module-info-item:eq(1)&&Text;li.col-xs-12--span:eq(0)&&Text;;",
+        "content": ".show-desc&&Text",
+        "tabs": "body&&.module-tab-item",
+        "lists": "#panel1&&a",
+        tab_text: "body&&Text",
+        list_text: "body&&Text",
+        list_url: "a&&href"
+    },
+    searchUrl: '/vod/search/page/fypage/wd/**.html',
+    //detailUrl:'/vod/detail/id/fyid.html', //非必填,二级详情拼接链接
+    搜索: 'body&&.module-card-item;.module-card-item-title&&Text;.lazyload&&data-original;.module-item-note&&Text;a&&href',
+}

@@ -1,1 +1,25 @@
-bXViYW4udmZlZC7kuoznuqcudGl0bGUgPSAnaDEmJlRleHQ7LmZlZC1jb2wtbWQzOmVxKDApJiZUZXh0JzsKbXViYW4udmZlZC7kuoznuqcuZGVzYyA9ICcuZmVkLWNvbC1tZDM6ZXEoMykmJlRleHQ7OzsuZmVkLWNvbC1tZDYtLXNwYW46ZXEoMCkmJlRleHQ7LmZlZC1jb2wtbWQ2LS1zcGFuOmVxKDEpJiZUZXh0JzsKbXViYW4udmZlZC7kuoznuqcudGFicyA9ICcubmF2LXRhYnMmJmxpJzsKbXViYW4udmZlZC7kuoznuqcubGlzdHMgPSAnLm15dWktY29udGVudF9fbGlzdDplcSgjaWQpJiZsaSc7CnZhciBydWxlID0gewogICAgdGl0bGU6ICc1OOWKqOa8q1vmvKtdJywKICAgIOaooeadvzogJ3ZmZWQnLAogICAgaG9zdDogJ2h0dHA6Ly93d3cudGluZzM4LmNvbScsCiAgICB1cmw6ICcvc2VhcmNoLnBocD9wYWdlPWZ5cGFnZSZzZWFyY2h0eXBlPTUmdGlkPWZ5Y2xhc3NmeWZpbHRlcicsCiAgICBjbGFzc19wYXJzZTogJy5mZWQtcG9wcy1uYXZiYXImJmxpO2EmJlRleHQ7YSYmaHJlZjsuKi8oLio/KS5odG1sJywKICAgIHBsYXlfcGFyc2U6IHRydWUsCiAgICBsYXp5OiAianM6dmFyIGh0bWw9SlNPTi5wYXJzZShyZXF1ZXN0KGlucHV0KS5tYXRjaCgvciBwbGF5ZXJfLio/PSguKj8pPC8pWzFdKTt2YXIgdXJsPWh0bWwudXJsO2lmKGh0bWwuZW5jcnlwdD09JzEnKXt1cmw9dW5lc2NhcGUodXJsKX1lbHNlIGlmKGh0bWwuZW5jcnlwdD09JzInKXt1cmw9dW5lc2NhcGUoYmFzZTY0RGVjb2RlKHVybCkpfWlmKC9tM3U4fG1wNC8udGVzdCh1cmwpKXtpbnB1dD11cmx9ZWxzZXtpbnB1dH0iLAogICAgbGltaXQ6IDYsCiAgICBmaWx0ZXJhYmxlOiAxLC8v5piv5ZCm5ZCv55So5YiG57G7562b6YCJLAogICAgZmlsdGVyX3VybDogJyZvcmRlcj17e2ZsLmJ5fX0mYXJlYT17e2ZsLmFyZWF9fSZ5ZWFyPXt7ZmwueWVhcn19JywKICAgIGZpbHRlcjogJ0g0c0lBQUFBQUFBQUErMlR6VXJEUUJTRjMyWFdXV1RTWC9zcTBrWFVBWXNtaFZDRlVMS1N1dEpVUkF6RmdodTFFUW9HTE1XbXRFK1RqT1l0ek05azdnVTM3cFBkbk8vTXZUTjNEak1tbFBRT3grU00yYVJIYktaYlJDR21ickJVeFp0VnROMmwrbEkvdjJENU5qUERFeis1OGpPY0N1SW9CZFZVclNGWXZrUmNBNjVoVG9GVHpGWGdLdUwwUVBKMGlYZ1hlQmZ6RHZBTzVtM2diY3hid0Z1WU40RTNNWWQ1S1o2WHdyd1U1aldHRmhNOFh6cjl6Q21lL2NpR1IrZnVmUnhPL3p3Njk5YUp0eElOUm9OMGE5azRDa01lUEFqbmREQ1NCbmY5bjlzN1lSd1BEWU9aSjlteGZZVm9kZWFWeTd4UloxNjV6SnNvYzkxaU9zcDhIc1EzNFQ4emoxOFd5ZXhhVUNGS0wzbWI4YThQNFFraDY2WUIzK3pMdWtMSVczdXZmTDRVbmhDeTUvTjcvTFFyZXhaQzFpMFgzM3UzckN1RTlENERxQk5DM21XeWpyYVA1VjBLZ2JPcHYwUVZ2b1R6Q3hUSFQ1dndDQUFBJywKICAgIGZpbHRlcl9kZWY6IHsKICAgICAgICAxOiB7Y2F0ZUlkOiAnMSd9LAogICAgICAgIDI6IHtjYXRlSWQ6ICcyJ30sCiAgICAgICAgMzoge2NhdGVJZDogJzMnfSwKICAgICAgICA0OiB7Y2F0ZUlkOiAnNCd9CiAgICB9LAogICAgc2VhcmNoVXJsOiAnL3NlYXJjaC5waHA/cGFnZT1meXBhZ2Umc2VhcmNod29yZD0qKiZzZWFyY2h0eXBlPScsCiAgICDmkJzntKI6ICcuZmVkLWxpc3QtaXRlbTthJiZ0aXRsZTthJiZkYXRhLW9yaWdpbmFsOy5mZWQtbGlzdC1yZW1hcmtzJiZUZXh0O2EmJmhyZWYnLAp9
+muban.vfed.二级.title = 'h1&&Text;.fed-col-md3:eq(0)&&Text';
+muban.vfed.二级.desc = '.fed-col-md3:eq(3)&&Text;;;.fed-col-md6--span:eq(0)&&Text;.fed-col-md6--span:eq(1)&&Text';
+muban.vfed.二级.tabs = '.nav-tabs&&li';
+muban.vfed.二级.lists = '.myui-content__list:eq(#id)&&li';
+var rule = {
+    title: '58动漫[漫]',
+    模板: 'vfed',
+    host: 'http://www.ting38.com',
+    url: '/search.php?page=fypage&searchtype=5&tid=fyclassfyfilter',
+    class_parse: '.fed-pops-navbar&&li;a&&Text;a&&href;.*/(.*?).html',
+    play_parse: true,
+    lazy: "js:var html=JSON.parse(request(input).match(/r player_.*?=(.*?)</)[1]);var url=html.url;if(html.encrypt=='1'){url=unescape(url)}else if(html.encrypt=='2'){url=unescape(base64Decode(url))}if(/m3u8|mp4/.test(url)){input=url}else{input}",
+    limit: 6,
+    filterable: 1,//是否启用分类筛选,
+    filter_url: '&order={{fl.by}}&area={{fl.area}}&year={{fl.year}}',
+    filter: 'H4sIAAAAAAAAA+2TzUrDQBSF32XWWWTSX/sq0kXUAYsmhVCFULKSutJURAzFghu1EQoGLMWmtE+TjOYtzM9k7gU37pPdnO/MvTN3DjMmlPQOx+SM2aRHbKZbRCGmbrBUxZtVtN2l+lI/v2D5NjPDEz+58jOcCuIoBdVUrSFYvkRcA65hToFTzFXgKuL0QPJ0iXgXeBfzDvAO5m3gbcxbwFuYN4E3MYd5KZ6XwrwU5jWGFhM8Xzr9zCme/ciGR+fufRxO/zw699aJtxINRoN0a9k4CkMePAjndDCSBnf9n9s7YRwPDYOZJ9mxfYVodeaVy7xRZ165zJsoc91iOsp8HsQ34T8zj18WyexaUCFKL3mb8a8P4Qkh66YB3+zLukLIW3uvfL4UnhCy5/N7/LQrexZC1i0X33u3rCuE9D4DqBNC3mWyjraP5V0KgbOpv0QVvoTzCxTHT5vwCAAA',
+    filter_def: {
+        1: {cateId: '1'},
+        2: {cateId: '2'},
+        3: {cateId: '3'},
+        4: {cateId: '4'}
+    },
+    searchUrl: '/search.php?page=fypage&searchword=**&searchtype=',
+    搜索: '.fed-list-item;a&&title;a&&data-original;.fed-list-remarks&&Text;a&&href',
+}

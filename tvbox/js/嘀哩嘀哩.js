@@ -1,1 +1,11 @@
-H4sIAHYbdWcC/22Qv07DMBDG9zyFpzYpjY1gQYn6DCywVaousRsb2YllO38QqsQDsLGwMDABr9CFl6HlNeqkQepQS+fT3X3fT7q7zR5Y7jBYK4oyVHUGJVadNhX+3b78bT/n6ClA/jnIVo51LkFTKpo4tgqknEzufGs6DzZRGjRgkKklQ4vRsv/62L//eMPA86qBI5xkvrd7e969fh//ccQr2+O5c9omhLRti6mQoo+ra5xXatTVRnoZESVlHdZck6aixPKqJYKS9WMu/TJEQ8F80SfMnZKj1zIwOb8/SxhGp0bSUjKbndoH9kqDsf0OuIQmAxMLx5RFUiSFCy+jRLrwJkrheJw+c8PWKQmXS3oR/dM2B+/6tdh5AQAA
+Object.assign(muban.mxpro.二级, {
+    tab_text: 'div--small&&Text',
+});
+var rule = {
+    模板: 'mxpro',
+    title: '嘀哩嘀哩',
+    host: 'https://www.dilidili23.com',
+    url: '/index.php/vod/show/id/fyclass/page/fypage.html',
+    searchUrl: '/index.php/vod/search/page/fypage/wd/**.html',
+    class_parse: '.navbar-items li:gt(0):lt(8);a&&Text;a&&href;/(\\d+).html',
+}

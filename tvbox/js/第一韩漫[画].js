@@ -1,1 +1,67 @@
-H4sIAHYbdWcC/5VVW2/cRBR+51eM3Mhrl93xhigB7SpI6UWkNAlSNhFCUbSdtWfXk8x6nJmxk02zUp94oYIK9RGB4IEKEYlW6gMk8G9y419wxvbe4krA+MH2Od+5+JzvHKdEIplwipbR0/cQnOs355fff9VAlas/f71+eV6pet7lX29uXn15cvni9OKPn09y+cnl629ufnubmWimOQWL69PTi9+f/f3DLwDZAcxupZrpQ6E0qEOtY9XwvMPDQxweayEi7It+gUkkB4hHYuZ1Bz4nStW6g5j0aKEPqCaMb+coMGM+4FhQaBUl0g8Lbf7i3b07oyQdk+N8LjpImL/fyuQNVM9lXcY1lTmsEIWUBFSqRlEacyrbisraSo9GugLB1sUx45x4i7iOnDUWJUdNtBIFUrAALeF6E23Qo0ShRXQvYTzw1jdXFj/acNFKHHP6Oe08ZtpbXPgQLywh5/Hq1vpaFXG2T9En1N8XLrofStGn3vwH4N5caF10GPSqRbpEspHlw6A3gRTfPMxvWSHbEemb9lycnV29fnn19bc3Pz63r56d50+VaWTeBUmifa9eg8sePy4UuJiTQTsmUoFHLROaSznrM2jxUvFGjgcNNLensBYtLVnUcxwXLX88VUZONQp1nwPtJD1IqNIOi+JEY0khgk8dy7OqyLJctzljw5nSYLOnYhwHXeIYH4DD0F8ZU31PHCHW71nu2Mgc3Cexk5oECrvQScEIgLYdEE1qQrIeiwgvhYN6QDQTZCLP8hyPy+h4XlGUgjqjk1XUiplvmG+h97MvwHuCRY5l25Y7i94DrlUqY9EwjzosUDBc12evALGnRNSYwyZ3nM2Cas7hbArh7ouUSrhDQ3U7FTxOOm3N+kY1npeLs+eZp8k3jGa4I4KBbd/JvG4Ab2x7ix7pyiRNqBrA7tw3UWw7q6GS/hQgoMoHBFYQFxBxtTZfcuKLSMMEGZg+0g/AogTRpGOKMclkSmdqqP6FYeasPWpttaBVO7vNGblprSle0VusYs60Y7GI6UeRluIB6BzL3ZnfLVQVt+Lu1G950XJwK97IN2wxcN2jehXG11n/or29ueY2S9AihU9bn23gjD2OkZhAWWvLBp7HRS8HlZXjj81oYSjPtCkJ02Y6Ytht2SIAClpzhohPvLmnkOjQSxk9hGeDM7Vus2CYv8LDE3f3f6QxRD7Rfogc6r6rMmBEcZ8qBWv9tuWE8+5ogWX3qxffXb/96T9sk6Do84yQSDnZFqEzs2pcWAE525UvWawb9MBZcG17FRhhTaWX+5hqEghGjIF/gR+uSDlYLtjCGeyuehXV5t1ZF7gr5EPih/kemi1OgONEhU65YsVQpvlsV0v6bBbN3xubXyz0NM2nv4wcD1yKSaJDIZWWhgnIyqw06amyUT7JaWmTlJHZlkuBMLNNdae6OqmGonqTqoRrJ3DH+234D7zTAwqJCAAA
+var rule = {
+    类型: '漫画',//影视|听书|漫画|小说
+    title: '第一韩漫[画]',
+    host: 'https://www.hztoon.com',
+    url: '/api/fyclass-fypage',
+    detailUrl: '/comic/fyid',
+    searchUrl: '/search/**',
+    searchable: 1,
+    quickSearch: 0,
+    filterable: 0,
+    headers: {
+        'User-Agent': 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Mobile Safari/537.36 Edg/125.0.0.0',
+    },
+    class_name: '人气排行&总排行',
+    class_url: 'rank/0-0-0&rank/0-0-3',
+    play_parse: true,
+    limit: 6,
+    lazy: $js.toString(() => {
+        let html = request(input.replace("/", ""));
+        let list = jsp.pdfa(html, ".charpetBox img")
+            .map(v => jsp.pdfh(v, "img&&data-original"));
+        let url = html;
+        input = {
+            //parse: 0,
+            url: "pics://" + list.join("&&"),
+            js: ''
+        };
+    }),
+    一级: 'json:$.data.comics;$.title;$.cover;$.last_volpub_time;$.id',
+    二级: {
+        title: 'body&&#comicName&&Text',
+        img: '#Cover&&img&&src',
+        desc: '.sub_r&&p,-1&&Text',
+        content: '.txtDesc&&Text',
+        tabs: '#comicName',
+        lists: $js.toString(() => {
+            LISTS = [];
+            let data = html.split("initIntroData(")[1].split(')')[0];
+            try {
+                let api = getHome(MY_URL);
+                data = JSON.parse(data)[0].data;
+                //log(data);
+                LISTS = [data.map(it => it.chapter_name + "$" + `/${api}/view/${it.comic_id}/${it.id}`)];
+                //log(data);
+            } catch (e) {
+                log(e.message);
+            }
+        })
+    },
+
+    搜索: $js.toString(() => {
+        let d = [];
+
+        let arr = jsp.pdfh(request(input), "body&&script:eq(3)&&Html");
+        arr = JSON.parse(arr.split("serchArry=")[1].slice(0, -1));
+        arr.forEach(v => {
+            d.push({
+                title: v.title,
+                img: rule.host + v.cover,
+                content: v.authorstr + " " + v.tags,
+                desc: v.last_volpub_time,
+                url: v.id
+            })
+        });
+        setResult(d)
+    }),
+}
