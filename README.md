@@ -15,7 +15,7 @@
 │   ├── quotes.json    # 一言文案池（123 条，[{text, from}]）
 │   └── tvbox.json     # 与 tvbox/config.json 同一份成品配置（由它同步过来）
 ├── tvbox/             # TVBox 一体包：配置 + 线路脚本 + drpy2 + 爬虫 jar
-│   ├── config.json    # 成品配置（127 条线路，地址已写成本站绝对地址）
+│   ├── config.json    # 底版配置（csp + drpy 脚本线路；采集线路由构建时自动生成）
 │   ├── js/            # drpy 线路脚本（必须明文 JS，见下文「脚本为什么必须明文」）
 │   ├── api/           # drpy2.min.js 与公共库（pako / jsencrypt / node-rsa / gbk …）
 │   ├── json/          # 线路用到的 json（live2cms / moli）
@@ -114,7 +114,7 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 | `/api/humor` | 纯文本一句（93 条段子） |
 | `/api/humor?withFrom=1` | `段子 —— 出处` |
 | `/api/humor?format=json` | `{"code":200,"data":"…","from":"…","total":93}` |
-| `/api/tvbox` | TVBox 配置 JSON（内置 127 条线路，脚本自带） |
+| `/api/tvbox` | TVBox 配置 JSON（采集线路每天自动抓取探活 + drpy 脚本线路，脚本自带） |
 | `/api/tvbox?format=list` | 线路数组 `[{name, api, type}]` |
 | `/api/tvbox?mode=repo` | 备用多仓地址 `{"urls":[…]}` |
 | `/tvbox/config.json` | 同一份配置的静态地址（不经函数，缓存更狠） |
@@ -137,12 +137,24 @@ https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}
 
 现在是**自带一体包**，不再从上游拉取：`/api/tvbox` 下发的是仓库里 `tvbox/config.json` 的内容，构建时只做一件事——把整个 `tvbox/` 目录拷进 `dist/`。
 
-1. 配置里 127 条线路：**9 条苹果CMS 采集线路**（`type: 1`，直接吃 `/api.php/provide/vod` 接口，不依赖 JS 引擎，最稳）＋ **114 条 drpy JS 线路**（走 `https://api.073877.xyz/tvbox/api/drpy2.min.js`，`ext` 指向本站 `tvbox/js/` 下的规则脚本）＋ 3 条 csp 线路（靠 `tvbox/jar/pg.jar`）；
+1. 线路分三层：**采集线路**（`type: 1`，直接吃苹果CMS 的 `/api.php/provide/vod`，不吃 JS 引擎，最稳，**每天自动抓取 + 探活**）＋ **drpy 脚本线路**（`type: 3`，走 `https://api.073877.xyz/tvbox/api/drpy2.min.js`，`ext` 指向本站 `tvbox/js/` 下的规则脚本）＋ **csp 线路**（酷狗 / KTV / 音悦台，走 `tvbox/jar/pg.jar`）；
 2. 所有路径都是本站绝对地址，客户端不需要再访问 jsDelivr；
 3. 源清单做过两轮体检：失效的、成人向的、网盘搜索类的一律剔除；上游整包里有 62 个脚本是「base64 套加密」的死文件（没密钥解不开），对应线路已停用；余下 118 条里 88 条源站首页可达；
 4. 配置带 `notice` 免责声明与 38 条广告域名黑名单（`ads` 字段），客户端支持公告的话开屏就会弹。
 
 改线路：直接编辑 `tvbox/config.json`，再 `node build.mjs`。新增脚本就丢进 `tvbox/js/`，配置里按 `https://api.073877.xyz/tvbox/js/xxx.js` 引用。
+
+### 线路怎么做到免维护（跟直播源一套思路）
+
+`scripts/tvbox-lines.mjs` 干三件事，构建时跑一次，GitHub Actions 每天 04:10 再跑一次：
+
+1. **抓源池**：`scripts/fetch-seeds.mjs` 从公开聚合配置（LunaTV 完整版/精简版/禁18版、动态版 `pz.v88.qzz.io`）里取苹果 CMS 采集接口，加上 `scripts/tvbox-lines.mjs` 顶部的 `PRIORITY` 手工优先清单；同一主机只留一个入口（`vod` / `vod/from/xxx/at/json` 视为同一站）。
+2. **逐个探活**：`?ac=detail&pg=1` 至少返回 10 条片单才算活，再补一刀 `?ac=detail&wd=斗罗大陆` 看能不能搜到；失败重试一次（采集中转经常抽风），两次都不过才判死。
+3. **写快照**：活的按「手工优先 → 搜索命中数 → 片单数」排序，取前 12 条写进 `data/tvbox-sites.json`，**第一条固定叫「拾光影库」**（品牌名，后端是当时探活最好的那一条）。同时给 `tvbox/js` 脚本做域名体检，源站硬死（域名没了 / 连接被拒 / 5xx）的 key 记进 `dropKeys`。
+
+快照存在时，`scripts/tvbox-source.mjs` 把快照的采集线路叠到配置最前面、按 `dropKeys` 剔掉死脚本线路、再拼上 csp 线路；快照缺失时回退用 `tvbox/config.json` 里手写的那几条，构建永远不会没线路可用。这次探不到（比如构建机出口 IP 被拒）就沿用上一版快照，够用就不变。
+
+对应的工作流：`.github/workflows/tvbox-refresh.yml`（每天 04:10 抓一轮，`data/tvbox-sites.json` 有变化才提交，提交触发 EdgeOne 重建，线上 `/api/tvbox` 自动换新）。手动想立刻刷：`node scripts/fetch-seeds.mjs` + `node scripts/tvbox-lines.mjs` + `node build.mjs`。
 
 ### 脚本为什么必须明文
 

@@ -1,0 +1,40 @@
+name: 刷新 TVBox 线路快照
+
+# 每天北京时间 04:10 自动抓一轮公开聚合配置里的采集接口，逐个探活，
+# 把活的写进 data/tvbox-sites.json；有变化才提交，提交会触发 EdgeOne 重新构建，
+# 线上 /api/tvbox 就自动换成新线路（DRPY 脚本线路也顺手体检，源站硬死的剔掉）
+on:
+  schedule:
+    - cron: '10 20 * * *' # UTC 20:10 = 北京时间 04:10
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 抓取源池（LunaTV / MoonTV 公开聚合配置）
+        run: node scripts/fetch-seeds.mjs
+
+      - name: 探活并生成线路快照
+        run: node scripts/tvbox-lines.mjs
+
+      - name: 有变化就提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/tvbox-sites.json
+          if git diff --staged --quiet; then
+            echo "线路没变化，不提交"
+          else
+            git commit -m "chore: 每日刷新 TVBox 线路快照 ($(date -u '+%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi

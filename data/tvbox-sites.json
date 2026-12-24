@@ -1,0 +1,134 @@
+{
+  "updated": "2026-12-24T02:10:46.312Z",
+  "total": 42,
+  "alive": 12,
+  "sites": [
+    {
+      "key": "shiguang_cms_jyzyapi",
+      "name": "拾光影库",
+      "type": 1,
+      "api": "https://jyzyapi.com/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    },
+    {
+      "key": "shiguang_cms_guangsuapi",
+      "name": "光速资源",
+      "type": 1,
+      "api": "https://api.guangsuapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    },
+    {
+      "key": "shiguang_cms_hongniuzy2",
+      "name": "红牛资源",
+      "type": 1,
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    },
+    {
+      "key": "shiguang_cms_360zy",
+      "name": "360资源",
+      "type": 1,
+      "api": "https://360zy.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    },
+    {
+      "key": "shiguang_cms_apibdzy",
+      "name": "百度云资源",
+      "type": 1,
+      "api": "https://api.apibdzy.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    },
+    {
+      "key": "shiguang_cms_wujinapi",
+      "name": "无尽资源",
+      "type": 1,
+      "api": "https://api.wujinapi.me/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    },
+    {
+      "key": "shiguang_cms_sdzyapi",
+      "name": "闪电资源",
+      "type": 1,
+      "api": "https://sdzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    },
+    {
+      "key": "shiguang_cms_zuidapi",
+      "name": "最大资源",
+      "type": 1,
+      "api": "https://api.zuidapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    },
+    {
+      "key": "shiguang_cms_tyyszy",
+      "name": "天涯资源",
+      "type": 1,
+      "api": "https://tyyszy.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    },
+    {
+      "key": "shiguang_cms_360zyzz",
+      "name": "360 资源",
+      "type": 1,
+      "api": "https://360zyzz.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    },
+    {
+      "key": "shiguang_cms_wujinapi2",
+      "name": "无尽影视",
+      "type": 1,
+      "api": "https://api.wujinapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    },
+    {
+      "key": "shiguang_cms_jinyingzy",
+      "name": "金鹰点播",
+      "type": 1,
+      "api": "https://jinyingzy.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "order_num": 0
+    }
+  ],
+  "dropKeys": [],
+  "stats": {
+    "cmsChecked": 42,
+    "cmsAlive": 12,
+    "drpyChecked": 113,
+    "drpyDropped": 0
+  }
+}

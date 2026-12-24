@@ -192,9 +192,23 @@ await cp(path.join(ROOT, 'js'), path.join(OUT, 'js'), { recursive: true })
 await cp(path.join(ROOT, 'logo'), path.join(OUT, 'logo'), { recursive: true })
 await cp(DATA_DIR, path.join(OUT, 'data'), { recursive: true })
 
-// TVBox：整份自带，构建只做拷贝，不再联网生成
-// tvbox/config.json 是成品配置（122 条线路），tvbox/js、api、jar 是它引用的脚本与爬虫
+// 先抓一轮公开聚合配置（MoonTV 与 TVBox 线路共用这份源池）；抓不到就只用手工源，不阻塞构建
+try {
+  const { fetchSeeds } = await import('./scripts/fetch-seeds.mjs')
+  await fetchSeeds()
+} catch (e) {
+  console.warn('⚠️ 自动抓取源列表失败，本次只用手工源：', e.message)
+}
+
+// TVBox：tvbox/ 整份自带（脚本、drpy2、jar），线路清单每天自动抓取 + 探活
+// 采集线路来自 data/tvbox-sites.json 快照；tvbox/config.json 里只留 csp 与 drpy 脚本线路当底
 await cp(path.join(ROOT, 'tvbox'), path.join(OUT, 'tvbox'), { recursive: true })
+try {
+  const { refreshTvboxSites } = await import('./scripts/tvbox-lines.mjs')
+  await refreshTvboxSites()
+} catch (e) {
+  console.warn('⚠️ TVBox 线路自动刷新失败，沿用上一版快照：', e.message)
+}
 try {
   const cfg = await buildTvboxConfig()
   await writeFile(path.join(OUT, 'data', 'tvbox.json'), JSON.stringify(cfg))
@@ -208,14 +222,6 @@ try {
 // MoonTV 配置：构建时把采集站探活结果写成静态快照，
 // /api/moontv 直接读这份，秒回，避免客户端拉取时超时报「拉取错误」
 try {
-  // 先自动抓公开聚合配置，扩充源池；抓不到就只用手工源，不阻塞构建
-  try {
-    const { fetchSeeds } = await import('./scripts/fetch-seeds.mjs')
-    await fetchSeeds()
-  } catch (e) {
-    console.warn('⚠️ 自动抓取源列表失败，本次只用手工源：', e.message)
-  }
-
   const { probeMoontv } = await import('./scripts/moontv-probe.mjs')
   const status = await probeMoontv()
   await writeFile(path.join(OUT, 'data', 'moontv-status.json'), JSON.stringify(status))
