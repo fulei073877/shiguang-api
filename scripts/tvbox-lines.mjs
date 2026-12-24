@@ -142,37 +142,107 @@ async function probeSite(api) {
   return { ok: true, count, search: sCount, classes, sample: (list.list[0] && (list.list[0].vod_name || '')) || '' }
 }
 
-// drpy 脚本体检：把源站硬死（域名没了/连接被拒/5xx）的线路记下来
+// drpy 脚本体检：不仅看域名活没活，还拉一次「首页第一页」判断规则是不是真能出片
+//   - 域名解析不到 / 连接被拒 / 5xx                → 死
+//   - 列表页 403 / 404 / 410                       → 死（客户端里就是一张 404 图）
+//   - 列表页几乎是空的（< 500 字节）                → 死（点进去没有影片）
+//   - 列表页和站点首页一模一样（fyclass 被忽略）    → 死（规则地址失效，永远是一张空白）
+// 官源白名单不参与判断（它们走官方 API，形态和采集站不一样，删错了可惜）
+const OFFICIAL_KEEP = [
+  '央视大全[官]', '央视大全[优]', '央视少儿[漫]', '优酷[官]', '腾云驾雾[官]',
+  '百忙无果[官]', '360影视[官]', '菜狗[官]', '哔哩影视[官]', '虎牙直播[官]',
+]
+
+function readRule(file) {
+  const text = fs.readFileSync(file, 'utf8')
+  const dec = (s) => { try { return decodeURIComponent(String(s).replace(/%(?![0-9A-Fa-f]{2})/g, '%25')) } catch { return String(s) } }
+  const pick = (k) => {
+    const m = text.match(new RegExp(k + "\\s*:\\s*'([^']*)'")) || text.match(new RegExp(k + '\\s*:\\s*"([^"]*)"'))
+    return m ? m[1] : ''
+  }
+  return { host: dec(pick('host')).replace(/\/+$/, ''), url: pick('url'), classUrl: pick('class_url') }
+}
+
+const squash = (t) => String(t).replace(/\s+/g, '').slice(0, 400)
+
+async function fetchText(url, referer, timeout = 12000) {
+  const ctl = new AbortController()
+  const timer = setTimeout(() => ctl.abort(), timeout)
+  try {
+    const res = await fetch(url, {
+      signal: ctl.signal,
+      redirect: 'follow',
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Linux; Android 12; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36',
+        Referer: referer || url,
+        Accept: 'text/html,application/json,*/*',
+      },
+    })
+    return { status: res.status, text: await res.text() }
+  } catch (e) {
+    return { status: 'ERR', err: e.name + ':' + String(e.cause?.code || ''), text: '' }
+  } finally { clearTimeout(timer) }
+}
+
+// 证书/连接重置不判死（客户端 okhttp 对证书宽松，重置常常是瞬时）；超时给了两次机会，两次都超就按死算
+// 严格模式：连不上/证书错/连接重置都先剔掉；第二天体检如果它通了会自动回来（dropKeys 每次重算，不记忆）
+const TOLERANT = /^$/
+
+async function judgeDrpy(site) {
+  const file = path.join(ROOT, 'tvbox', 'js', decodeURIComponent(String(site.ext).split('/').pop()))
+  let rule
+  try { rule = readRule(file) } catch { return { dead: true, why: '脚本读不到' } }
+  if (!/^https?:\/\//.test(rule.host)) return { dead: false, why: 'host 动态，跳过' }
+
+  let root = await fetchText(rule.host + '/', rule.host + '/')
+  if (root.status === 'ERR') root = await fetchText(rule.host + '/', rule.host + '/')
+  if (root.status === 'ERR') {
+    if (TOLERANT.test(root.err || '')) return { dead: false, why: '跳过（' + root.err + '）' }
+    return { dead: true, why: '域名/连接失败 ' + root.err }
+  }
+  if (typeof root.status === 'number' && root.status >= 500) return { dead: true, why: '首页 ' + root.status }
+
+  const cls = String(rule.classUrl || '').split('&')[0].split(',')[0]
+  let p = String(rule.url || '/')
+    .replace(/fyfilter/g, '')
+    .replace(/fyclass/g, encodeURIComponent(cls))
+    .replace(/fypage/g, '1')
+    .replace(/fyid/g, '1')
+  if (!p.startsWith('/')) p = '/' + p
+  const listUrl = rule.host + p
+  let page = await fetchText(listUrl, rule.host + '/')
+  if (page.status === 'ERR') page = await fetchText(listUrl, rule.host + '/')
+  if (page.status === 'ERR') {
+    if (TOLERANT.test(page.err || '')) return { dead: false, why: '跳过（' + page.err + '）' }
+    return { dead: true, why: '列表页连接失败 ' + page.err }
+  }
+  if ([403, 404, 410].includes(page.status)) return { dead: true, why: '列表页 ' + page.status }
+  if (page.status >= 500) return { dead: true, why: '列表页 ' + page.status }
+  if (page.text.length < 500) return { dead: true, why: '列表页只有 ' + page.text.length + ' 字节' }
+  // JSON 接口型的规则（苹果CMS、私有 api）：根域名和列表页都返回 JSON，不能按「和首页一样」判死
+  const isJson = /^\s*[{[]/.test(page.text)
+  if (isJson) return { dead: false, why: 'json ' + page.status + ' ' + page.text.length + 'B' }
+  if (root.text && squash(page.text) === squash(root.text)) return { dead: true, why: '列表页=首页（规则失效，进去没片）' }
+  return { dead: false, why: 'ok ' + page.status + ' ' + page.text.length + 'B' }
+}
+
 async function checkDrpy() {
   let cfg
   try { cfg = JSON.parse(fs.readFileSync(TVBOX_CFG, 'utf8')) } catch { return { checked: 0, dropKeys: [] } }
   const sites = (cfg.sites || []).filter((s) => String(s.ext || '').endsWith('.js'))
-  const hostOf = new Map()
-  for (const s of sites) {
-    const file = path.join(ROOT, 'tvbox', 'js', decodeURIComponent(String(s.ext).split('/').pop()))
-    let host = null
-    try {
-      const m = fs.readFileSync(file, 'utf8').match(/https?:\/\/[A-Za-z0-9._-]+/)
-      if (m) host = new URL(m[0]).origin
-    } catch { }
-    hostOf.set(s.key, host)
-  }
-  const hosts = [...new Set([...hostOf.values()].filter((h) => h && !h.endsWith('.')))]
-  const verdict = new Map()
+  const dropKeys = []
+  const detail = []
   let idx = 0
-  await Promise.all(Array.from({ length: 12 }, async () => {
-    while (idx < hosts.length) {
-      const h = hosts[idx++]
-      verdict.set(h, await headCheck(h))
+  await Promise.all(Array.from({ length: 10 }, async () => {
+    while (idx < sites.length) {
+      const s = sites[idx++]
+      if (OFFICIAL_KEEP.includes(String(s.name || ''))) { detail.push([s.name, '官源跳过']); continue }
+      const v = await judgeDrpy(s)
+      detail.push([s.name, v.why])
+      if (v.dead) dropKeys.push(s.key)
     }
   }))
-  const dropKeys = []
-  for (const s of sites) {
-    const h = hostOf.get(s.key)
-    if (!h) continue
-    const v = verdict.get(h)
-    if (v && v.dead) dropKeys.push(s.key)
-  }
+  if (process.env.TVBOX_DEBUG) for (const [n, w] of detail) console.log('   drpy', String(n).padEnd(18), w)
   return { checked: sites.length, dropKeys }
 }
 
