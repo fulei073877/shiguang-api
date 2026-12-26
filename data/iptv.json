@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-25T23:24:06.915Z",
- "total": 526,
+ "updated": "2026-12-26T22:44:17.894Z",
+ "total": 521,
  "sources": [
   "Guovin",
   "vbskycn",
@@ -10,7 +10,7 @@
  "groups": [
   {
    "name": "央视频道",
-   "count": 76,
+   "count": 73,
    "channels": [
     {
      "name": "CCTV-1",
@@ -281,20 +281,8 @@
      "url": "https://live.264788.xyz/channel/bingqikeji?streamid=6fc55a0966bdad1e1cdf39a4d37dd776&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk"
     },
     {
-     "name": "CCTV5",
-     "url": "http://gmxw.7766.org:808/hls/93/index.m3u8"
-    },
-    {
-     "name": "CCTV8",
-     "url": "http://gmxw.7766.org:808/hls/96/index.m3u8"
-    },
-    {
      "name": "CCTV13",
      "url": "http://ali-m-l.cztv.com/channels/lantian/channel21/1080p.m3u8"
-    },
-    {
-     "name": "CCTV15",
-     "url": "http://gmxw.7766.org:808/hls/102/index.m3u8"
     },
     {
      "name": "CCTV16",
@@ -610,7 +598,7 @@
   },
   {
    "name": "地方频道",
-   "count": 82,
+   "count": 80,
    "channels": [
     {
      "name": "万荣综合",
@@ -659,10 +647,6 @@
     {
      "name": "夹江新闻综合",
      "url": "http://tvfile.jjrm.org.cn/nmip-media/channellive/channel106282/playlist.m3u8?zsicd"
-    },
-    {
-     "name": "安徽导视",
-     "url": "http://dspdhls.appcoo.com:8888/live/dspd/index.m3u8"
     },
     {
      "name": "常熟民生",
@@ -717,6 +701,10 @@
      "url": "http://ali-vl.cztv.com/channels/lantian/channel009/360p.m3u8"
     },
     {
+     "name": "浙江钱江",
+     "url": "http://l.cztvcloud.com/channels/lantian/SXyuyao2/720p.m3u8"
+    },
+    {
      "name": "浙江钱江频道",
      "url": "http://ali-m-l.cztv.com/channels/lantian/channel02/1080p.m3u8"
     },
@@ -757,16 +745,8 @@
      "url": "https://www.wxhcgbds.com:8081/channelTv/WXTV_1.m3u8?zshanxd"
     },
     {
-     "name": "长白山电视台",
-     "url": "http://stream8.jlntv.cn/cbstv/sd/live.m3u8?zjild"
-    },
-    {
      "name": "黑龙江都市",
      "url": "https://idclive.hljtv.com:4430/live/dushi_hd.m3u8"
-    },
-    {
-     "name": "龙游新闻综合",
-     "url": "https://l.cztvcloud.com/channels/lantian/SXlongyou1/720p.m3u8"
     },
     {
      "name": "龙游生活娱乐",
@@ -1283,6 +1263,10 @@
      "url": "https://live.metshop.top/huya/29465851"
     },
     {
+     "name": "浙江教科影视",
+     "url": "http://ali-vl.cztv.com/channels/lantian/channel004/360p.m3u8"
+    },
+    {
      "name": "狄仁杰电影",
      "url": "https://live.metshop.top/huya/30080229"
     },
@@ -1427,6 +1411,10 @@
      "url": "http://stream10.jlntv.cn/jiutaitv/sd/live.m3u8?zjild"
     },
     {
+     "name": "兵团五师双河影",
+     "url": "https://liveout.btzx.com.cn/62ds9e/6o77s4.m3u8?zxinjd"
+    },
+    {
      "name": "双辽",
      "url": "http://stream5.jlntv.cn/sl/sd/live.m3u8?zjild"
     },
@@ -1473,6 +1461,10 @@
     {
      "name": "通化县",
      "url": "http://stream5.jlntv.cn/thx/sd/live.m3u8?zjild"
+    },
+    {
+     "name": "长白山电视台",
+     "url": "http://stream8.jlntv.cn/cbstv/sd/live.m3u8?zjild"
     },
     {
      "name": "靖宇",
@@ -1533,18 +1525,6 @@
     {
      "name": "漫威「解说」",
      "url": "https://cdn.ttvb.eu.org/huya/17089779"
-    },
-    {
-     "name": "美剧「解说」",
-     "url": "https://cdn.ttvb.eu.org/huya/20488841"
-    },
-    {
-     "name": "七龙珠「解说」",
-     "url": "https://cdn.ttvb.eu.org/huya/25650806"
-    },
-    {
-     "name": "止戈电影「解说」",
-     "url": "https://cdn.ttvb.eu.org/huya/19863777"
     }
    ]
   },
